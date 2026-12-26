@@ -2,6 +2,9 @@ name: Build app
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [Build engine]
+    types: [completed]
 
 permissions:
   contents: read
@@ -9,6 +12,7 @@ permissions:
 jobs:
   app:
     name: Archive and package LibreWolf
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: xcode-27
     defaults:
       run:
