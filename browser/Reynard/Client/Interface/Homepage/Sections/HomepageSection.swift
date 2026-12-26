@@ -55,6 +55,7 @@ protocol HomepageSectionDelegate: AnyObject {
     func homepageDidRequestHideFromSuggestions(siteID: Int64)
     func homepageDidSelectRecentlyClosedTab(id: UUID)
     func homepageDidSelectSettings()
+    func homepageDidRequestSearch()
     func homepageDidSelectFolder(_ folder: BookmarkFolderSnapshot)
     func homepageDidStartScrolling()
 }

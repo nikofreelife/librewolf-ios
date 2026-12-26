@@ -430,6 +430,10 @@ extension HomepageOverlayCoordinator: HomepageSectionDelegate {
         dismiss(animated: true)
     }
     
+    func homepageDidRequestSearch() {
+        browserChrome.addressBar.focusForHardwareKeyboard()
+    }
+    
     func homepageDidSelectSettings() {
         overlayCoordinator.clearAddressBarScrollDismissal(for: .homepage)
         browserChrome.addressBar.setEditingState(.inactive)

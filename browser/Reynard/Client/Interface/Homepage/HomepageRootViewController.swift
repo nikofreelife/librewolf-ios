@@ -79,6 +79,7 @@ final class HomepageRootViewController: UIViewController {
     private let cellBackdropGroupName = "homepage-cell-\(UUID().uuidString)"
     private let cellBackdropCaptureView = _UIVisualEffectBackdropView()
     private(set) var usesVibrantAppearance = false
+    private let libreWolfHomeView = LibreWolfHomeView()
     
     private(set) lazy var collectionView: UICollectionView = {
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: makeCollectionViewLayout())
@@ -321,6 +322,22 @@ final class HomepageRootViewController: UIViewController {
         cellBackdropCaptureView.captureGroup.groupName = cellBackdropGroupName
         view.addSubview(cellBackdropCaptureView)
         view.addSubview(collectionView)
+        
+        libreWolfHomeView.isHidden = true
+        libreWolfHomeView.frame = view.bounds
+        libreWolfHomeView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        libreWolfHomeView.onSearch = { [weak self] in
+            self?.delegate?.homepageDidRequestSearch()
+        }
+        view.addSubview(libreWolfHomeView)
+    }
+    
+    /// The logo and search box only appear while there is no other content to show.
+    private func updateLibreWolfHomeView() {
+        libreWolfHomeView.isHidden = folder != nil
+        || contentMode.isDetached
+        || showsCardsOnly
+        || dataSource.snapshot().numberOfItems > 0
     }
     
     private func configureConstraints() {
@@ -467,6 +484,10 @@ final class HomepageRootViewController: UIViewController {
     }
     
     func applySnapshot(animatingDifferences: Bool) {
+        defer {
+            updateLibreWolfHomeView()
+        }
+        
         guard viewIfLoaded?.window != nil else {
             return
         }

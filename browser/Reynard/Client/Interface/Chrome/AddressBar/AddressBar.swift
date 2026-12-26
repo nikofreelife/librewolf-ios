@@ -883,13 +883,13 @@ final class AddressBar: UIView {
     }
 
     private func resolveLeadingButtonState(for content: ContentState) -> LeadingButtonState {
-        guard editingState == .inactive else { return .hidden }
+        guard editingState == .inactive else { return .search }
         if isErrorPage { return .disabled }
         if isReaderActive { return .menu }
         if case .loading = loadingState { return .disabled }
         switch content {
         case .placeholder:
-            return chromeMode == .phone && position == .bottom ? .search : .hidden
+            return .search
         case .page:
             return canShowBarMenu ? .menu : .hidden
         case .typedText:
@@ -994,10 +994,11 @@ final class AddressBar: UIView {
 
         leadingButton.isHidden = false
         if state == .search {
-            leadingButton.tintColor = .secondaryLabel
+            leadingButton.tintColor = .label
             leadingButton.setImage(UIImage(named: "reynard.magnifyingglass"), for: .normal)
-            leadingButton.setMenuPreservingPresentation(nil)
-            leadingButton.isUserInteractionEnabled = false
+            leadingButton.accessibilityLabel = Prefs.SearchSettings.searchEngine.displayName
+            leadingButton.setMenuPreservingPresentation(makeSearchEngineMenu())
+            leadingButton.isUserInteractionEnabled = true
             return
         }
 
@@ -1017,6 +1018,22 @@ final class AddressBar: UIView {
             for: .normal)
         leadingButton.setMenuPreservingPresentation(isReaderActive ? nil : addonsMenu)
         leadingButton.isUserInteractionEnabled = isReaderActive || addonsMenu != nil
+    }
+
+    /// LibreWolf's search engine switcher, at the start of the address bar.
+    private func makeSearchEngineMenu() -> UIMenu {
+        let selectedEngine = Prefs.SearchSettings.searchEngine
+        let engines = SearchEngine.allCases.filter {
+            $0 != .custom || SearchEngine.canSearch(using: Prefs.SearchSettings.customSearchTemplate)
+        }
+        return UIMenu(title: "Search with", children: engines.map { engine in
+            UIAction(title: engine.displayName, state: engine == selectedEngine ? .on : .off) { [weak self] _ in
+                Prefs.SearchSettings.searchEngine = engine
+                guard let self else { return }
+                self.leadingButton.accessibilityLabel = engine.displayName
+                self.leadingButton.setMenuPreservingPresentation(self.makeSearchEngineMenu())
+            }
+        })
     }
 
     private func applyTrailingButtonState(_ state: TrailingButtonState) {

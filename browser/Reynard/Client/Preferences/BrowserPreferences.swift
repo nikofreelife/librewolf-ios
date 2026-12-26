@@ -81,7 +81,7 @@ final class BrowserPreferences {
             
             // Homepage
             key("HomepageSettings", "openingScreen"): HomepageOpeningScreen.homepage.rawValue,
-            key("HomepageSettings", "showsFavorites"): true,
+            key("HomepageSettings", "showsFavorites"): false,
             key("HomepageSettings", "showsFavoritesInPrivateBrowsing"): false,
             key("HomepageSettings", "favoriteRowCount"): 2,
             key("HomepageSettings", "showsFrequentlyVisited"): false,
@@ -220,6 +220,7 @@ final class BrowserPreferences {
             }
             set {
                 prefs.set(newValue.rawValue, forSetting: "SearchSettings", key: "searchEngine")
+                NotificationCenter.default.post(name: .searchEngineDidChange, object: nil)
             }
         }
         
