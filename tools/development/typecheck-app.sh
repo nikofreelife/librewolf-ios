@@ -40,17 +40,9 @@ common=(
 	-Xcc "-I$WORK_DIR/include" "${header_flags[@]}"
 	-suppress-warnings
 )
-gecko_common=()
-skip=0
-for flag in "${common[@]}"; do
-	[ "$skip" = 1 ] && { skip=0; continue; }
-	[ "$flag" = "-default-isolation" ] && { skip=1; continue; }
-	gecko_common+=("$flag")
-done
-
 find "$ROOT_DIR/browser/GeckoView" -name '*.swift' > "$WORK_DIR/gecko.txt"
 echo "$ROOT_DIR/browser/Helper/Helper.swift" >> "$WORK_DIR/gecko.txt"
-xargs xcrun swiftc -emit-module -parse-as-library -module-name GeckoView "${gecko_common[@]}" \
+xargs xcrun swiftc -emit-module -parse-as-library -module-name GeckoView "${common[@]}" \
 	-emit-module-path "$WORK_DIR/GeckoView.swiftmodule" < "$WORK_DIR/gecko.txt"
 echo "GeckoView: ok"
 
