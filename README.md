@@ -19,7 +19,7 @@ Needs iPadOS or iOS 17.4 or later.
 2. Under **Advanced Options**, make sure app extensions are **not** removed. Gecko runs its web and graphics processes in one, so the browser cannot work without it.
 3. Install, then trust your certificate under **Settings > General > VPN & Device Management**.
 
-Without JIT, JavaScript runs in a slower mode. JIT can be turned on in the app's settings with a pairing file.
+No JIT setup is needed. The engine is built with SpiderMonkey's portable baseline interpreter, which is made for systems that do not allow JIT. Pages that run a lot of JavaScript, such as web apps and games, are still much slower than in Safari.
 
 ## Building
 

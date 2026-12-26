@@ -51,15 +51,11 @@ final class SettingsViewController: SettingsTableViewController {
     }
     
     var displayedSections: [Section] {
-        var hiddenSections: Set<Section> = []
-        let unsandboxed = getEntitlementValue("com.apple.private.security.no-sandbox")
+        // The engine is built without JIT, so there is nothing to turn on.
+        var hiddenSections: Set<Section> = [.jit]
         
         if !BrowserUpdates.shared.hasUpdate {
             hiddenSections.insert(.updates)
-        }
-        
-        if unsandboxed {
-            hiddenSections.insert(.jit)
         }
         
         return Section.allCases.filter { !hiddenSections.contains($0) }

@@ -1,0 +1,50 @@
+name: Compare interpreters
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    name: ${{ matrix.mode }}
+    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: current
+            options: ""
+            flags: "--no-blinterp --no-baseline --no-ion --no-native-regexp"
+          - mode: portable
+            options: "--enable-portable-baseline-interp --enable-portable-baseline-interp-force"
+            flags: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build the JavaScript shell
+        run: |
+          brew install python@3.14
+          export PATH="$(brew --prefix python@3.14)/libexec/bin:$PATH" MOZ_NOSPAM=1
+          git clone -q --depth 1 -b "$(tr -d '[:space:]' < engine/release.txt)" https://github.com/mozilla-firefox/firefox "$RUNNER_TEMP/firefox"
+          cd "$RUNNER_TEMP/firefox"
+          {
+            echo "ac_add_options --enable-application=js"
+            echo "ac_add_options --enable-optimize"
+            echo "ac_add_options --disable-debug"
+            echo "ac_add_options --disable-tests"
+            echo "ac_add_options --enable-bootstrap"
+            echo "mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj"
+            for option in ${{ matrix.options }}; do echo "ac_add_options $option"; done
+          } > .mozconfig
+          ./mach build
+      - name: Benchmark
+        run: |
+          for round in 1 2 3; do
+            echo "ROUND $round"
+            "$RUNNER_TEMP/firefox/obj/dist/bin/js" ${{ matrix.flags }} tools/benchmark/interpreter.js
+          done

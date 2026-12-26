@@ -41,6 +41,12 @@ fi
 	echo "ac_add_options --disable-debug"
 	echo "ac_add_options --disable-tests"
 	echo "ac_add_options --enable-bootstrap"
+
+	# iPadOS only allows JIT with a debugger attached, so this build does without
+	# it and runs JavaScript in SpiderMonkey's interpreter for such platforms.
+	# The first option only compiles it in; the second one makes it the default.
+	echo "ac_add_options --enable-portable-baseline-interp"
+	echo "ac_add_options --enable-portable-baseline-interp-force"
 	echo "ac_add_options --with-ccache=$SCCACHE_BIN"
 
 	echo "mk_add_options 'export RUSTC_WRAPPER=$SCCACHE_BIN'"
