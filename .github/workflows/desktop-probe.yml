@@ -1,0 +1,82 @@
+name: Probe the desktop interface on iOS
+
+on:
+  push:
+    branches: [desktop-ui]
+    paths: ['.github/workflows/desktop-probe.yml', 'patches/**', 'librewolf/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: ${{ matrix.target }}
+    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [aarch64-apple-ios-sim, aarch64-apple-ios]
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+      SCCACHE_GHA_VERSION: desktop-${{ matrix.target }}
+      SCCACHE_IDLE_TIMEOUT: "0"
+      CC: clang
+      CXX: clang++
+      MOZ_NOSPAM: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+      - name: Install build tools
+        run: |
+          brew install python@3.14
+          echo "$(brew --prefix python@3.14)/libexec/bin" >> "$GITHUB_PATH"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          version: v0.21.0
+      - run: ./tools/development/update-gecko.sh
+      - run: ./tools/development/apply-patches.sh
+      - name: Configure as the desktop browser
+        working-directory: engine/firefox
+        run: |
+          {
+            echo "ac_add_options --enable-application=browser"
+            echo "ac_add_options --target=${{ matrix.target }}"
+            echo "ac_add_options --enable-ios-target=17.4"
+            echo "ac_add_options --enable-optimize"
+            echo "ac_add_options --disable-debug"
+            echo "ac_add_options --disable-tests"
+            echo "ac_add_options --enable-bootstrap"
+            echo "ac_add_options --enable-portable-baseline-interp"
+            echo "ac_add_options --enable-portable-baseline-interp-force"
+            echo "ac_add_options --with-ccache=$SCCACHE_PATH"
+            echo "mk_add_options 'export RUSTC_WRAPPER=$SCCACHE_PATH'"
+          } > .mozconfig
+          ./mach configure
+      - name: Compile as far as possible
+        working-directory: engine/firefox
+        timeout-minutes: 300
+        run: ./mach build -k 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: List what broke
+        if: always()
+        run: grep -nE "error:|ERROR:|Error:|undefined symbol|fatal error" "$RUNNER_TEMP/build.log" | sort -u -k2 | head -200 || true
+      - name: Keep the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-${{ matrix.target }}
+          path: ${{ runner.temp }}/build.log
+          if-no-files-found: ignore
