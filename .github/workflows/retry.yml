@@ -1,0 +1,30 @@
+name: Retry when no Mac was available
+
+on:
+  workflow_run:
+    workflows: [Build engine, Build app, Check app code]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    if: ${{ github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 6 }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - name: Re-run jobs that never got a runner
+        run: |
+          jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | .id')
+          for job in $jobs; do
+            if gh api "repos/$GH_REPO/check-runs/$job/annotations" --jq '.[].message' | grep -q "not acquired by Runner"; then
+              gh run rerun "$RUN_ID" --failed
+              exit 0
+            fi
+          done
+          echo "The run failed for another reason, so it is left alone."
