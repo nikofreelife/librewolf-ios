@@ -1,0 +1,39 @@
+name: Build engine
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine
+
+jobs:
+  stage-1:
+    name: Gecko (1/3)
+    uses: ./.github/workflows/engine-stage.yml
+    with:
+      checkout_ref: ${{ github.sha }}
+      variant: standard
+
+  stage-2:
+    name: Gecko (2/3)
+    needs: stage-1
+    if: ${{ needs.stage-1.outputs.checkpoint != '' }}
+    uses: ./.github/workflows/engine-stage.yml
+    with:
+      checkout_ref: ${{ github.sha }}
+      variant: standard
+      checkpoint: ${{ needs.stage-1.outputs.checkpoint }}
+
+  stage-3:
+    name: Gecko (3/3)
+    needs: stage-2
+    if: ${{ needs.stage-2.outputs.checkpoint != '' }}
+    uses: ./.github/workflows/engine-stage.yml
+    with:
+      checkout_ref: ${{ github.sha }}
+      variant: standard
+      checkpoint: ${{ needs.stage-2.outputs.checkpoint }}
+      final: true

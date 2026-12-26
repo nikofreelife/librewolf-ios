@@ -1,0 +1,14 @@
+{
+  "omit": {
+    "geo.provider.use_corelocation": "CoreLocation is the only location source on iOS and is gated by the system permission prompt."
+  },
+  "set": {
+    "dom.security.https_only_mode": true,
+    "extensions.systemAddon.update.enabled": false,
+    "extensions.systemAddon.update.url": "",
+    "extensions.telemetry.EnvironmentAddonBuilder": false,
+    "network.ohttp.configURL": "",
+    "network.ohttp.relayURL": "",
+    "privacy.bounceTrackingProtection.mode": 1
+  }
+}
