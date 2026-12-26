@@ -64,12 +64,13 @@ jobs:
             echo "ac_add_options --enable-portable-baseline-interp-force"
             echo "ac_add_options --with-ccache=$SCCACHE_PATH"
             echo "mk_add_options 'export RUSTC_WRAPPER=$SCCACHE_PATH'"
+            echo 'mk_add_options MOZ_MAKE_FLAGS="-k"'
           } > .mozconfig
           ./mach configure
       - name: Compile as far as possible
         working-directory: engine/firefox
         timeout-minutes: 300
-        run: ./mach build -k 2>&1 | tee "$RUNNER_TEMP/build.log"
+        run: ./mach build 2>&1 | tee "$RUNNER_TEMP/build.log"
       - name: List what broke
         if: always()
         run: grep -nE "error:|ERROR:|Error:|undefined symbol|fatal error" "$RUNNER_TEMP/build.log" | sort -u -k2 | head -200 || true
