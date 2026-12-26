@@ -33,7 +33,7 @@ extension BrowserViewController: AddonCoordinatorDelegate {
         if let popupViewController = viewController as? AddonPopupViewController,
            let popover = popupViewController.popoverPresentationController {
             toolbarController.lock(for: .addonPopover)
-            let sourceButton = browserChrome.addressBar.addressBarButton
+            let sourceButton = takeAddonPopoverSourceView() ?? browserChrome.addressBar.addressBarButton
             popover.sourceView = sourceButton
             popover.sourceRect = sourceButton.bounds
             popover.permittedArrowDirections = .up

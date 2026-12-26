@@ -229,10 +229,10 @@ final class UpdateAvailableCollectionViewCell: UICollectionViewCell, HomepageBac
         
         if isUnsupported {
             titleLabel.text = NSLocalizedString("No Longer Supported", comment: "")
-            messageLabel.text = NSLocalizedString("This version of Reynard Browser is no longer supported and will not receive further updates.", comment: "")
+            messageLabel.text = NSLocalizedString("This version of LibreWolf is no longer supported and will not receive further updates.", comment: "")
         } else {
             titleLabel.text = NSLocalizedString("Update Available", comment: "")
-            messageLabel.text = NSLocalizedString("A new version of Reynard Browser is available. Open Settings to update.", comment: "")
+            messageLabel.text = NSLocalizedString("A new version of LibreWolf is available. Open Settings to update.", comment: "")
         }
     }
     

@@ -498,31 +498,31 @@
         }
       }
     },
-    "%@ are disabled for Reynard. Open Settings to allow access." : {
+    "%@ are disabled for LibreWolf. Open Settings to allow access." : {
       "comment" : "Permission list placeholder",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard momentálně nemá přístup k oprávnění %@. Oprávnění lze spravovat v aplikaci Nastavení."
+            "value" : "LibreWolf momentálně nemá přístup k oprávnění %@. Oprávnění lze spravovat v aplikaci Nastavení."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ sind für Reynard deaktiviert. Öffne die Einstellungen, um den Zugriff zuzulassen."
+            "value" : "%@ sind für LibreWolf deaktiviert. Öffne die Einstellungen, um den Zugriff zuzulassen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ are disabled for Reynard. Open Settings to allow access."
+            "value" : "%@ are disabled for LibreWolf. Open Settings to allow access."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ sont désactivés pour Reynard. Ouvrez les paramètres pour autoriser l'accès."
+            "value" : "%@ sont désactivés pour LibreWolf. Ouvrez les paramètres pour autoriser l'accès."
           }
         },
         "ja" : {
@@ -534,37 +534,37 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard에서 %@ 접근이 비활성화되어 있습니다. 접근을 허용하려면 설정을 여세요."
+            "value" : "LibreWolf에서 %@ 접근이 비활성화되어 있습니다. 접근을 허용하려면 설정을 여세요."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ są wyłączone dla Reynard. Otwórz Ustawienia, aby zezwolić na dostęp."
+            "value" : "%@ są wyłączone dla LibreWolf. Otwórz Ustawienia, aby zezwolić na dostęp."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для Reynard отключены: %@. Разрешите доступ в Настройках.\n"
+            "value" : "Для LibreWolf отключены: %@. Разрешите доступ в Настройках.\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard đang không có quyền truy cập vào %@ của bạn. Hãy mở Cài đặt để cho phép."
+            "value" : "LibreWolf đang không có quyền truy cập vào %@ của bạn. Hãy mở Cài đặt để cho phép."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 已对 Reynard 停用。请打开“设置”以允许访问。"
+            "value" : "%@ 已对 LibreWolf 停用。请打开“设置”以允许访问。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 功能已被禁用，開啟設定以允許 Reynard 存取"
+            "value" : "%@ 功能已被禁用，開啟設定以允許 LibreWolf 存取"
           }
         }
       }
@@ -640,31 +640,31 @@
         }
       }
     },
-    "%@ is disabled for Reynard. Open Settings to allow access." : {
+    "%@ is disabled for LibreWolf. Open Settings to allow access." : {
       "comment" : "Permission list placeholder",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard momentálně nemá přístup k oprávnění %@. Oprávnění lze spravovat v aplikaci Nastavení."
+            "value" : "LibreWolf momentálně nemá přístup k oprávnění %@. Oprávnění lze spravovat v aplikaci Nastavení."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ist für Reynard deaktiviert. Öffne die Einstellungen, um den Zugriff zuzulassen."
+            "value" : "%@ ist für LibreWolf deaktiviert. Öffne die Einstellungen, um den Zugriff zuzulassen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ is disabled for Reynard. Open Settings to allow access."
+            "value" : "%@ is disabled for LibreWolf. Open Settings to allow access."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ est désactivé pour Reynard. Ouvrez les paramètres pour donner accès."
+            "value" : "%@ est désactivé pour LibreWolf. Ouvrez les paramètres pour donner accès."
           }
         },
         "ja" : {
@@ -676,37 +676,37 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard에서 %@ 접근이 비활성화되어 있습니다. 접근을 허용하려면 설정을 여세요."
+            "value" : "LibreWolf에서 %@ 접근이 비활성화되어 있습니다. 접근을 허용하려면 설정을 여세요."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ jest zablokowane dla Reynard. Otwórz Ustawienia, aby zezwolić na dostęp."
+            "value" : "%@ jest zablokowane dla LibreWolf. Otwórz Ustawienia, aby zezwolić na dostęp."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для Reynard отключено: %@. Разрешите доступ в Настройках.\n"
+            "value" : "Для LibreWolf отключено: %@. Разрешите доступ в Настройках.\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard đang không có quyền truy cập %@. Hãy mở Cài đặt để cho phép."
+            "value" : "LibreWolf đang không có quyền truy cập %@. Hãy mở Cài đặt để cho phép."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 已对 Reynard 停用。请打开“设置”以允许访问。"
+            "value" : "%@ 已对 LibreWolf 停用。请打开“设置”以允许访问。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard 的 %@ 權限已關閉。請開啟「設定」以允許取用。"
+            "value" : "LibreWolf 的 %@ 權限已關閉。請開啟「設定」以允許取用。"
           }
         }
       }
@@ -3650,72 +3650,72 @@
         }
       }
     },
-    "A new version of Reynard Browser is available. Open Settings to update." : {
+    "A new version of LibreWolf is available. Open Settings to update." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je k dispozici nová verze prohlížeče Reynard. Aktualizaci je možno provést v nastavení."
+            "value" : "Je k dispozici nová verze prohlížeče LibreWolf. Aktualizaci je možno provést v nastavení."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine neue Version von Reynard ist verfügbar. Öffne die Einstellungen zum Aktualisieren."
+            "value" : "Eine neue Version von LibreWolf ist verfügbar. Öffne die Einstellungen zum Aktualisieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A new version of Reynard Browser is available. Open Settings to update."
+            "value" : "A new version of LibreWolf is available. Open Settings to update."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une nouvelle version du navigateur Reynard est disponible. Ouvrez les paramètres effectuer la mise à jour."
+            "value" : "Une nouvelle version du navigateur LibreWolf est disponible. Ouvrez les paramètres effectuer la mise à jour."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard Browser の新しいバージョンが利用可能です。設定を開いて更新してください。"
+            "value" : "LibreWolf の新しいバージョンが利用可能です。設定を開いて更新してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard 브라우저의 새 버전을 사용할 수 있습니다. 업데이트하려면 설정을 여세요."
+            "value" : "LibreWolf 브라우저의 새 버전을 사용할 수 있습니다. 업데이트하려면 설정을 여세요."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nowa wersja Reynard Browser jest dostępna. Otwórz Ustawienia, aby zaktualizować."
+            "value" : "Nowa wersja LibreWolf jest dostępna. Otwórz Ustawienia, aby zaktualizować."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступна новая версия Reynard Browser. Обновите её в Настройках.\n"
+            "value" : "Доступна новая версия LibreWolf. Обновите её в Настройках.\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đã có phiên bản mới của Trình duyệt Reynard. Mở Cài đặt để cập nhật."
+            "value" : "Đã có phiên bản mới của Trình duyệt LibreWolf. Mở Cài đặt để cập nhật."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "有新版本的 Reynard 浏览器可用。请打开“设置”以更新。"
+            "value" : "有新版本的 LibreWolf 浏览器可用。请打开“设置”以更新。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard 瀏覽器已有新版本。請開啟「設定」進行更新。"
+            "value" : "LibreWolf 瀏覽器已有新版本。請開啟「設定」進行更新。"
           }
         }
       }
@@ -5335,72 +5335,72 @@
         }
       }
     },
-    "After you close a tab, Reynard won’t remember any of your browsing history or cookies. However, downloads and new bookmarks will be saved." : {
+    "After you close a tab, LibreWolf won’t remember any of your browsing history or cookies. However, downloads and new bookmarks will be saved." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Po zavření panelu Reynard zapomene jakékoliv cookies a historii prohlížení. Stažené soubory a nové záložky budou nicméně uloženy."
+            "value" : "Po zavření panelu LibreWolf zapomene jakékoliv cookies a historii prohlížení. Stažené soubory a nové záložky budou nicméně uloženy."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nachdem du ein Tab geschlossen hast, speichert Reynard weder den Browserverlauf noch Cookies. Downloads und neue Lesezeichen werden jedoch gespeichert."
+            "value" : "Nachdem du ein Tab geschlossen hast, speichert LibreWolf weder den Browserverlauf noch Cookies. Downloads und neue Lesezeichen werden jedoch gespeichert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "After you close a tab, Reynard won’t remember any of your browsing history or cookies. However, downloads and new bookmarks will be saved."
+            "value" : "After you close a tab, LibreWolf won’t remember any of your browsing history or cookies. However, downloads and new bookmarks will be saved."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Après la fermeture d'un onglet, Reynard ne conservera pas votre historique de navigation ou vos cookies. Cependant, vos téléchargements et les marques pages ajoutés seront conservés. "
+            "value" : "Après la fermeture d'un onglet, LibreWolf ne conservera pas votre historique de navigation ou vos cookies. Cependant, vos téléchargements et les marques pages ajoutés seront conservés. "
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "タブを閉じると、Reynard は閲覧履歴や Cookie を一切保存しません。ただし、ダウンロードしたファイルや新しいブックマークは保存されます。"
+            "value" : "タブを閉じると、LibreWolf は閲覧履歴や Cookie を一切保存しません。ただし、ダウンロードしたファイルや新しいブックマークは保存されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "탭을 닫으면 Reynard에 방문 기록이나 쿠키가 저장되지 않습니다. 단, 다운로드 항목과 새로 추가한 북마크는 저장됩니다."
+            "value" : "탭을 닫으면 LibreWolf에 방문 기록이나 쿠키가 저장되지 않습니다. 단, 다운로드 항목과 새로 추가한 북마크는 저장됩니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Po zamknięciu karty Reynard nie będzie pamiętał historii przeglądania ani plików cookie. Pobrane pliki i nowe zakładki zostaną jednak zapisane."
+            "value" : "Po zamknięciu karty LibreWolf nie będzie pamiętał historii przeglądania ani plików cookie. Pobrane pliki i nowe zakładki zostaną jednak zapisane."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "После закрытия вкладки Reynard удалит историю поиска и файлы cookie. Скачанные файлы и новые закладки сохранятся.\n"
+            "value" : "После закрытия вкладки LibreWolf удалит историю поиска и файлы cookie. Скачанные файлы и новые закладки сохранятся.\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard sẽ không lưu lịch sử duyệt web hay cookie sau khi bạn đóng tab trong chế độ duyệt riêng tư. Tuy nhiên, các mục tải về và dấu trang mới vẫn sẽ được lưu."
+            "value" : "LibreWolf sẽ không lưu lịch sử duyệt web hay cookie sau khi bạn đóng tab trong chế độ duyệt riêng tư. Tuy nhiên, các mục tải về và dấu trang mới vẫn sẽ được lưu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "关闭标签页后，Reynard 不会记住任何浏览历史记录或 Cookie。但是，下载项目和新书签仍会保留。"
+            "value" : "关闭标签页后，LibreWolf 不会记住任何浏览历史记录或 Cookie。但是，下载项目和新书签仍会保留。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "關閉標籤頁後，Reynard 不會記住你的任何瀏覽記錄或 Cookie。不過，下載項目與新加入的書籤仍會儲存。"
+            "value" : "關閉標籤頁後，LibreWolf 不會記住你的任何瀏覽記錄或 Cookie。不過，下載項目與新加入的書籤仍會儲存。"
           }
         }
       }
@@ -14686,72 +14686,72 @@
         }
       }
     },
-    "Download Reynard (.tipa)" : {
+    "Download LibreWolf (.tipa)" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stáhnout Reynard (.tipa)"
+            "value" : "Stáhnout LibreWolf (.tipa)"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard herunterladen (.tipa)"
+            "value" : "LibreWolf herunterladen (.tipa)"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Download Reynard (.tipa)"
+            "value" : "Download LibreWolf (.tipa)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Télécharger Reynard (.tipa)"
+            "value" : "Télécharger LibreWolf (.tipa)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard (.tipa) をダウンロード"
+            "value" : "LibreWolf (.tipa) をダウンロード"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard 다운로드 (.tipa)"
+            "value" : "LibreWolf 다운로드 (.tipa)"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pobierz Reynard (.tipa)"
+            "value" : "Pobierz LibreWolf (.tipa)"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скачать Reynard (.tipa)\n"
+            "value" : "Скачать LibreWolf (.tipa)\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tải Reynard (.tipa)"
+            "value" : "Tải LibreWolf (.tipa)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下载 Reynard（.tipa）"
+            "value" : "下载 LibreWolf（.tipa）"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下載 Reynard（.tipa）"
+            "value" : "下載 LibreWolf（.tipa）"
           }
         }
       }
@@ -18129,12 +18129,12 @@
         }
       }
     },
-    "Import your bookmarks, history, and other browser data into Reynard." : {
+    "Import your bookmarks, history, and other browser data into LibreWolf." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Do Reynardu si z jiného prohlížeče můžete importovat vaše záložky, historii a ostatní data."
+            "value" : "Do LibreWolfu si z jiného prohlížeče můžete importovat vaše záložky, historii a ostatní data."
           }
         },
         "de" : {
@@ -18146,25 +18146,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Import your bookmarks, history, and other browser data into Reynard."
+            "value" : "Import your bookmarks, history, and other browser data into LibreWolf."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importez vos marque-pages, votre historique et d’autres données de navigation dans Reynard."
+            "value" : "Importez vos marque-pages, votre historique et d’autres données de navigation dans LibreWolf."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ブックマーク、履歴、その他のブラウザデータをReynardにインポートします。"
+            "value" : "ブックマーク、履歴、その他のブラウザデータをLibreWolfにインポートします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "북마크, 방문 기록 및 기타 브라우저 데이터를 Reynard로 가져옵니다."
+            "value" : "북마크, 방문 기록 및 기타 브라우저 데이터를 LibreWolf로 가져옵니다."
           }
         },
         "pl" : {
@@ -18182,13 +18182,13 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nhập dấu trang, lịch sử và dữ liệu trình duyệt khác vào Reynard."
+            "value" : "Nhập dấu trang, lịch sử và dữ liệu trình duyệt khác vào LibreWolf."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将书签、历史记录和其他浏览器数据导入 Reynard。"
+            "value" : "将书签、历史记录和其他浏览器数据导入 LibreWolf。"
           }
         },
         "zh-Hant" : {
@@ -18690,72 +18690,72 @@
         }
       }
     },
-    "Install the TrollStore version of Reynard to enable JIT automatically for improved performance and to ensure websites work properly." : {
+    "Install the TrollStore version of LibreWolf to enable JIT automatically for improved performance and to ensure websites work properly." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Když si nainstalujete verzi Reynardu pro TrollStore, JIT bude možno spustit automaticky, čímž se zlepší výkon aplikace a zajistí správné fungování stránek."
+            "value" : "Když si nainstalujete verzi LibreWolfu pro TrollStore, JIT bude možno spustit automaticky, čímž se zlepší výkon aplikace a zajistí správné fungování stránek."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installiere die TrollStore-Version von Reynard, um JIT automatisch zu aktivieren, die Leistung zu verbessern und sicherzustellen, dass Webseiten ordnungsgemäß funktionieren."
+            "value" : "Installiere die TrollStore-Version von LibreWolf, um JIT automatisch zu aktivieren, die Leistung zu verbessern und sicherzustellen, dass Webseiten ordnungsgemäß funktionieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Install the TrollStore version of Reynard to enable JIT automatically for improved performance and to ensure websites work properly."
+            "value" : "Install the TrollStore version of LibreWolf to enable JIT automatically for improved performance and to ensure websites work properly."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installer la version TrollStore de Reynard afin d'activer le JIT automatiquement pour améliorer les performances et s'assurer que les sites Web fonctionnent correctement."
+            "value" : "Installer la version TrollStore de LibreWolf afin d'activer le JIT automatiquement pour améliorer les performances et s'assurer que les sites Web fonctionnent correctement."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自動でJITを有効にするにはTrollStore版のReynardをインストールしてください。パフォーマンスの向上とサイトが正しく動作する事が期待できます。"
+            "value" : "自動でJITを有効にするにはTrollStore版のLibreWolfをインストールしてください。パフォーマンスの向上とサイトが正しく動作する事が期待できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "성능을 향상하고 웹사이트가 정상적으로 작동하도록 JIT를 자동으로 활성화하려면 TrollStore 버전의 Reynard를 설치하세요."
+            "value" : "성능을 향상하고 웹사이트가 정상적으로 작동하도록 JIT를 자동으로 활성화하려면 TrollStore 버전의 LibreWolf를 설치하세요."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zainstaluj wersję Reynard dostępną w TrollStore, aby automatycznie włączyć JIT i poprawić wydajność, a także zapewnić prawidłowe działanie stron internetowych."
+            "value" : "Zainstaluj wersję LibreWolf dostępną w TrollStore, aby automatycznie włączyć JIT i poprawić wydajność, a także zapewnić prawidłowe działanie stron internetowych."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Установите версию Reynard для TrollStore, чтобы автоматически включать JIT, повысить производительность и обеспечить правильную обработку сайтов.\n"
+            "value" : "Установите версию LibreWolf для TrollStore, чтобы автоматически включать JIT, повысить производительность и обеспечить правильную обработку сайтов.\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cài đặt phiên bản Reynard dành cho TrollStore để tự động bật JIT, từ đó cải thiện hiệu năng và giúp các trang web hoạt động bình thường."
+            "value" : "Cài đặt phiên bản LibreWolf dành cho TrollStore để tự động bật JIT, từ đó cải thiện hiệu năng và giúp các trang web hoạt động bình thường."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "安装 TrollStore 版 Reynard，即可自动启用 JIT，以提高性能并确保网站正常工作。"
+            "value" : "安装 TrollStore 版 LibreWolf，即可自动启用 JIT，以提高性能并确保网站正常工作。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "安裝 TrollStore 版 Reynard，即可自動啟用 JIT，提升效能並確保網站能正常運作。"
+            "value" : "安裝 TrollStore 版 LibreWolf，即可自動啟用 JIT，提升效能並確保網站能正常運作。"
           }
         }
       }
@@ -19052,7 +19052,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieses Problem tritt äußerst selten auf! Stelle sicher, dass die TrollStore-Installation oder Jailbreak-Umgebung ordnungsgemäß konfiguriert ist.\n\nDu kannst den Reynard vorübergehend bis zum nächsten Start ohne JIT nutzen, indem der JIT-Less-Modus aktiviert wird."
+            "value" : "Dieses Problem tritt äußerst selten auf! Stelle sicher, dass die TrollStore-Installation oder Jailbreak-Umgebung ordnungsgemäß konfiguriert ist.\n\nDu kannst den LibreWolf vorübergehend bis zum nächsten Start ohne JIT nutzen, indem der JIT-Less-Modus aktiviert wird."
           }
         },
         "en" : {
@@ -26153,7 +26153,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bitte überprüfe, ob die Pairing-Datei gültig ist, dein Loopback-VPN aktiviert ist und du mit einem stabilen WLAN-Netzwerk verbunden bist.\n\nDu kannst den Reynard vorübergehend bis zum nächsten Start ohne JIT nutzen, indem der JIT-Less-Modus aktiviert wird."
+            "value" : "Bitte überprüfe, ob die Pairing-Datei gültig ist, dein Loopback-VPN aktiviert ist und du mit einem stabilen WLAN-Netzwerk verbunden bist.\n\nDu kannst den LibreWolf vorübergehend bis zum nächsten Start ohne JIT nutzen, indem der JIT-Less-Modus aktiviert wird."
           }
         },
         "en" : {
@@ -26212,13 +26212,13 @@
         }
       }
     },
-    "Please check that your pairing file is valid. If it wasn't generated with iloader, it might no longer work with Reynard. Generate a new one with iloader, import it in Settings, then enable JIT again.\n\nYou may use the browser without JIT temporarily until the next launch by activating JIT-Less Mode." : {
+    "Please check that your pairing file is valid. If it wasn't generated with iloader, it might no longer work with LibreWolf. Generate a new one with iloader, import it in Settings, then enable JIT again.\n\nYou may use the browser without JIT temporarily until the next launch by activating JIT-Less Mode." : {
       "comment" : "Paragraph break intentional",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Please check that your pairing file is valid. If it wasn't generated with iloader, it might no longer work with Reynard. Generate a new one with iloader, import it in Settings, then enable JIT again.\n\nYou may use the browser without JIT temporarily until the next launch by activating JIT-Less Mode."
+            "value" : "Please check that your pairing file is valid. If it wasn't generated with iloader, it might no longer work with LibreWolf. Generate a new one with iloader, import it in Settings, then enable JIT again.\n\nYou may use the browser without JIT temporarily until the next launch by activating JIT-Less Mode."
           }
         }
       }
@@ -26994,72 +26994,72 @@
         }
       }
     },
-    "Quit Reynard" : {
+    "Quit LibreWolf" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukončit Reynard"
+            "value" : "Ukončit LibreWolf"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard beenden"
+            "value" : "LibreWolf beenden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quit Reynard"
+            "value" : "Quit LibreWolf"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quitter Reynard"
+            "value" : "Quitter LibreWolf"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynardを閉じる"
+            "value" : "LibreWolfを閉じる"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard 종료"
+            "value" : "LibreWolf 종료"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wyjdź z Reynard"
+            "value" : "Wyjdź z LibreWolf"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закрыть Reynard\n"
+            "value" : "Закрыть LibreWolf\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thoát Reynard"
+            "value" : "Thoát LibreWolf"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "退出 Reynard"
+            "value" : "退出 LibreWolf"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "結束 Reynard"
+            "value" : "結束 LibreWolf"
           }
         }
       }
@@ -29239,142 +29239,142 @@
         }
       }
     },
-    "Reynard Browser" : {
+    "LibreWolf" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prohlížeč Reynard"
+            "value" : "Prohlížeč LibreWolf"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard-Browser"
+            "value" : "LibreWolf-Browser"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard Browser"
+            "value" : "LibreWolf"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Navigateur Web Reynard"
+            "value" : "Navigateur Web LibreWolf"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard Browser"
+            "value" : "LibreWolf"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard 브라우저"
+            "value" : "LibreWolf 브라우저"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard Browser"
+            "value" : "LibreWolf"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard Browser\n"
+            "value" : "LibreWolf\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trình duyệt Reynard"
+            "value" : "Trình duyệt LibreWolf"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard 浏览器"
+            "value" : "LibreWolf 浏览器"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard 瀏覽器"
+            "value" : "LibreWolf 瀏覽器"
           }
         }
       }
     },
-    "Reynard won’t remember any of your browsing history or cookies. However, downloads and new bookmarks will be saved." : {
+    "LibreWolf won’t remember any of your browsing history or cookies. However, downloads and new bookmarks will be saved." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard si nebude pamatovat vaši historii prohlížení ani cookies. Stažené soubory a nové záložky budou nicméně uloženy."
+            "value" : "LibreWolf si nebude pamatovat vaši historii prohlížení ani cookies. Stažené soubory a nové záložky budou nicméně uloženy."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard speichert weder den Browserverlauf noch Cookies. Downloads und neue Lesezeichen werden jedoch gespeichert."
+            "value" : "LibreWolf speichert weder den Browserverlauf noch Cookies. Downloads und neue Lesezeichen werden jedoch gespeichert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard won’t remember any of your browsing history or cookies. However, downloads and new bookmarks will be saved."
+            "value" : "LibreWolf won’t remember any of your browsing history or cookies. However, downloads and new bookmarks will be saved."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard ne conservera pas votre historique de recherche ou vos cookies. Cependant, vos téléchargements et les marques pages ajoutés seront conservés. "
+            "value" : "LibreWolf ne conservera pas votre historique de recherche ou vos cookies. Cependant, vos téléchargements et les marques pages ajoutés seront conservés. "
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一度タブを閉じるとReynardは履歴とクッキーの情報を削除しますが、ダウンロードや新しいブックマークは保存されます"
+            "value" : "一度タブを閉じるとLibreWolfは履歴とクッキーの情報を削除しますが、ダウンロードや新しいブックマークは保存されます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard에 방문 기록이나 쿠키가 저장되지 않습니다. 단, 다운로드 항목과 새로 추가한 북마크는 저장됩니다."
+            "value" : "LibreWolf에 방문 기록이나 쿠키가 저장되지 않습니다. 단, 다운로드 항목과 새로 추가한 북마크는 저장됩니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard nie będzie zapamiętywał historii przeglądania ani plików cookie. Pobrane pliki i nowe zakładki zostaną jednak zapisane."
+            "value" : "LibreWolf nie będzie zapamiętywał historii przeglądania ani plików cookie. Pobrane pliki i nowe zakładki zostaną jednak zapisane."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard не сохранит историю посещений и файлы cookie. Скачанные файлы и новые закладки при этом сохранятся.\n"
+            "value" : "LibreWolf не сохранит историю посещений и файлы cookie. Скачанные файлы и новые закладки при этом сохранятся.\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard sẽ không lưu lịch sử duyệt web hay cookie nào của bạn trong chế độ duyệt riêng tư. Tuy nhiên, các mục tải về và dấu trang mới vẫn sẽ được lưu."
+            "value" : "LibreWolf sẽ không lưu lịch sử duyệt web hay cookie nào của bạn trong chế độ duyệt riêng tư. Tuy nhiên, các mục tải về và dấu trang mới vẫn sẽ được lưu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard 不会记住任何浏览历史记录或 Cookie。但是，下载项目和新书签仍会保留。"
+            "value" : "LibreWolf 不会记住任何浏览历史记录或 Cookie。但是，下载项目和新书签仍会保留。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reynard 不會記住你的任何瀏覽記錄或 Cookie。不過，下載項目和新增的書籤仍會保留。"
+            "value" : "LibreWolf 不會記住你的任何瀏覽記錄或 Cookie。不過，下載項目和新增的書籤仍會保留。"
           }
         }
       }
@@ -32884,72 +32884,72 @@
         }
       }
     },
-    "Since this is your first time enabling JIT, Reynard needs to download and mount the Developer Disk Image. This is required for JIT to work properly." : {
+    "Since this is your first time enabling JIT, LibreWolf needs to download and mount the Developer Disk Image. This is required for JIT to work properly." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jelikož JIT zapínáte poprvé, Reynard potřebuje stáhnout a připojit Developer Disk Image. K správnému fungování JIT je to potřeba."
+            "value" : "Jelikož JIT zapínáte poprvé, LibreWolf potřebuje stáhnout a připojit Developer Disk Image. K správnému fungování JIT je to potřeba."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Da JIT zum ersten Mal aktiviert wird, muss Reynard das Developer-Disk-Image herunterladen und einbinden. Dies ist erforderlich, damit JIT ordnungsgemäß funktioniert."
+            "value" : "Da JIT zum ersten Mal aktiviert wird, muss LibreWolf das Developer-Disk-Image herunterladen und einbinden. Dies ist erforderlich, damit JIT ordnungsgemäß funktioniert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Since this is your first time enabling JIT, Reynard needs to download and mount the Developer Disk Image. This is required for JIT to work properly."
+            "value" : "Since this is your first time enabling JIT, LibreWolf needs to download and mount the Developer Disk Image. This is required for JIT to work properly."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puisque c'est la première fois que vous activez le JIT, Reynard doit télécharger et monter l'Image Disque de développeur. Ceci est obligatoire pour le bon fonctionnement du JIT."
+            "value" : "Puisque c'est la première fois que vous activez le JIT, LibreWolf doit télécharger et monter l'Image Disque de développeur. Ceci est obligatoire pour le bon fonctionnement du JIT."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "初めてJITを有効するにあたって正しく動作させるためにはReynardはデベロッパーディスクイメージのダウンロードとマウントが必要です。"
+            "value" : "初めてJITを有効するにあたって正しく動作させるためにはLibreWolfはデベロッパーディスクイメージのダウンロードとマウントが必要です。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JIT를 처음 활성화하므로 Reynard에서 개발자 디스크 이미지를 다운로드하고 마운트해야 합니다. 이는 JIT가 정상적으로 작동하는 데 필요합니다."
+            "value" : "JIT를 처음 활성화하므로 LibreWolf에서 개발자 디스크 이미지를 다운로드하고 마운트해야 합니다. 이는 JIT가 정상적으로 작동하는 데 필요합니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ponieważ włączasz JIT po raz pierwszy, Reynard musi pobrać i zamontować obraz dysku deweloperskiego. Jest to wymagane do prawidłowego działania JIT."
+            "value" : "Ponieważ włączasz JIT po raz pierwszy, LibreWolf musi pobrać i zamontować obraz dysku deweloperskiego. Jest to wymagane do prawidłowego działania JIT."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поскольку вы включаете JIT впервые, Reynard необходимо скачать и смонтировать Developer Disk Image. Это требуется для корректной работы JIT.\n"
+            "value" : "Поскольку вы включаете JIT впервые, LibreWolf необходимо скачать и смонтировать Developer Disk Image. Это требуется для корректной работы JIT.\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vì đây là lần đầu bạn bật JIT, Reynard cần tải về và gắn ảnh đĩa dành cho nhà phát triển để JIT hoạt động bình thường."
+            "value" : "Vì đây là lần đầu bạn bật JIT, LibreWolf cần tải về và gắn ảnh đĩa dành cho nhà phát triển để JIT hoạt động bình thường."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "由于这是你首次启用 JIT，Reynard 需要下载并挂载“开发者磁盘映像”。这对 JIT 正常工作是必需的。"
+            "value" : "由于这是你首次启用 JIT，LibreWolf 需要下载并挂载“开发者磁盘映像”。这对 JIT 正常工作是必需的。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "由於這是你第一次啟用 JIT，Reynard 需要下載並掛載開發者磁碟映像檔。這是 JIT 正常運作的必要步驟。"
+            "value" : "由於這是你第一次啟用 JIT，LibreWolf 需要下載並掛載開發者磁碟映像檔。這是 JIT 正常運作的必要步驟。"
           }
         }
       }
@@ -34707,12 +34707,12 @@
         }
       }
     },
-    "The file is not a valid Reynard, Safari, or Chrome Takeout history." : {
+    "The file is not a valid LibreWolf, Safari, or Chrome Takeout history." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Soubor není platnou historií Reynardu, Safari nebo Chromu."
+            "value" : "Soubor není platnou historií LibreWolfu, Safari nebo Chromu."
           }
         },
         "de" : {
@@ -34724,25 +34724,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The file is not a valid Reynard, Safari, or Chrome Takeout history."
+            "value" : "The file is not a valid LibreWolf, Safari, or Chrome Takeout history."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le fichier n’est pas un historique Reynard, Safari ou Chrome Takeout valide."
+            "value" : "Le fichier n’est pas un historique LibreWolf, Safari ou Chrome Takeout valide."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このファイルは、有効なReynard、Safari、またはChrome Takeoutの履歴ファイルではありません。"
+            "value" : "このファイルは、有効なLibreWolf、Safari、またはChrome Takeoutの履歴ファイルではありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "유효한 Reynard, Safari 또는 Chrome 테이크아웃 방문 기록 파일이 아닙니다."
+            "value" : "유효한 LibreWolf, Safari 또는 Chrome 테이크아웃 방문 기록 파일이 아닙니다."
           }
         },
         "pl" : {
@@ -34760,13 +34760,13 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tệp không phải là tệp lịch sử hợp lệ của Reynard, Safari hoặc Chrome Takeout."
+            "value" : "Tệp không phải là tệp lịch sử hợp lệ của LibreWolf, Safari hoặc Chrome Takeout."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "该文件不是有效的 Reynard、Safari 或 Chrome Takeout 历史记录。"
+            "value" : "该文件不是有效的 LibreWolf、Safari 或 Chrome Takeout 历史记录。"
           }
         },
         "zh-Hant" : {
@@ -35013,7 +35013,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les fichiers d'Image Disque de développeur nécessaires ont l'activation du JIT sont introuvables. \n\nLe JIT a été désactivé. Veuillez quitter Reynard en utilisant le bouton ci-dessous, puis réactivez le JIT depuis les paramètres du navigateur."
+            "value" : "Les fichiers d'Image Disque de développeur nécessaires ont l'activation du JIT sont introuvables. \n\nLe JIT a été désactivé. Veuillez quitter LibreWolf en utilisant le bouton ci-dessous, puis réactivez le JIT depuis les paramètres du navigateur."
           }
         },
         "ja" : {
@@ -35481,72 +35481,72 @@
         }
       }
     },
-    "This add-on isn’t supported by this version of Reynard and has been disabled." : {
+    "This add-on isn’t supported by this version of LibreWolf and has been disabled." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toto rozšíření není podporováno touto verzí Reynardu a bylo zakázáno."
+            "value" : "Toto rozšíření není podporováno touto verzí LibreWolfu a bylo zakázáno."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieses Add-on wird von dieser Version von Reynard nicht unterstützt und wurde deaktiviert."
+            "value" : "Dieses Add-on wird von dieser Version von LibreWolf nicht unterstützt und wurde deaktiviert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This add-on isn’t supported by this version of Reynard and has been disabled."
+            "value" : "This add-on isn’t supported by this version of LibreWolf and has been disabled."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette extension n'est pas prise en charge par cette version de Reynard et a été désactivée."
+            "value" : "Cette extension n'est pas prise en charge par cette version de LibreWolf et a été désactivée."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このアドオンは現在使用中のReynardのバージョンは対応していませんので無効化されました"
+            "value" : "このアドオンは現在使用中のLibreWolfのバージョンは対応していませんので無効化されました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 부가 기능은 현재 버전의 Reynard에서 지원되지 않아 비활성화되었습니다."
+            "value" : "이 부가 기능은 현재 버전의 LibreWolf에서 지원되지 않아 비활성화되었습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ten dodatek nie jest obsługiwany przez tę wersję Reynard i został wyłączony."
+            "value" : "Ten dodatek nie jest obsługiwany przez tę wersję LibreWolf i został wyłączony."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Эта версия Reynard не поддерживает дополнение, поэтому оно отключено.\n"
+            "value" : "Эта версия LibreWolf не поддерживает дополнение, поэтому оно отключено.\n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiện ích mở rộng này không được phiên bản Reynard hiện tại hỗ trợ nên đã bị tắt."
+            "value" : "Tiện ích mở rộng này không được phiên bản LibreWolf hiện tại hỗ trợ nên đã bị tắt."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此版本的 Reynard 不支持此插件，已将其停用。"
+            "value" : "此版本的 LibreWolf 不支持此插件，已将其停用。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此版本的 Reynard 不支援此附加元件，因此已將其停用。"
+            "value" : "此版本的 LibreWolf 不支援此附加元件，因此已將其停用。"
           }
         }
       }
@@ -35691,7 +35691,7 @@
         }
       }
     },
-    "This version of Reynard Browser is no longer supported and will not receive further updates." : {
+    "This version of LibreWolf is no longer supported and will not receive further updates." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -35708,7 +35708,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This version of Reynard Browser is no longer supported and will not receive further updates."
+            "value" : "This version of LibreWolf is no longer supported and will not receive further updates."
           }
         },
         "fr" : {
@@ -35761,7 +35761,7 @@
         }
       }
     },
-    "This version of Reynard Browser will not receive further updates. Some websites and features may stop working." : {
+    "This version of LibreWolf will not receive further updates. Some websites and features may stop working." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -35778,7 +35778,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This version of Reynard Browser will not receive further updates. Some websites and features may stop working."
+            "value" : "This version of LibreWolf will not receive further updates. Some websites and features may stop working."
           }
         },
         "fr" : {
@@ -37792,7 +37792,7 @@
         }
       }
     },
-    "Update Reynard Browser" : {
+    "Update LibreWolf" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -37809,7 +37809,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Update Reynard Browser"
+            "value" : "Update LibreWolf"
           }
         },
         "fr" : {
@@ -39686,72 +39686,72 @@
         }
       }
     },
-    "When the download finishes, choose the app that you used to sideload Reynard in the share sheet to install the update." : {
+    "When the download finishes, choose the app that you used to sideload LibreWolf in the share sheet to install the update." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jakmile bude stahování dokončeno, pro instalaci vyberte v menu Sdílet tu aplikaci, pomocí které jste nainstalovali Reynard."
+            "value" : "Jakmile bude stahování dokončeno, pro instalaci vyberte v menu Sdílet tu aplikaci, pomocí které jste nainstalovali LibreWolf."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sobald der Download abgeschlossen ist, wähle im Share Sheet die App aus, mit der du Reynard installiert hast, um das Update anzuwenden."
+            "value" : "Sobald der Download abgeschlossen ist, wähle im Share Sheet die App aus, mit der du LibreWolf installiert hast, um das Update anzuwenden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When the download finishes, choose the app that you used to sideload Reynard in the share sheet to install the update."
+            "value" : "When the download finishes, choose the app that you used to sideload LibreWolf in the share sheet to install the update."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A la fin du téléchargement, veuillez choisir l'application avec laquelle vous avez installé Reynard depuis la fiche de partage afin de terminer la mise à jour."
+            "value" : "A la fin du téléchargement, veuillez choisir l'application avec laquelle vous avez installé LibreWolf depuis la fiche de partage afin de terminer la mise à jour."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ダウンロードが完了したら、共有画面でReynardのサイドロードに使用したアプリを選択してアップデートをインストールしてください。"
+            "value" : "ダウンロードが完了したら、共有画面でLibreWolfのサイドロードに使用したアプリを選択してアップデートをインストールしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다운로드가 완료되면 공유 시트에서 Reynard를 사이드로드할 때 사용한 앱을 선택하여 업데이트를 설치하세요."
+            "value" : "다운로드가 완료되면 공유 시트에서 LibreWolf를 사이드로드할 때 사용한 앱을 선택하여 업데이트를 설치하세요."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Po zakończeniu pobierania wybierz w menu udostępniania aplikację, której użyłeś do pobrania (sideload) Reynard, aby zainstalować aktualizację."
+            "value" : "Po zakończeniu pobierania wybierz w menu udostępniania aplikację, której użyłeś do pobrania (sideload) LibreWolf, aby zainstalować aktualizację."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Когда загрузка завершится, выберите в меню «Поделиться» приложение, с помощью которого вы устанавливали Reynard, чтобы установить обновление.   \n"
+            "value" : "Когда загрузка завершится, выберите в меню «Поделиться» приложение, с помощью которого вы устанавливали LibreWolf, чтобы установить обновление.   \n"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi tải xong, hãy chọn ứng dụng bạn đã dùng để cài đặt Reynard trong phần chia sẻ, rồi dùng ứng dụng đó để cài đặt bản cập nhật."
+            "value" : "Khi tải xong, hãy chọn ứng dụng bạn đã dùng để cài đặt LibreWolf trong phần chia sẻ, rồi dùng ứng dụng đó để cài đặt bản cập nhật."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下载完成后，在共享表单中选取你用于侧载 Reynard 的 App 以安装更新。"
+            "value" : "下载完成后，在共享表单中选取你用于侧载 LibreWolf 的 App 以安装更新。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下載完成後，請在分享表單中選擇你用來側載 Reynard 的 App，以安裝更新。"
+            "value" : "下載完成後，請在分享表單中選擇你用來側載 LibreWolf 的 App，以安裝更新。"
           }
         }
       }

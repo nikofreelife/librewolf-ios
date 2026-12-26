@@ -241,7 +241,7 @@ final class WebContentErrorView: UIView, UITextViewDelegate {
             let linkText = NSLocalizedString("report the problem", comment: "Inline link in the Page Stopped Working message")
             attributedText.addAttribute(
                 .link,
-                value: URL(string: "https://github.com/minh-ton/reynard-browser/issues")!,
+                value: URL(string: "https://github.com/nikofreelife/librewolf-ios/issues")!,
                 range: (message as NSString).range(of: linkText)
             )
         }

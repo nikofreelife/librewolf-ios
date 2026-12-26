@@ -11,7 +11,7 @@
 			<string>io.github.nikofreelife.librewolf</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>reynard</string>
+				<string>librewolf</string>
 				<string>http</string>
 				<string>https</string>
 			</array>

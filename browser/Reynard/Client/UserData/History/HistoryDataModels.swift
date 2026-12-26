@@ -33,7 +33,7 @@ nonisolated enum HistoryDataError: LocalizedError {
         case .invalidJSON:
             return NSLocalizedString("The history file contains invalid or incomplete JSON.", comment: "")
         case .unrecognizedFormat, .invalidMetadata:
-            return NSLocalizedString("The file is not a valid Reynard, Safari, or Chrome Takeout history.", comment: "")
+            return NSLocalizedString("The file is not a valid LibreWolf, Safari, or Chrome Takeout history.", comment: "")
         case .invalidDeduplicationTolerance:
             return "The duplicate time tolerance must be zero or greater."
         case .invalidStoredTimestamp:

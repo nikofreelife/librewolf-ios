@@ -57,7 +57,7 @@ final class PerformanceRecommendationCollectionViewCell: UICollectionViewCell, H
             case .enableInAppJIT:
                 return NSLocalizedString("Enable JIT to improve performance and ensure websites work properly.", comment: "")
             case .installTrollStore:
-                return NSLocalizedString("Install the TrollStore version of Reynard to enable JIT automatically for improved performance and to ensure websites work properly.", comment: "")
+                return NSLocalizedString("Install the TrollStore version of LibreWolf to enable JIT automatically for improved performance and to ensure websites work properly.", comment: "")
             }
         }
         
@@ -75,7 +75,7 @@ final class PerformanceRecommendationCollectionViewCell: UICollectionViewCell, H
             case .enableInAppJIT:
                 return NSLocalizedString("Open Settings", comment: "")
             case .installTrollStore:
-                return NSLocalizedString("Download Reynard (.tipa)", comment: "")
+                return NSLocalizedString("Download LibreWolf (.tipa)", comment: "")
             }
         }
         

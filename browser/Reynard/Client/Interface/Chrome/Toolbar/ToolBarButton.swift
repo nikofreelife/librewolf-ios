@@ -150,7 +150,10 @@ final class ToolbarButton: UIButton {
         guard toolbarButtonType != .item(.downloads) else {
             return
         }
-        setImage(UIImage(named: symbolName), for: .normal)
+        setImage(UIImage(named: symbolName) ?? UIImage(systemName: symbolName), for: .normal)
+        if case .item(let item) = toolbarButtonType {
+            accessibilityLabel = item.title
+        }
         let pointSize = toolbarButtonType == .item(.newTab)
         ? UX.newTabSymbolPointSize
         : UX.standardSymbolPointSize

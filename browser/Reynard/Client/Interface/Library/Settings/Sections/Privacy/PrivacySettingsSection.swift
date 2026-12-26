@@ -9,6 +9,7 @@ import UIKit
 
 struct PrivacySettingsSection {
     enum Row: CaseIterable {
+        case libreWolf
         case sitePermissions
         case httpsOnlyMode
         case dnsOverHTTPS
@@ -25,6 +26,8 @@ struct PrivacySettingsSection {
         }
         
         switch Row.allCases[index] {
+        case .libreWolf:
+            return SettingsViewUtils.disclosureCell(title: "LibreWolf")
         case .sitePermissions:
             return SettingsViewUtils.disclosureCell(title: NSLocalizedString("Website Permissions", comment: ""))
         case .httpsOnlyMode:
@@ -42,6 +45,8 @@ struct PrivacySettingsSection {
         }
         
         switch Row.allCases[index] {
+        case .libreWolf:
+            viewController.navigationController?.pushViewController(LibreWolfPreferencesViewController(), animated: true)
         case .sitePermissions:
             let destination = SitePermissionsViewController()
             viewController.navigationController?.pushViewController(destination, animated: true)

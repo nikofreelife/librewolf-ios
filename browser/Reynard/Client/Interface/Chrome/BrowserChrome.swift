@@ -20,6 +20,7 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
         static let minimizedToolbarContentHeight: CGFloat = 24
         static let minimizedTextFontSize: CGFloat = 13
         static let minimizedToolbarTouchMargin: CGFloat = 5
+        static let newTabButtonWidth: CGFloat = 44
     }
     
     enum PresentationState {
@@ -79,6 +80,8 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
     var onShowFindInPage: (() -> Void)?
     var onShowPageZoom: (() -> Void)?
     var onHideToolbar: (() -> Void)?
+    var onSiteProtection: (() -> Void)?
+    var onUBlockOrigin: (() -> Void)?
     var onOverlayDismiss: (() -> Void)?
     var onPageZoomOut: (() -> Void)?
     var onPageZoomIn: (() -> Void)?
@@ -98,6 +101,17 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
     
     let tabBar = TabBar()
     let tabBarDropExpansionView = TabBarDropExpansionView()
+    private lazy var newTabButton = ToolbarButton(
+        buttonType: .item(.newTab),
+        target: self,
+        action: #selector(newTabButtonTapped)
+    )
+    /// Its bottom edge is the bottom of the tab strip and toolbar, whichever comes last.
+    private let topChromeGuide = UILayoutGuide()
+    private var tabsBelowToolbarConstraints: [NSLayoutConstraint] = []
+    private var tabsAboveToolbarConstraints: [NSLayoutConstraint] = []
+    private var tabStripTopConstraint: NSLayoutConstraint!
+    private(set) var showsTabsAboveToolbar = false
     private lazy var tabBarHoverPreview = TabBarHoverPreview(tabBar: tabBar)
     private let topToolbar: TopToolbar
     private let bottomToolbar: BottomToolbar
@@ -192,8 +206,8 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
         return topToolbar.bottomAnchor
     }
     
-    var tabBarBottomAnchor: NSLayoutYAxisAnchor {
-        return tabBar.bottomAnchor
+    var topChromeBottomAnchor: NSLayoutYAxisAnchor {
+        return topChromeGuide.bottomAnchor
     }
     
     var bottomToolbarTopAnchor: NSLayoutYAxisAnchor {
@@ -243,6 +257,14 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
         return rects
     }
     
+    func popoverSourceView(for item: ToolbarItem) -> UIView? {
+        return topToolbar.popoverSourceView(for: item)
+    }
+    
+    func setApplicationMenu(_ menu: UIMenu) {
+        topToolbar.setApplicationMenu(menu)
+    }
+    
     func sharePopoverSourceView() -> UIView {
         guard let state else { return bottomToolbar.sharePopoverSourceView() }
         return state.mode == .phone
@@ -287,9 +309,13 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
             bottomState = resolvedBottomState(for: state)
         }
         
+        setTabsAboveToolbar(state.interfaceIdiom == .pad && state.mode == .pad)
+        tabStripTopConstraint.constant = state.topInset
+        newTabButton.isHidden = !showsTabsAboveToolbar || state.presentation != .browsing
         topToolbar.apply(
             state: topState,
             topInset: state.topInset,
+            tabStripHeight: showsTabsAboveToolbar ? tabBar.standardHeight : 0,
             interfaceIdiom: state.interfaceIdiom,
             sidebarButtonVisible: state.sidebarButtonVisible
         )
@@ -301,6 +327,17 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
             state.search.showsAddressBarDismissButton && state.presentation == .browsing,
             animated: state.animatesChromeStateChanges
         )
+    }
+    
+    private func setTabsAboveToolbar(_ isAbove: Bool) {
+        guard isAbove != showsTabsAboveToolbar else {
+            return
+        }
+        
+        showsTabsAboveToolbar = isAbove
+        NSLayoutConstraint.deactivate(isAbove ? tabsBelowToolbarConstraints : tabsAboveToolbarConstraints)
+        NSLayoutConstraint.activate(isAbove ? tabsAboveToolbarConstraints : tabsBelowToolbarConstraints)
+        topToolbar.extendBackground(to: isAbove ? topToolbar.bottomAnchor : tabBar.bottomAnchor)
     }
     
     func dockAddressBar(offset: CGFloat) {
@@ -700,6 +737,10 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
         actionBar.onKeyboardDismissal = { [weak self] in self?.onKeyboardDismissal?() }
     }
     
+    @objc private func newTabButtonTapped() {
+        onNewTab?()
+    }
+    
     @objc private func expandToolbar() {
         onToolbarExpansionRequested?()
     }
@@ -721,6 +762,9 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
         case .findInPage: onShowFindInPage?()
         case .pageZoom: onShowPageZoom?()
         case .hideToolbar: onHideToolbar?()
+        case .siteProtection: onSiteProtection?()
+        case .uBlockOrigin: onUBlockOrigin?()
+        case .applicationMenu: onLibrary?()
         }
     }
     
@@ -776,7 +820,9 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
         guard squishesTopToolbar else {
             let tabBarAlpha = 1 - tabBarCollapseOffset / max(tabBar.bounds.height, 1)
             let addressBarSquishProgress = state?.mode == .compact ? appearance.textMinimizationProgress : 0
-            tabBar.setCollapseOffset(tabBarCollapseOffset, alpha: tabBarAlpha)
+            tabBar.setCollapseOffset(tabBarCollapseOffset, alpha: showsTabsAboveToolbar ? appearance.buttonAlpha : tabBarAlpha)
+            newTabButton.alpha = appearance.buttonAlpha
+            newTabButton.transform = tabBar.transform
             topToolbar.setSquish(factor: 1, anchorY: 0, buttonsAlpha: appearance.buttonAlpha)
             addressBar.setMinimizationAppearance(
                 buttonAlpha: appearance.buttonAlpha,
@@ -791,6 +837,8 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
         let contentAlpha = squishedContentAlpha(for: squishFactor)
         toolbarSquishFactor = squishFactor
         tabBar.setCollapseOffset(tabBarCollapseOffset, alpha: contentAlpha)
+        newTabButton.alpha = contentAlpha
+        newTabButton.transform = tabBar.transform
         topToolbar.setSquish(
             factor: squishFactor,
             anchorY: UX.minimizedToolbarContentHeight / 2,
@@ -930,7 +978,10 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
     
     private func configureHierarchy() {
         addSubview(topToolbar)
+        addLayoutGuide(topChromeGuide)
         addSubview(tabBar)
+        newTabButton.isHidden = true
+        addSubview(newTabButton)
         addSubview(tabBarDropExpansionView)
         addSubview(bottomToolbar)
         addSubview(toolbarTextLabel)
@@ -940,19 +991,48 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
         addSubview(actionBar)
         addSubview(tabBarHoverPreview)
         tabBar.hoverPreview = tabBarHoverPreview
+        tabBarHoverPreview.pageTop = { [weak self] in self?.topChromeGuide.layoutFrame.maxY ?? 0 }
     }
     
     private func configureConstraints() {
         overlayWidthConstraint = overlayContentView.widthAnchor.constraint(equalToConstant: 0)
         overlayHeightConstraint = overlayContentView.heightAnchor.constraint(equalToConstant: 0)
+        
+        // The tab strip shares its row with the window controls on iPadOS 26.
+        let tabStripGuide: UILayoutGuide
+        if #available(iOS 26.0, *) {
+            tabStripGuide = layoutGuide(for: .safeArea(cornerAdaptation: .horizontal))
+        } else {
+            tabStripGuide = safeAreaLayoutGuide
+        }
+        tabStripTopConstraint = tabBar.topAnchor.constraint(equalTo: topAnchor)
+        tabsAboveToolbarConstraints = [
+            tabStripTopConstraint,
+            tabBar.leadingAnchor.constraint(equalTo: tabStripGuide.leadingAnchor),
+            tabBar.trailingAnchor.constraint(equalTo: newTabButton.leadingAnchor),
+            topChromeGuide.bottomAnchor.constraint(equalTo: topToolbar.bottomAnchor),
+        ]
+        tabsBelowToolbarConstraints = [
+            tabBar.topAnchor.constraint(equalTo: topToolbar.bottomAnchor),
+            tabBar.leadingAnchor.constraint(equalTo: leadingAnchor),
+            tabBar.trailingAnchor.constraint(equalTo: trailingAnchor),
+            topChromeGuide.bottomAnchor.constraint(equalTo: tabBar.bottomAnchor),
+        ]
+        NSLayoutConstraint.activate(tabsBelowToolbarConstraints)
+        
         NSLayoutConstraint.activate([
+            topChromeGuide.leadingAnchor.constraint(equalTo: leadingAnchor),
+            topChromeGuide.trailingAnchor.constraint(equalTo: trailingAnchor),
+            topChromeGuide.topAnchor.constraint(equalTo: topAnchor),
+            
+            newTabButton.trailingAnchor.constraint(equalTo: tabStripGuide.trailingAnchor),
+            newTabButton.widthAnchor.constraint(equalToConstant: UX.newTabButtonWidth),
+            newTabButton.heightAnchor.constraint(equalToConstant: tabBar.standardHeight),
+            newTabButton.topAnchor.constraint(equalTo: tabBar.topAnchor),
+            
             topToolbar.leadingAnchor.constraint(equalTo: leadingAnchor),
             topToolbar.trailingAnchor.constraint(equalTo: trailingAnchor),
             topToolbar.topAnchor.constraint(equalTo: topAnchor),
-            
-            tabBar.leadingAnchor.constraint(equalTo: leadingAnchor),
-            tabBar.trailingAnchor.constraint(equalTo: trailingAnchor),
-            tabBar.topAnchor.constraint(equalTo: topToolbar.bottomAnchor),
             
             tabBarDropExpansionView.leadingAnchor.constraint(equalTo: leadingAnchor),
             tabBarDropExpansionView.trailingAnchor.constraint(equalTo: trailingAnchor),
@@ -963,7 +1043,7 @@ final class BrowserChrome: UIView, UIGestureRecognizerDelegate {
             bottomToolbar.trailingAnchor.constraint(equalTo: trailingAnchor),
             bottomToolbar.bottomAnchor.constraint(equalTo: bottomAnchor),
             
-            overlayDismissView.topAnchor.constraint(equalTo: tabBar.bottomAnchor),
+            overlayDismissView.topAnchor.constraint(equalTo: topChromeGuide.bottomAnchor),
             overlayDismissView.leadingAnchor.constraint(equalTo: leadingAnchor),
             overlayDismissView.trailingAnchor.constraint(equalTo: trailingAnchor),
             overlayDismissView.bottomAnchor.constraint(equalTo: bottomToolbar.topAnchor),

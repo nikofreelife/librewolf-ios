@@ -324,9 +324,18 @@ final class ToolbarController: NSObject, UIGestureRecognizerDelegate {
             return (topToolbarHeight + bottomToolbarHeight, topToolbarHeight)
         case .pad:
             let topChromeHeight =
-            topToolbarHeight + (tabBar.visibility != .hidden ? tabBar.bounds.height : 0)
+            topToolbarHeight + collapsingTabBarHeight
             return (topChromeHeight, topChromeHeight)
         }
+    }
+    
+    /// The height of a tab bar that collapses before the toolbar does. Tabs above the
+    /// toolbar are part of the toolbar's own height and collapse with it.
+    private var collapsingTabBarHeight: CGFloat {
+        guard tabBar.visibility != .hidden, !browserChrome.showsTabsAboveToolbar else {
+            return 0
+        }
+        return tabBar.bounds.height
     }
     
     private var usesMinimizer: Bool {
@@ -339,8 +348,7 @@ final class ToolbarController: NSObject, UIGestureRecognizerDelegate {
         isAnimating: Bool = false
     ) {
         let progress = maxToolbarOffset > 0 ? barOffset / maxToolbarOffset : 0
-        let tabBarHeight =
-        chromeMode == .pad && tabBar.visibility != .hidden ? tabBar.bounds.height : 0
+        let tabBarHeight = chromeMode == .pad ? collapsingTabBarHeight : 0
         let topProgress = max(0, barOffset - tabBarHeight) / max(maxToolbarOffset - tabBarHeight, 1)
         let tabBarCollapseOffset = min(barOffset, tabBarHeight)
         let topToolbarOffset = max(0, maxTopToolbarOffset - tabBarHeight) * topProgress

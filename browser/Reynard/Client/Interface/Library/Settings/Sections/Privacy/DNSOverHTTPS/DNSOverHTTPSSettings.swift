@@ -13,9 +13,15 @@ enum DNSOverHTTPSProtectionLevel: Int, CaseIterable {
 }
 
 enum SecureDNSProvider: String, CaseIterable {
+    case quad9Unfiltered
+    case quad9
+    case libreDNS
+    case libreDNSAdblock
+    case wikimedia
+    case dns4All
+    case mullvad
     case cloudflare
     case nextDNS
-    case quad9
     case adGuardDNS
     case foundationForAppliedPrivacy
     case njalla
@@ -23,6 +29,18 @@ enum SecureDNSProvider: String, CaseIterable {
 
     var url: String? {
         switch self {
+        case .quad9Unfiltered:
+            return "https://dns10.quad9.net/dns-query"
+        case .libreDNS:
+            return "https://doh.libredns.gr/dns-query"
+        case .libreDNSAdblock:
+            return "https://doh.libredns.gr/noads"
+        case .wikimedia:
+            return "https://wikimedia-dns.org/dns-query"
+        case .dns4All:
+            return "https://doh.dns4all.eu/dns-query"
+        case .mullvad:
+            return "https://dns.mullvad.net/dns-query"
         case .cloudflare:
             return "https://mozilla.cloudflare-dns.com/dns-query"
         case .nextDNS:

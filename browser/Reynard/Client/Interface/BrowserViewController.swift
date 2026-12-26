@@ -77,6 +77,7 @@ final class BrowserViewController: UIViewController {
     private(set) var startup: TabStartup?
     private var shouldRestoreContentFocus = false
     var tabBarDropSessions = Set<ObjectIdentifier>()
+    var addonPopoverItem: ToolbarItem?
     private(set) var browserLayout = BrowserLayout.initial(
         interfaceIdiom: UIDevice.current.userInterfaceIdiom
     )
@@ -631,6 +632,14 @@ final class BrowserViewController: UIViewController {
             self?.toolbarController.collapseUntilReset()
         }
         
+        browserChrome.onSiteProtection = { [weak self] in
+            self?.presentWebsiteSettings()
+        }
+        browserChrome.onUBlockOrigin = { [weak self] in
+            self?.openUBlockOrigin()
+        }
+        browserChrome.setApplicationMenu(makeApplicationMenu())
+        
         browserChrome.onPageZoomOut = { [weak self] in
             self?.setSelectedPageZoomToPreviousLevel()
         }
@@ -808,14 +817,16 @@ final class BrowserViewController: UIViewController {
     private func applyPadLayout(animated: Bool) {
         contentView.applyLayout(
             ContentView.LayoutState(mode: .standard),
-            topAnchor: browserChrome.tabBarBottomAnchor,
+            topAnchor: browserChrome.topChromeBottomAnchor,
             bottomAnchor: view.bottomAnchor
         )
         tabBar.setVisibility(targetTabBarVisibility, animated: animated)
     }
     
     var targetTabBarVisibility: TabBar.Visibility {
-        let hasTabBarContent = tabManager.activeTabs.count > 1 || !tabBarDropSessions.isEmpty
+        let hasTabBarContent = browserLayout.interfaceIdiom == .pad
+        || tabManager.activeTabs.count > 1
+        || !tabBarDropSessions.isEmpty
         guard usesTabBar, hasTabBarContent else {
             return .hidden
         }

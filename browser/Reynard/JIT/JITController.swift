@@ -276,7 +276,7 @@ final class JITController {
         } else if Prefs.DeveloperSettings.jitWithLoopbackVPNEnabled {
             messageText = NSLocalizedString("Please check that your pairing file is valid, your loopback VPN is on, and you're connected to a stable Wi-Fi network.\n\nYou may use the browser without JIT temporarily until the next launch by activating JIT-Less Mode.", comment: "Paragraph break intentional")
         } else {
-            messageText = NSLocalizedString("Please check that your pairing file is valid. If it wasn't generated with iloader, it might no longer work with Reynard. Generate a new one with iloader, import it in Settings, then enable JIT again.\n\nYou may use the browser without JIT temporarily until the next launch by activating JIT-Less Mode.", comment: "Paragraph break intentional")
+            messageText = NSLocalizedString("Please check that your pairing file is valid. If it wasn't generated with iloader, it might no longer work with LibreWolf. Generate a new one with iloader, import it in Settings, then enable JIT again.\n\nYou may use the browser without JIT temporarily until the next launch by activating JIT-Less Mode.", comment: "Paragraph break intentional")
         }
         
         let viewController = JITFailureViewController(
@@ -317,7 +317,7 @@ final class JITController {
             showsErrorDetails: false,
             titleText: NSLocalizedString("Failed to enable JIT", comment: ""),
             messageText: NSLocalizedString("The required Developer Disk Image files for enabling JIT were not found.\n\nJIT has been disabled. Quit the app using the button below, then re-enable JIT from the browser settings.", comment: "Paragraph break intentional"),
-            actionButtonTitle: NSLocalizedString("Quit Reynard", comment: ""),
+            actionButtonTitle: NSLocalizedString("Quit LibreWolf", comment: ""),
             onPrimaryAction: {
                 self.disableJITAndQuit()
             }

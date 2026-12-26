@@ -90,7 +90,7 @@ enum UserDataExporter {
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.timeZone = .current
         formatter.dateFormat = "yyyy-MM-dd"
-        return "Reynard Export \(formatter.string(from: Date())).zip"
+        return "LibreWolf Export \(formatter.string(from: Date())).zip"
     }
     
     private static func writeArchive(from directory: URL, types: [UserDataType], to fileURL: URL) async throws {

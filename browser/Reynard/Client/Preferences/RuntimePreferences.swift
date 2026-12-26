@@ -65,6 +65,9 @@ enum RuntimePreferences {
         TrackingProtectionPolicyController.applyEnhancedTrackingProtection()
         TrackingProtectionPolicyController.applyGlobalPrivacyControl()
         
+        // LibreWolf
+        LibreWolfPolicyController.apply()
+        
         // Remote Debugging
         RemoteDebuggingSettingController.applyRemoteDebugging()
     }

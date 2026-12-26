@@ -47,7 +47,7 @@ final class OpenInViewController: UIViewController {
             }
             
             guard let browserURL = self.browserOpenURL(for: sharedInput) else {
-                self.finishWithError(message: "Unable to open Reynard.")
+                self.finishWithError(message: "Unable to open LibreWolf.")
                 return
             }
             
@@ -85,7 +85,7 @@ final class OpenInViewController: UIViewController {
     }
     
     private func browserOpenURL(for sharedInput: String) -> URL? {
-        guard var components = URLComponents(string: "reynard://open") else {
+        guard var components = URLComponents(string: "librewolf://open") else {
             return nil
         }
         
@@ -117,7 +117,7 @@ final class OpenInViewController: UIViewController {
             responder = r.next
         }
 
-        finishWithError(message: "Unable to open Reynard.")
+        finishWithError(message: "Unable to open LibreWolf.")
     }
     
     private func clearBackgrounds(startingAt view: UIView?) {

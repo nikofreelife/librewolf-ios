@@ -19,6 +19,7 @@ final class TabBar: UIView {
         static let tabBarBottomPadding: CGFloat = 2
         static let padMinimumTabWidth: CGFloat = 132
         static let phoneMinimumTabWidth: CGFloat = 119
+        static let padMaximumTabWidth: CGFloat = 240
         static let stackingFactor: CGFloat = 64
         static let titleStackingFactor: CGFloat = 52
         static let stackingDistance: CGFloat = 128
@@ -316,7 +317,12 @@ final class TabBar: UIView {
     
     var itemWidth: CGFloat {
         let divisor = items.count >= 2 ? CGFloat(items.count) : 1
-        return max(minimumTabWidth, contentView.bounds.width / divisor)
+        return tabWidth(fitting: contentView.bounds.width / divisor)
+    }
+    
+    private func tabWidth(fitting width: CGFloat) -> CGFloat {
+        let maximumWidth = traitCollection.userInterfaceIdiom == .pad ? UX.padMaximumTabWidth : .greatestFiniteMagnitude
+        return min(max(minimumTabWidth, width), maximumWidth)
     }
     
     private var scrollableWidth: CGFloat {
@@ -392,7 +398,7 @@ final class TabBar: UIView {
         
         let showsEdges = item.isInactiveTab
         item.setEdgesVisible(leading: showsEdges && index != 0, trailing: showsEdges && index != itemCount - 1)
-        item.setShowsSelectedBackground(itemCount > 1)
+        item.setShowsSelectedBackground(itemCount > 1 || traitCollection.userInterfaceIdiom == .pad)
         item.setTitleLayout(width: max(frame.width, minimumTabWidth), offset: titleOffset)
         item.setFrame(frame)
     }
@@ -456,7 +462,7 @@ final class TabBar: UIView {
     
     private func initialFrame(forItemAt index: Int) -> CGRect {
         let remainingCount = items.count - 1
-        let width = max(minimumTabWidth, contentView.bounds.width / CGFloat(max(remainingCount, 1)))
+        let width = tabWidth(fitting: contentView.bounds.width / CGFloat(max(remainingCount, 1)))
         let fitsWithoutScrolling = width * CGFloat(remainingCount) <= contentView.bounds.width
         let x = fitsWithoutScrolling
         ? roundToPixels(width * CGFloat(index))

@@ -13,10 +13,10 @@ enum DNSOverHTTPSPolicyController {
         let selectedProviderURL = preferences.provider.url ?? preferences.customProviderURL
         
         GeckoRuntime.setDefaultPrefs([
-            "doh-rollout.enabled": true,
+            "doh-rollout.enabled": preferences.protectionLevel == .defaultProtection,
             "network.trr.mode": preferences.protectionLevel.rawValue,
             "network.trr.uri": selectedProviderURL,
-            "network.trr.default_provider_uri": SecureDNSProvider.cloudflare.url ?? "",
+            "network.trr.default_provider_uri": SecureDNSProvider.dns4All.url ?? "",
             "network.trr.excluded-domains": preferences.exceptions.joined(separator: ","),
         ])
     }

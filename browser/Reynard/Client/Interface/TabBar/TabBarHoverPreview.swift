@@ -28,6 +28,9 @@ final class TabBarHoverPreview: UIView {
     
     private weak var tabBar: TabBar?
     
+    /// Where page content starts in a snapshot of the whole window.
+    var pageTop: (() -> CGFloat)?
+    
     private let contentView: UIView = {
         let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
@@ -123,7 +126,8 @@ final class TabBarHoverPreview: UIView {
             return CGRect(x: 0, y: 0, width: 1, height: 1)
         }
         
-        let headerHeight = tabBar.frame.maxY * image.size.width / tabBar.bounds.width
+        let chromeWidth = tabBar.superview?.bounds.width ?? tabBar.bounds.width
+        let headerHeight = (pageTop?() ?? tabBar.frame.maxY) * image.size.width / chromeWidth
         return CGRect(
             x: 0,
             y: headerHeight / image.size.height,

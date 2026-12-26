@@ -145,7 +145,7 @@ extension BrowserViewController {
         guard !BrowserUpdates.shared.isUnsupported else {
             AlertPresenter.show(
                 title: NSLocalizedString("No Longer Supported", comment: ""),
-                message: NSLocalizedString("This version of Reynard Browser will not receive further updates. Some websites and features may stop working.", comment: ""),
+                message: NSLocalizedString("This version of LibreWolf will not receive further updates. Some websites and features may stop working.", comment: ""),
                 in: window,
                 buttons: [cancelButton]
             )
@@ -153,7 +153,7 @@ extension BrowserViewController {
         }
         
         AlertPresenter.show(
-            title: NSLocalizedString("Update Reynard Browser", comment: ""),
+            title: NSLocalizedString("Update LibreWolf", comment: ""),
             message: NSLocalizedString("This version is out of date. Update to get the latest features, improvements, and fixes.", comment: ""),
             in: window,
             buttons: [

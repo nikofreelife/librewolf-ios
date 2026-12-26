@@ -129,7 +129,7 @@ final class UpdatesSettingsSection {
                 from: packageURL,
                 fileName: "Reynard.ipa",
                 expectedSize: expectedSize,
-                message: NSLocalizedString("When the download finishes, choose the app that you used to sideload Reynard in the share sheet to install the update.", comment: ""),
+                message: NSLocalizedString("When the download finishes, choose the app that you used to sideload LibreWolf in the share sheet to install the update.", comment: ""),
                 viewController: viewController
             )
         }

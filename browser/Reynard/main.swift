@@ -82,6 +82,7 @@ if #unavailable(iOS 14.0),
 }
 
 configureSandboxExtension()
+SessionDataCleaner.clearPreviousSessionIfNeeded()
 
 _ = NotificationCenter.default.addObserver(forName: Notification.Name("GeckoView.BuildMenu"), object: nil, queue: .main) { notification in
     guard let builder = notification.object as? UIMenuBuilder else { return }

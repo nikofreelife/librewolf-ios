@@ -84,7 +84,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             return incomingURL.absoluteString
         }
         
-        guard scheme == "reynard",
+        guard scheme == "librewolf",
               let components = URLComponents(url: incomingURL, resolvingAgainstBaseURL: false),
               let input = components.queryItems?.first(where: { $0.name == "url" })?.value else {
             return nil

@@ -498,511 +498,511 @@
         }
       }
     },
-    "%@ couldn’t be installed because it isn’t compatible with this version of Reynard.": {
+    "%@ couldn’t be installed because it isn’t compatible with this version of LibreWolf.": {
       "comment": "Add-on name",
       "localizations": {
         "am": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ከReynard ጋር ተኳሃኝ ስላልሆነ ሊጫን አልቻለም።"
+            "value": "%@ ከLibreWolf ጋር ተኳሃኝ ስላልሆነ ሊጫን አልቻለም።"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تعذر ثبيت الإضافة %@ لأنها غير متوافقة مع Reynard‏."
+            "value": "تعذر ثبيت الإضافة %@ لأنها غير متوافقة مع LibreWolf‏."
           }
         },
         "ast": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» nun se pudo instalar porque nun ye compatible con Reynard."
+            "value": "«%@» nun se pudo instalar porque nun ye compatible con LibreWolf."
           }
         },
         "be": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ не можа быць усталяваны, бо ён несумяшчальны з Reynard."
+            "value": "%@ не можа быць усталяваны, бо ён несумяшчальны з LibreWolf."
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Добавката %@ не може да бъде инсталирана, защото е несъвместима с Reynard."
+            "value": "Добавката %@ не може да бъде инсталирана, защото е несъвместима с LibreWolf."
           }
         },
         "br": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ n’hall ket bezañ staliet rak ne glot ket gant Reynard."
+            "value": "%@ n’hall ket bezañ staliet rak ne glot ket gant LibreWolf."
           }
         },
         "bs": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ nije moguće instalirati jer nije kompatibilan sa Reynard."
+            "value": "%@ nije moguće instalirati jer nije kompatibilan sa LibreWolf."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "No s’ha pogut instal·lar el complement «%@» perquè no és compatible amb el Reynard."
+            "value": "No s’ha pogut instal·lar el complement «%@» perquè no és compatible amb el LibreWolf."
           }
         },
         "co": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ùn pò micca esse installatu perchè ùn hè micca cumpatibile cù Reynard."
+            "value": "%@ ùn pò micca esse installatu perchè ùn hè micca cumpatibile cù LibreWolf."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doplněk %@ nelze nainstalovat, protože není kompatibilní s prohlížečem Reynard."
+            "value": "Doplněk %@ nelze nainstalovat, protože není kompatibilní s prohlížečem LibreWolf."
           }
         },
         "cy": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nid oedd modd gosod %@ oherwydd nid yw’n gydnaws â Reynard."
+            "value": "Nid oedd modd gosod %@ oherwydd nid yw’n gydnaws â LibreWolf."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ kunne ikke installeres, fordi den ikke er kompatibel med Reynard."
+            "value": "%@ kunne ikke installeres, fordi den ikke er kompatibel med LibreWolf."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ konnte nicht installiert werden, da es nicht mit Reynard kompatibel ist."
+            "value": "%@ konnte nicht installiert werden, da es nicht mit LibreWolf kompatibel ist."
           }
         },
         "dsb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ njedajo se instalěrowaś, dokulaž njejo z Reynard kompatibelny."
+            "value": "%@ njedajo se instalěrowaś, dokulaž njejo z LibreWolf kompatibelny."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Δεν ήταν δυνατή η εγκατάσταση του %@, επειδή δεν είναι συμβατό με το Reynard."
+            "value": "Δεν ήταν δυνατή η εγκατάσταση του %@, επειδή δεν είναι συμβατό με το LibreWolf."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ couldn’t be installed because it isn’t compatible with this version of Reynard."
+            "value": "%@ couldn’t be installed because it isn’t compatible with this version of LibreWolf."
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ couldn’t be installed because it isn’t compatible with Reynard."
+            "value": "%@ couldn’t be installed because it isn’t compatible with LibreWolf."
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ couldn’t be installed because it isn’t compatible with Reynard."
+            "value": "%@ couldn’t be installed because it isn’t compatible with LibreWolf."
           }
         },
         "eo": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ne povi esti instalita ĉar ĝi ne kongruas kun Reynard."
+            "value": "%@ ne povi esti instalita ĉar ĝi ne kongruas kun LibreWolf."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no ha podido ser instalado porque no es compatible con Reynard."
+            "value": "%@ no ha podido ser instalado porque no es compatible con LibreWolf."
           }
         },
         "es-AR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no pudo instalarse porque no es compatible con Reynard."
+            "value": "%@ no pudo instalarse porque no es compatible con LibreWolf."
           }
         },
         "es-CL": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no pudo ser instalado porque no es compatible con Reynard."
+            "value": "%@ no pudo ser instalado porque no es compatible con LibreWolf."
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no ha podido ser instalado porque no es compatible con Reynard."
+            "value": "%@ no ha podido ser instalado porque no es compatible con LibreWolf."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no pudo ser instalado porque no es compatible con Reynard."
+            "value": "%@ no pudo ser instalado porque no es compatible con LibreWolf."
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laiendust %@ ei saanud paigaldada, kuna see ei ühildu rakendusega Reynard."
+            "value": "Laiendust %@ ei saanud paigaldada, kuna see ei ühildu rakendusega LibreWolf."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ezin da %@ instalatu ez delako Reynard bertsioarekin bateragarria."
+            "value": "Ezin da %@ instalatu ez delako LibreWolf bertsioarekin bateragarria."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ نمی‌تواند نصب شود زیرا با Reynard سازگار نیست."
+            "value": "%@ نمی‌تواند نصب شود زیرا با LibreWolf سازگار نیست."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lisäosaa %@ ei voitu asentaa, koska se ei ole yhteensopiva Reynardin version kanssa."
+            "value": "Lisäosaa %@ ei voitu asentaa, koska se ei ole yhteensopiva LibreWolfin version kanssa."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hindi ma-install ang %@ dahil hindi ito angkop sa Reynard."
+            "value": "Hindi ma-install ang %@ dahil hindi ito angkop sa LibreWolf."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ n’a pas pu être installé car il n’est pas compatible avec Reynard."
+            "value": "%@ n’a pas pu être installé car il n’est pas compatible avec LibreWolf."
           }
         },
         "fur": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impussibil instalâ %@ parcè che nol è compatibil cun Reynard."
+            "value": "Impussibil instalâ %@ parcè che nol è compatibil cun LibreWolf."
           }
         },
         "fy-NL": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ koe net ynstallearre wurde, omdat it net kompatibel is mei Reynard."
+            "value": "%@ koe net ynstallearre wurde, omdat it net kompatibel is mei LibreWolf."
           }
         },
         "gd": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cha b’ urrainn dhuinn %@ a stàladh a chionn ’s nach eil e co-chòrdail le Reynard."
+            "value": "Cha b’ urrainn dhuinn %@ a stàladh a chionn ’s nach eil e co-chòrdail le LibreWolf."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non se puido instalar %@ porque non é compatible con Reynard."
+            "value": "Non se puido instalar %@ porque non é compatible con LibreWolf."
           }
         },
         "gn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ndaikatúi oñemohenda ndojokupytýi rupi Reynard ndive."
+            "value": "%@ ndaikatúi oñemohenda ndojokupytýi rupi LibreWolf ndive."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לא ניתן היה להתקין את %@ מכיוון שאינה תואמת ל־Reynard."
+            "value": "לא ניתן היה להתקין את %@ מכיוון שאינה תואמת ל־LibreWolf."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ nije moguće instalirati jer nije kompatibilan s Reynard."
+            "value": "%@ nije moguće instalirati jer nije kompatibilan s LibreWolf."
           }
         },
         "hsb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ njeda so instalować, dokelž z Reynard kompatibelny njeje."
+            "value": "%@ njeda so instalować, dokelž z LibreWolf kompatibelny njeje."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A(z) %@ kiegészítőt nem lehetett telepíteni, mert nem kompatibilis a következővel: Reynard."
+            "value": "A(z) %@ kiegészítőt nem lehetett telepíteni, mert nem kompatibilis a következővel: LibreWolf."
           }
         },
         "hy-AM": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@-ը չի կարող տեղադրվել, քանի որ համատեղելի չէ Reynard-ի հետ:"
+            "value": "%@-ը չի կարող տեղադրվել, քանի որ համատեղելի չէ LibreWolf-ի հետ:"
           }
         },
         "ia": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ non ha potite esser installate perque non es compatibile con Reynard."
+            "value": "%@ non ha potite esser installate perque non es compatibile con LibreWolf."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ tidak dapat dipasang karena tidak kompatibel dengan Reynard."
+            "value": "%@ tidak dapat dipasang karena tidak kompatibel dengan LibreWolf."
           }
         },
         "is": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ekki tókst að setja inn %@ þar sem hún er ekki samhæfð við Reynard."
+            "value": "Ekki tókst að setja inn %@ þar sem hún er ekki samhæfð við LibreWolf."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossibile installare %@ in quanto non compatibile con Reynard."
+            "value": "Impossibile installare %@ in quanto non compatibile con LibreWolf."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このバージョンのReynardと互換性がないため、%@をインストールできませんでした。"
+            "value": "このバージョンのLibreWolfと互換性がないため、%@をインストールできませんでした。"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ვერ ჩაიდგმება, რადგან შეუთავსებელია Reynard."
+            "value": "%@ ვერ ჩაიდგმება, რადგან შეუთავსებელია LibreWolf."
           }
         },
         "kab": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ur yezmir ara ad yebded acku ur imṣaḍa ara d Reynard."
+            "value": "%@ ur yezmir ara ad yebded acku ur imṣaḍa ara d LibreWolf."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ орнату мүмкін емес, өйткені ол Reynard нұсқасымен үйлеспейді."
+            "value": "%@ орнату мүмкін емес, өйткені ол LibreWolf нұсқасымен үйлеспейді."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "មិនអាចដំឡើង %@ បានទេ ព្រោះវាមិនត្រូវគ្នាជាមួយ Reynard។"
+            "value": "មិនអាចដំឡើង %@ បានទេ ព្រោះវាមិនត្រូវគ្នាជាមួយ LibreWolf។"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 부가 기능은 Reynard 버전과 호환되지 않기 때문에 설치할 수 없습니다."
+            "value": "%@ 부가 기능은 LibreWolf 버전과 호환되지 않기 때문에 설치할 수 없습니다."
           }
         },
         "ku": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ nehat sazkirin ji ber ku bi Reynard re ne lihevhatî ye."
+            "value": "%@ nehat sazkirin ji ber ku bi LibreWolf re ne lihevhatî ye."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ບໍ່ສາມາດຕິດຕັ້ງໄດ້ ເພາະວ່າມັນບໍ່ເຂົ້າກັນໄດ້ກັບ Reynard."
+            "value": "%@ ບໍ່ສາມາດຕິດຕັ້ງໄດ້ ເພາະວ່າມັນບໍ່ເຂົ້າກັນໄດ້ກັບ LibreWolf."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reynard -ന്റെ കൂടെ പൊരുത്തമില്ലാത്തുകൊണ്ടു് %@-നെ സ്ഥാപിക്കാൻ പറ്റിയില്ല."
+            "value": "LibreWolf -ന്റെ കൂടെ പൊരുത്തമില്ലാത്തുകൊണ്ടു് %@-നെ സ്ഥാപിക്കാൻ പറ്റിയില്ല."
           }
         },
         "nb-NO": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klarte ikke installere %@ fordi den ikke er kompatibel med Reynard."
+            "value": "Klarte ikke installere %@ fordi den ikke er kompatibel med LibreWolf."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ kon niet worden geïnstalleerd, omdat het niet compatibel is met Reynard."
+            "value": "%@ kon niet worden geïnstalleerd, omdat het niet compatibel is met LibreWolf."
           }
         },
         "nn-NO": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klarte ikkje å installere %@ fordi den ikkje er kompatibel med Reynard."
+            "value": "Klarte ikkje å installere %@ fordi den ikkje er kompatibel med LibreWolf."
           }
         },
         "oc": {
           "stringUnit": {
             "state": "translated",
-            "value": "Èra pas possible d’installar %@ pr’amor qu’es pas compatible amb Reynard."
+            "value": "Èra pas possible d’installar %@ pr’amor qu’es pas compatible amb LibreWolf."
           }
         },
         "pa-Arab-PK": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reynard نال معافق نہ ہوݨ کرکے %@ نوں انسٹال نہیں کیتا جا سکیا۔"
+            "value": "LibreWolf نال معافق نہ ہوݨ کرکے %@ نوں انسٹال نہیں کیتا جا سکیا۔"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rozszerzenie „%@” nie może zostać zainstalowane, ponieważ nie jest ono zgodne z aplikacją Reynard."
+            "value": "Rozszerzenie „%@” nie może zostać zainstalowane, ponieważ nie jest ono zgodne z aplikacją LibreWolf."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ não pôde ser instalado porque não é compatível com o Reynard."
+            "value": "%@ não pôde ser instalado porque não é compatível com o LibreWolf."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ não pôde ser instalado porque não é compatível com o Reynard."
+            "value": "%@ não pôde ser instalado porque não é compatível com o LibreWolf."
           }
         },
         "rm": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impussibel dad installar %@ pervia dad incumpatibilitad cun Reynard."
+            "value": "Impussibel dad installar %@ pervia dad incumpatibilitad cun LibreWolf."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ nu a putut fi instalat deoarece nu este compatibil cu Reynard."
+            "value": "%@ nu a putut fi instalat deoarece nu este compatibil cu LibreWolf."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось установить %@, поскольку оно несовместимо с Reynard."
+            "value": "Не удалось установить %@, поскольку оно несовместимо с LibreWolf."
           }
         },
         "sat": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ᱫᱚ ᱵᱟᱝ ᱵᱚᱦᱟᱞ ᱫᱟᱲᱮ ᱞᱮᱱᱟ ᱪᱮᱫᱟᱜ ᱥᱮ ᱱᱚᱣᱟ ᱫᱚ Reynard ᱥᱟᱞᱟᱜ ᱢᱮᱞ ᱵᱟᱭ ᱡᱚᱢ ᱞᱮᱫᱼᱟ ᱾"
+            "value": "%@ ᱫᱚ ᱵᱟᱝ ᱵᱚᱦᱟᱞ ᱫᱟᱲᱮ ᱞᱮᱱᱟ ᱪᱮᱫᱟᱜ ᱥᱮ ᱱᱚᱣᱟ ᱫᱚ LibreWolf ᱥᱟᱞᱟᱜ ᱢᱮᱞ ᱵᱟᱭ ᱡᱚᱢ ᱞᱮᱫᱼᱟ ᱾"
           }
         },
         "sc": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ non si podet installare ca no est cumpatìbile cun Reynard."
+            "value": "%@ non si podet installare ca no est cumpatìbile cun LibreWolf."
           }
         },
         "scn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ nun potti èssiri nzitatu picchì nun è cumpatìbbili cu Reynard."
+            "value": "%@ nun potti èssiri nzitatu picchì nun è cumpatìbbili cu LibreWolf."
           }
         },
         "si": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reynard සමඟ නොගැළපෙන නිසා %@ ස්ථාපනයට නොහැකිය."
+            "value": "LibreWolf සමඟ නොගැළපෙන නිසා %@ ස්ථාපනයට නොහැකිය."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doplnok %@ nemohol byť nainštalovaný, pretože nie je kompatibilný s prehliadačom Reynard."
+            "value": "Doplnok %@ nemohol byť nainštalovaný, pretože nie je kompatibilný s prehliadačom LibreWolf."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ni bilo mogoče namestiti dodatka %@, ker ni združljiv s Reynard."
+            "value": "Ni bilo mogoče namestiti dodatka %@, ker ni združljiv s LibreWolf."
           }
         },
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ s’u instalua dot, ngaqë s’është e përputhshme me Reynard."
+            "value": "%@ s’u instalua dot, ngaqë s’është e përputhshme me LibreWolf."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ не може да буде инсталиран, јер није компатибилан са Reynard верзијом."
+            "value": "%@ не може да буде инсталиран, јер није компатибилан са LibreWolf верзијом."
           }
         },
         "su": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ teu bisa dipasang alatan teu kompatibel jeung Reynard."
+            "value": "%@ teu bisa dipasang alatan teu kompatibel jeung LibreWolf."
           }
         },
         "sv-SE": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ kunde inte installeras eftersom det inte är kompatibelt med Reynard."
+            "value": "%@ kunde inte installeras eftersom det inte är kompatibelt med LibreWolf."
           }
         },
         "tg": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» насб карда намешавад, зеро ки он ба «Reynard» мувофиқат намекунад."
+            "value": "«%@» насб карда намешавад, зеро ки он ба «LibreWolf» мувофиқат намекунад."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่สามารถติดตั้ง %@ เนื่องจากเข้ากันไม่ได้กับ Reynard"
+            "value": "ไม่สามารถติดตั้ง %@ เนื่องจากเข้ากันไม่ได้กับ LibreWolf"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ eklentisi Reynard ile uyumsuz olduğu için yüklenemedi."
+            "value": "%@ eklentisi LibreWolf ile uyumsuz olduğu için yüklenemedi."
           }
         },
         "tt": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ кушымчасын урнаштырып булмый, чөнки ул Reynard версиясе белән ярашмый."
+            "value": "%@ кушымчасын урнаштырып булмый, чөнки ул LibreWolf версиясе белән ярашмый."
           }
         },
         "ug": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ئورنىتالمايدۇ چۈنكى ئۇ Reynard بىلەن ماسلاشمايدۇ."
+            "value": "%@ ئورنىتالمايدۇ چۈنكى ئۇ LibreWolf بىلەن ماسلاشمايدۇ."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не вдалося встановити %@ через його несумісність із Reynard."
+            "value": "Не вдалося встановити %@ через його несумісність із LibreWolf."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Không thể cài đặt %@ vì nó không tương thích với Reynard."
+            "value": "Không thể cài đặt %@ vì nó không tương thích với LibreWolf."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法安装“%@”，因为它与此版本的 Reynard 不兼容。"
+            "value": "无法安装“%@”，因为它与此版本的 LibreWolf 不兼容。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法安裝「%@」，因為它與此版本的 Reynard 不相容。"
+            "value": "無法安裝「%@」，因為它與此版本的 LibreWolf 不相容。"
           }
         },
         "pa-Guru-IN": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reynard ਨਾਲ ਮੁਆਫ਼ਕ ਨਾ ਹੋਣ ਕਰਕੇ %@ ਨੂੰ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"
+            "value": "LibreWolf ਨਾਲ ਮੁਆਫ਼ਕ ਨਾ ਹੋਣ ਕਰਕੇ %@ ਨੂੰ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"
           }
         }
       }
@@ -1516,1397 +1516,1397 @@
         }
       }
     },
-    "%@ is restricted and can’t be installed on Reynard.": {
+    "%@ is restricted and can’t be installed on LibreWolf.": {
       "comment": "Add-on name",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ مُقيّد ولا يمكن تثبيته على Reynard."
+            "value": "%@ مُقيّد ولا يمكن تثبيته على LibreWolf."
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ е ограниченa и не може да бъде инсталиранa на Reynard."
+            "value": "%@ е ограниченa и не може да бъде инсталиранa на LibreWolf."
           }
         },
         "co": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ hè sottumessu à certe ristrizzioni è ùn pò micca esse installatu nant’à Reynard."
+            "value": "%@ hè sottumessu à certe ristrizzioni è ùn pò micca esse installatu nant’à LibreWolf."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doplněk %@ je omezený a nemůže být nainstalován do aplikace Reynard."
+            "value": "Doplněk %@ je omezený a nemůže být nainstalován do aplikace LibreWolf."
           }
         },
         "cy": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mae %@ wedi'i gyfyngu ac nid oes modd ei osod ar Reynard."
+            "value": "Mae %@ wedi'i gyfyngu ac nid oes modd ei osod ar LibreWolf."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ er begrænset og kan ikke installeres på Reynard."
+            "value": "%@ er begrænset og kan ikke installeres på LibreWolf."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ist eingeschränkt und kann nicht auf Reynard installiert werden."
+            "value": "%@ ist eingeschränkt und kann nicht auf LibreWolf installiert werden."
           }
         },
         "dsb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ jo wobgranicowany a njedajo se w Reynard instalěrowaś."
+            "value": "%@ jo wobgranicowany a njedajo se w LibreWolf instalěrowaś."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το %@ είναι περιορισμένο και δεν μπορεί να εγκατασταθεί στο Reynard."
+            "value": "Το %@ είναι περιορισμένο και δεν μπορεί να εγκατασταθεί στο LibreWolf."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is restricted and can’t be installed on Reynard."
+            "value": "%@ is restricted and can’t be installed on LibreWolf."
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is restricted and can’t be installed on Reynard."
+            "value": "%@ is restricted and can’t be installed on LibreWolf."
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is restricted and can’t be installed on Reynard."
+            "value": "%@ is restricted and can’t be installed on LibreWolf."
           }
         },
         "eo": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ estas limigita kaj ne povas esti instalita en Reynard."
+            "value": "%@ estas limigita kaj ne povas esti instalita en LibreWolf."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ está restringido y no se puede instalar en Reynard."
+            "value": "%@ está restringido y no se puede instalar en LibreWolf."
           }
         },
         "es-AR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ está restringida y no se puede instalar en Reynard."
+            "value": "%@ está restringida y no se puede instalar en LibreWolf."
           }
         },
         "es-CL": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ está restringido y no se puede instalar en Reynard."
+            "value": "%@ está restringido y no se puede instalar en LibreWolf."
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ está restringido y no se puede instalar en Reynard."
+            "value": "%@ está restringido y no se puede instalar en LibreWolf."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ está restringido y no se puede instalar en Reynard."
+            "value": "%@ está restringido y no se puede instalar en LibreWolf."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ hedapena mugatuta dago eta ezin da instalatu Reynard(e)n."
+            "value": "%@ hedapena mugatuta dago eta ezin da instalatu LibreWolf(e)n."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ on rajoitettu, eikä sitä voida asentaa Reynardiin."
+            "value": "%@ on rajoitettu, eikä sitä voida asentaa LibreWolfiin."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ est soumis à des restrictions et ne peut pas être installé sur Reynard."
+            "value": "%@ est soumis à des restrictions et ne peut pas être installé sur LibreWolf."
           }
         },
         "fur": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ al è sometût a limitazions e nol è pussibil instalâlu in Reynard."
+            "value": "%@ al è sometût a limitazions e nol è pussibil instalâlu in LibreWolf."
           }
         },
         "fy-NL": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is beheind en kin net yn Reynard ynstallearre wurde."
+            "value": "%@ is beheind en kin net yn LibreWolf ynstallearre wurde."
           }
         },
         "gd": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tha %@ air a chuingeachadh is chan urrainn dhut a stàladh air Reynard."
+            "value": "Tha %@ air a chuingeachadh is chan urrainn dhut a stàladh air LibreWolf."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ está restrinxido e non se pode instalar en Reynard."
+            "value": "%@ está restrinxido e non se pode instalar en LibreWolf."
           }
         },
         "gn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ojokohína ha ndaikatúi omohenda Reynard-pe."
+            "value": "%@ ojokohína ha ndaikatúi omohenda LibreWolf-pe."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "התוספת %@ מוגבלת ולא ניתן להתקין אותה ב־Reynard."
+            "value": "התוספת %@ מוגבלת ולא ניתן להתקין אותה ב־LibreWolf."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ je blokiran i ne može se instalirati na Reynard."
+            "value": "%@ je blokiran i ne može se instalirati na LibreWolf."
           }
         },
         "hsb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ je wobmjezowany a njeda so w Reynard instalować."
+            "value": "%@ je wobmjezowany a njeda so w LibreWolf instalować."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A(z) %@ korlátozott, és nem telepíthető a Reynardra."
+            "value": "A(z) %@ korlátozott, és nem telepíthető a LibreWolfra."
           }
         },
         "hy-AM": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@-ը սահմանափակված է և չի կարող տեղադրվել Reynard-ի վրա։"
+            "value": "%@-ը սահմանափակված է և չի կարող տեղադրվել LibreWolf-ի վրա։"
           }
         },
         "ia": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ es limitate e non pote esser installate sur Reynard."
+            "value": "%@ es limitate e non pote esser installate sur LibreWolf."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ dibatasi dan tidak dapat dipasang di Reynard."
+            "value": "%@ dibatasi dan tidak dapat dipasang di LibreWolf."
           }
         },
         "is": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ er hamlað og ekki er hægt að setja það upp á Reynard."
+            "value": "%@ er hamlað og ekki er hægt að setja það upp á LibreWolf."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ è soggetto a limitazioni e non può essere installato in Reynard."
+            "value": "%@ è soggetto a limitazioni e non può essere installato in LibreWolf."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@は制限されているため、Reynardにインストールできません。"
+            "value": "%@は制限されているため、LibreWolfにインストールできません。"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ შეზღუდულია და მის ჩადგმას ვერ შეძლებს Reynard."
+            "value": "%@ შეზღუდულია და მის ჩადგმას ვერ შეძლებს LibreWolf."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ шектелген және оны Reynard құрылғысына орнату мүмкін емес."
+            "value": "%@ шектелген және оны LibreWolf құрылғысына орнату мүмкін емес."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ត្រូវ​បាន​រឹតត្បិត ហើយ​មិន​អាច​ដំឡើង​នៅ​លើ Reynard បាន​ទេ។"
+            "value": "%@ ត្រូវ​បាន​រឹតត្បិត ហើយ​មិន​អាច​ដំឡើង​នៅ​លើ LibreWolf បាន​ទេ។"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 부가 기능은 제한되어 있으며 Reynard에 설치할 수 없습니다."
+            "value": "%@ 부가 기능은 제한되어 있으며 LibreWolf에 설치할 수 없습니다."
           }
         },
         "ku": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bi sînor e û nikare li ser Reynard bê sazkirin."
+            "value": "%@ bi sînor e û nikare li ser LibreWolf bê sazkirin."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ຖືກຈຳກັດ ແລະ ບໍ່ສາມາດຕິດຕັ້ງໃນ Reynard ໄດ້."
+            "value": "%@ ຖືກຈຳກັດ ແລະ ບໍ່ສາມາດຕິດຕັ້ງໃນ LibreWolf ໄດ້."
           }
         },
         "nb-NO": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ er begrenset og kan ikke installeres på Reynard."
+            "value": "%@ er begrenset og kan ikke installeres på LibreWolf."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is beperkt en kan niet in Reynard worden geïnstalleerd."
+            "value": "%@ is beperkt en kan niet in LibreWolf worden geïnstalleerd."
           }
         },
         "nn-NO": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ er avgrensa og kan ikkje installerast på Reynard."
+            "value": "%@ er avgrensa og kan ikkje installerast på LibreWolf."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rozszerzenie „%@” jest objęte ograniczeniami i nie można go instalować w aplikacji Reynard."
+            "value": "Rozszerzenie „%@” jest objęte ograniczeniami i nie można go instalować w aplikacji LibreWolf."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O %@ está com restrição e não pode ser instalado no Reynard."
+            "value": "O %@ está com restrição e não pode ser instalado no LibreWolf."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ está restrito e não pode ser instalado em Reynard."
+            "value": "%@ está restrito e não pode ser instalado em LibreWolf."
           }
         },
         "rm": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ è suttapost a restricziuns e na po betg vegnir installà sin Reynard."
+            "value": "%@ è suttapost a restricziuns e na po betg vegnir installà sin LibreWolf."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ este restricționat și nu poate fi instalat pe Reynard."
+            "value": "%@ este restricționat și nu poate fi instalat pe LibreWolf."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ограничено и не может быть установлено на Reynard."
+            "value": "%@ ограничено и не может быть установлено на LibreWolf."
           }
         },
         "sat": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ᱫᱚ ᱵᱟᱱᱫᱷᱟᱣ ᱟᱠᱟᱱᱟ ᱟᱨ Reynard ᱨᱮ ᱵᱟᱝ ᱤᱱᱥᱴᱚᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾"
+            "value": "%@ ᱫᱚ ᱵᱟᱱᱫᱷᱟᱣ ᱟᱠᱟᱱᱟ ᱟᱨ LibreWolf ᱨᱮ ᱵᱟᱝ ᱤᱱᱥᱴᱚᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doplnok %@ je obmedzený a nedá sa nainštalovať do Reynardu."
+            "value": "Doplnok %@ je obmedzený a nedá sa nainštalovať do LibreWolfu."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ je omejen in ga ni mogoče namestiti v Reynard."
+            "value": "%@ je omejen in ga ni mogoče namestiti v LibreWolf."
           }
         },
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ është e kufizua dhe s’mund të instalohet në Reynard."
+            "value": "%@ është e kufizua dhe s’mund të instalohet në LibreWolf."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ је ограничено и не може се инсталирати на Reynard."
+            "value": "%@ је ограничено и не може се инсталирати на LibreWolf."
           }
         },
         "sv-SE": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ är begränsad och kan inte installeras på Reynard."
+            "value": "%@ är begränsad och kan inte installeras på LibreWolf."
           }
         },
         "tg": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» маҳдуд шудааст ва дар «Reynard» насб карда намешавад."
+            "value": "«%@» маҳдуд шудааст ва дар «LibreWolf» насб карда намешавад."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ถูกจำกัดและไม่สามารถติดตั้งบน Reynard ได้"
+            "value": "%@ ถูกจำกัดและไม่สามารถติดตั้งบน LibreWolf ได้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ kısıtlandığı için Reynard uygulamasına yüklenemez."
+            "value": "%@ kısıtlandığı için LibreWolf uygulamasına yüklenemez."
           }
         },
         "ug": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ چەكلەنگەن ۋە Reynard غا ئورناتقىلى بولمايدۇ."
+            "value": "%@ چەكلەنگەن ۋە LibreWolf غا ئورناتقىلى بولمايدۇ."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ обмежено, тому його не можна встановити у Reynard."
+            "value": "%@ обмежено, тому його не можна встановити у LibreWolf."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bị hạn chế và không thể cài đặt trên Reynard."
+            "value": "%@ bị hạn chế và không thể cài đặt trên LibreWolf."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@”受到限制，无法安装到 Reynard。"
+            "value": "“%@”受到限制，无法安装到 LibreWolf。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 受到限制，無法安裝到 Reynard。"
+            "value": "%@ 受到限制，無法安裝到 LibreWolf。"
           }
         },
         "pa-Guru-IN": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ਉੱਤੇ ਪਾਬੰਦੀ ਲਾਈ ਹੈ ਅਤੇ Reynard ਉੱਤੇ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।"
+            "value": "%@ ਉੱਤੇ ਪਾਬੰਦੀ ਲਾਈ ਹੈ ਅਤੇ LibreWolf ਉੱਤੇ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।"
           }
         }
       }
     },
-    "%@ isn’t compatible with this version of Reynard.": {
+    "%@ isn’t compatible with this version of LibreWolf.": {
       "comment": "Add-on name",
       "localizations": {
         "am": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ከእርስዎ የReynard ጋር ተኳሃኝ አይደለም።"
+            "value": "%@ ከእርስዎ የLibreWolf ጋር ተኳሃኝ አይደለም።"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ غير متوافق مع إصدارك من Reynard."
+            "value": "%@ غير متوافق مع إصدارك من LibreWolf."
           }
         },
         "ast": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» nun ye compatible cola versión de Reynard."
+            "value": "«%@» nun ye compatible cola versión de LibreWolf."
           }
         },
         "be": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ несумяшчальны з вашай версіяй Reynard."
+            "value": "%@ несумяшчальны з вашай версіяй LibreWolf."
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Добавката %@ е несъвместима с изданието на Reynard."
+            "value": "Добавката %@ е несъвместима с изданието на LibreWolf."
           }
         },
         "br": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ne glot ket an askouezh %@ gant hoc’h handelv Reynard."
+            "value": "Ne glot ket an askouezh %@ gant hoc’h handelv LibreWolf."
           }
         },
         "bs": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ nije kompatibilan sa vašom verzijom Reynard."
+            "value": "%@ nije kompatibilan sa vašom verzijom LibreWolf."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no és compatible amb la vostra versió del Reynard."
+            "value": "%@ no és compatible amb la vostra versió del LibreWolf."
           }
         },
         "co": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ùn hè micca cumpatibile cù a vostra versione di Reynard."
+            "value": "%@ ùn hè micca cumpatibile cù a vostra versione di LibreWolf."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doplněk %@ není kompatibilní s vaší verzí aplikace Reynard."
+            "value": "Doplněk %@ není kompatibilní s vaší verzí aplikace LibreWolf."
           }
         },
         "cy": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nid yw %@ yn gydnaws â’ch fersiwn chi o Reynard."
+            "value": "Nid yw %@ yn gydnaws â’ch fersiwn chi o LibreWolf."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ er ikke kompatibel med din version af Reynard."
+            "value": "%@ er ikke kompatibel med din version af LibreWolf."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ist nicht mit Ihrer Version von Reynard kompatibel."
+            "value": "%@ ist nicht mit Ihrer Version von LibreWolf kompatibel."
           }
         },
         "dsb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ njejo z wašeju wersiju Reynard kompatibelny."
+            "value": "%@ njejo z wašeju wersiju LibreWolf kompatibelny."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το %@ δεν είναι συμβατό με την έκδοση του Reynard σας."
+            "value": "Το %@ δεν είναι συμβατό με την έκδοση του LibreWolf σας."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ isn’t compatible with this version of Reynard."
+            "value": "%@ isn’t compatible with this version of LibreWolf."
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ isn’t compatible with your version of Reynard."
+            "value": "%@ isn’t compatible with your version of LibreWolf."
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ isn’t compatible with your version of Reynard."
+            "value": "%@ isn’t compatible with your version of LibreWolf."
           }
         },
         "eo": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ne kongruas kun via version de Reynard."
+            "value": "%@ ne kongruas kun via version de LibreWolf."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no es compatible con tu versión de Reynard."
+            "value": "%@ no es compatible con tu versión de LibreWolf."
           }
         },
         "es-AR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no es compatible con tu versión de Reynard."
+            "value": "%@ no es compatible con tu versión de LibreWolf."
           }
         },
         "es-CL": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no es compatible con tu versión de Reynard."
+            "value": "%@ no es compatible con tu versión de LibreWolf."
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no es compatible con tu versión de Reynard."
+            "value": "%@ no es compatible con tu versión de LibreWolf."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no es compatible con tu versión de Reynard."
+            "value": "%@ no es compatible con tu versión de LibreWolf."
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ei ühildu sinu Reynard versiooniga."
+            "value": "%@ ei ühildu sinu LibreWolf versiooniga."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ez da bateragarria zure Reynard bertsioarekin."
+            "value": "%@ ez da bateragarria zure LibreWolf bertsioarekin."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ با نگارش Reynard شما سازگار نیست."
+            "value": "%@ با نگارش LibreWolf شما سازگار نیست."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lisäosa %@ ei ole yhteensopiva Reynardin version kanssa."
+            "value": "Lisäosa %@ ei ole yhteensopiva LibreWolfin version kanssa."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hindi tugma ang %@ sa bersyon mo ng Reynard."
+            "value": "Hindi tugma ang %@ sa bersyon mo ng LibreWolf."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le module %@ n’est pas compatible avec votre version de Reynard."
+            "value": "Le module %@ n’est pas compatible avec votre version de LibreWolf."
           }
         },
         "fur": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ nol è compatibil cu la tô version di Reynard."
+            "value": "%@ nol è compatibil cu la tô version di LibreWolf."
           }
         },
         "fy-NL": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is net kompatibel mei jo ferzje fan Reynard."
+            "value": "%@ is net kompatibel mei jo ferzje fan LibreWolf."
           }
         },
         "gd": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chan eil %@ co-chòrdail leis an tionndadh agad dhe Reynard."
+            "value": "Chan eil %@ co-chòrdail leis an tionndadh agad dhe LibreWolf."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ non é compatible coa túa versión de Reynard."
+            "value": "%@ non é compatible coa túa versión de LibreWolf."
           }
         },
         "gn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ndojokupytýi pe reiporúva Reynard ndive."
+            "value": "%@ ndojokupytýi pe reiporúva LibreWolf ndive."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "התוספת %@ אינה תואמת לגרסה של ה־Reynard שלך."
+            "value": "התוספת %@ אינה תואמת לגרסה של ה־LibreWolf שלך."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ nije kompatibilan s vašim Reynard."
+            "value": "%@ nije kompatibilan s vašim LibreWolf."
           }
         },
         "hsb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ z wašej wersiju Reynard kompatibelny njeje."
+            "value": "%@ z wašej wersiju LibreWolf kompatibelny njeje."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A(z) %@ nem kompatibilis a Reynard verziójával."
+            "value": "A(z) %@ nem kompatibilis a LibreWolf verziójával."
           }
         },
         "hy-AM": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@-ը անհամատեղելի է Reynard-ի ձեր տարբերակի հետ :"
+            "value": "%@-ը անհամատեղելի է LibreWolf-ի ձեր տարբերակի հետ :"
           }
         },
         "ia": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ non es compatibile con tu version de Reynard."
+            "value": "%@ non es compatibile con tu version de LibreWolf."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ tidak kompatibel dengan versi Reynard Anda."
+            "value": "%@ tidak kompatibel dengan versi LibreWolf Anda."
           }
         },
         "is": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ er ekki samhæft við útgáfuna þína af Reynard."
+            "value": "%@ er ekki samhæft við útgáfuna þína af LibreWolf."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ non è compatibile con la tua versione di Reynard."
+            "value": "%@ non è compatibile con la tua versione di LibreWolf."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@はこのバージョンのReynardと互換性がありません。"
+            "value": "%@はこのバージョンのLibreWolfと互換性がありません。"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ და თქვენი ვერსიის Reynard შეუთავსებლებია."
+            "value": "%@ და თქვენი ვერსიის LibreWolf შეუთავსებლებია."
           }
         },
         "kab": {
           "stringUnit": {
             "state": "translated",
-            "value": "Azegrir %@ ur yemṣada ara akked lqem-ik·im n Reynard."
+            "value": "Azegrir %@ ur yemṣada ara akked lqem-ik·im n LibreWolf."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ сіздің Reynard нұсқасымен үйлесімді емес."
+            "value": "%@ сіздің LibreWolf нұсқасымен үйлесімді емес."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ មិន​ឆបគ្នា​ជាមួយ​កំណែ Reynard របស់​អ្នក​ទេ។"
+            "value": "%@ មិន​ឆបគ្នា​ជាមួយ​កំណែ LibreWolf របស់​អ្នក​ទេ។"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 부가 기능은 Reynard 버전과 호환되지 않습니다."
+            "value": "%@ 부가 기능은 LibreWolf 버전과 호환되지 않습니다."
           }
         },
         "ku": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bi guhertoya we ya Reynard re hevaheng nîne."
+            "value": "%@ bi guhertoya we ya LibreWolf re hevaheng nîne."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ບໍ່ເຂົ້າກັນໄດ້ກັບ Reynard ເວີຊັນຂອງທ່ານ."
+            "value": "%@ ບໍ່ເຂົ້າກັນໄດ້ກັບ LibreWolf ເວີຊັນຂອງທ່ານ."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ താങ്ങളുടെ Reynard-ന്റെ പതിപ്പുമായി പൊരുത്തപ്പെടുന്നില്ല"
+            "value": "%@ താങ്ങളുടെ LibreWolf-ന്റെ പതിപ്പുമായി പൊരുത്തപ്പെടുന്നില്ല"
           }
         },
         "nb-NO": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ er ikke kompatibel med din versjon av Reynard."
+            "value": "%@ er ikke kompatibel med din versjon av LibreWolf."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is niet compatibel met uw versie van Reynard."
+            "value": "%@ is niet compatibel met uw versie van LibreWolf."
           }
         },
         "nn-NO": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ er ikkje kompatibel med din versjon av Reynard."
+            "value": "%@ er ikkje kompatibel med din versjon av LibreWolf."
           }
         },
         "oc": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ es pas compatible amb vòstra version de Reynard."
+            "value": "%@ es pas compatible amb vòstra version de LibreWolf."
           }
         },
         "pa-Arab-PK": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Reynard دے تہاڈے ورژن دے معافق نہیں اے۔"
+            "value": "%@ LibreWolf دے تہاڈے ورژن دے معافق نہیں اے۔"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rozszerzenie „%@” nie jest zgodne z używaną wersją aplikacji Reynard."
+            "value": "Rozszerzenie „%@” nie jest zgodne z używaną wersją aplikacji LibreWolf."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ não é compatível com sua versão do Reynard."
+            "value": "%@ não é compatível com sua versão do LibreWolf."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ não é compatível com sua versão de Reynard."
+            "value": "%@ não é compatível com sua versão de LibreWolf."
           }
         },
         "rm": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ n'è betg cumpatibel cun tia versiun da Reynard."
+            "value": "%@ n'è betg cumpatibel cun tia versiun da LibreWolf."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ nu este compatibil cu versiunea ta de Reynard."
+            "value": "%@ nu este compatibil cu versiunea ta de LibreWolf."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ не совместим с вашей версией Reynard."
+            "value": "%@ не совместим с вашей версией LibreWolf."
           }
         },
         "sat": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ᱫᱚ ᱟᱢᱟᱜ ᱦᱟᱹᱞᱤᱭᱟᱹᱠ Reynard ᱥᱟᱞᱟᱜ ᱵᱟᱭ ᱠᱟᱹᱢᱤᱭᱟᱭ ᱾"
+            "value": "%@ ᱫᱚ ᱟᱢᱟᱜ ᱦᱟᱹᱞᱤᱭᱟᱹᱠ LibreWolf ᱥᱟᱞᱟᱜ ᱵᱟᱭ ᱠᱟᱹᱢᱤᱭᱟᱭ ᱾"
           }
         },
         "sc": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no est cumpatìbile cun sa versione tua de Reynard."
+            "value": "%@ no est cumpatìbile cun sa versione tua de LibreWolf."
           }
         },
         "scn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ nun è cumpatìbili câ to virsioni di Reynard."
+            "value": "%@ nun è cumpatìbili câ to virsioni di LibreWolf."
           }
         },
         "si": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ඔබගේ Reynard අනුවාදයට නොගැළපේ."
+            "value": "%@ ඔබගේ LibreWolf අනුවාදයට නොගැළපේ."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doplnok %@ nie je kompatibilný s vašou verziou prehliadača Reynard."
+            "value": "Doplnok %@ nie je kompatibilný s vašou verziou prehliadača LibreWolf."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dodatek %@ ni združljiv z vašo različico aplikacije Reynard."
+            "value": "Dodatek %@ ni združljiv z vašo različico aplikacije LibreWolf."
           }
         },
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ s’është i përputhshëm me versionin tuaj të Reynard."
+            "value": "%@ s’është i përputhshëm me versionin tuaj të LibreWolf."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ није компатибилан са вашом Reynard верзијом."
+            "value": "%@ није компатибилан са вашом LibreWolf верзијом."
           }
         },
         "su": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ teu cocog jeung pérsi Reynard anjeun."
+            "value": "%@ teu cocog jeung pérsi LibreWolf anjeun."
           }
         },
         "sv-SE": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ är inte kompatibel med din version av Reynard."
+            "value": "%@ är inte kompatibel med din version av LibreWolf."
           }
         },
         "tg": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» ба версияи «Reynard» мувофиқат намекунад."
+            "value": "«%@» ба версияи «LibreWolf» мувофиқат намекунад."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ เข้ากันไม่ได้กับ Reynard รุ่นของคุณ"
+            "value": "%@ เข้ากันไม่ได้กับ LibreWolf รุ่นของคุณ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ sizin Reynard sürümünüzle uyumlu değil."
+            "value": "%@ sizin LibreWolf sürümünüzle uyumlu değil."
           }
         },
         "ug": {
           "stringUnit": {
             "state": "translated",
-            "value": "سىز ئىشلىتىۋاتقان نەشرى Reynard بىلەن %@ ماسلاشمايدۇ."
+            "value": "سىز ئىشلىتىۋاتقان نەشرى LibreWolf بىلەن %@ ماسلاشمايدۇ."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ несумісний із вашою версією Reynard."
+            "value": "%@ несумісний із вашою версією LibreWolf."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ không tương thích với phiên bản Reynard của bạn."
+            "value": "%@ không tương thích với phiên bản LibreWolf của bạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@”与此版本的 Reynard 不兼容。"
+            "value": "“%@”与此版本的 LibreWolf 不兼容。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 與此版本的 Reynard 不相容。"
+            "value": "%@ 與此版本的 LibreWolf 不相容。"
           }
         },
         "pa-Guru-IN": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Reynard ਦੇ ਤੁਹਾਡੇ ਵਰਜ਼ਨ ਦੇ ਮੁਆਫ਼ਕ ਨਹੀਂ ਹੈ।"
+            "value": "%@ LibreWolf ਦੇ ਤੁਹਾਡੇ ਵਰਜ਼ਨ ਦੇ ਮੁਆਫ਼ਕ ਨਹੀਂ ਹੈ।"
           }
         }
       }
     },
-    "%@ violates Mozilla’s policies and can’t be installed on Reynard.": {
+    "%@ violates Mozilla’s policies and can’t be installed on LibreWolf.": {
       "comment": "Add-on name",
       "localizations": {
         "am": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ የMozilla መመሪያዎችን ይጥሳል እና በReynard ላይ መጫን አይቻልም።"
+            "value": "%@ የMozilla መመሪያዎችን ይጥሳል እና በLibreWolf ላይ መጫን አይቻልም።"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ينتهك %@ سياسات موزيلا ولا يمكن تثبيته على Reynard."
+            "value": "ينتهك %@ سياسات موزيلا ولا يمكن تثبيته على LibreWolf."
           }
         },
         "ast": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» incumple les polítiques de Mozilla y nun se pue instalar en Reynard."
+            "value": "«%@» incumple les polítiques de Mozilla y nun se pue instalar en LibreWolf."
           }
         },
         "be": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ парушае палітыкі Mozilla і не можа быць усталяваны на Reynard."
+            "value": "%@ парушае палітыкі Mozilla і не можа быць усталяваны на LibreWolf."
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ нарушава правилата на Mozilla и не може да бъде инсталиран на Reynard."
+            "value": "%@ нарушава правилата на Mozilla и не може да бъде инсталиран на LibreWolf."
           }
         },
         "br": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ a za a-enep da bolitikerezh Mozilla ha n’hall ket bezañ staliet war Reynard."
+            "value": "%@ a za a-enep da bolitikerezh Mozilla ha n’hall ket bezañ staliet war LibreWolf."
           }
         },
         "bs": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ krši Mozilla pravila i ne može se instalirati na Reynard."
+            "value": "%@ krši Mozilla pravila i ne može se instalirati na LibreWolf."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ infringeix les polítiques de Mozilla i no es pot instal·lar al Reynard."
+            "value": "%@ infringeix les polítiques de Mozilla i no es pot instal·lar al LibreWolf."
           }
         },
         "co": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ trasgredisce e regule di Mozilla è ùn pò micca esse installatu nant’à Reynard."
+            "value": "%@ trasgredisce e regule di Mozilla è ùn pò micca esse installatu nant’à LibreWolf."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doplněk %@ porušuje pravidla Mozilly, a proto nemůže být nainstalován do aplikace Reynard."
+            "value": "Doplněk %@ porušuje pravidla Mozilly, a proto nemůže být nainstalován do aplikace LibreWolf."
           }
         },
         "cy": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mae %@ yn groes i bolisïau Mozilla ac nid oes modd ei osod ar Reynard."
+            "value": "Mae %@ yn groes i bolisïau Mozilla ac nid oes modd ei osod ar LibreWolf."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ overtræder Mozillas politikker og kan ikke installeres i Reynard."
+            "value": "%@ overtræder Mozillas politikker og kan ikke installeres i LibreWolf."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ verletzt Mozillas Richtlinien und kann nicht in Reynard installiert werden."
+            "value": "%@ verletzt Mozillas Richtlinien und kann nicht in LibreWolf installiert werden."
           }
         },
         "dsb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ se pśeśiwo pšawidłam Mozilla pśejźo a njedajo se na Reynard instalěrowaś."
+            "value": "%@ se pśeśiwo pšawidłam Mozilla pśejźo a njedajo se na LibreWolf instalěrowaś."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το %@ παραβιάζει τις πολιτικές της Mozilla και δεν είναι δυνατή η εγκατάστασή του στο Reynard."
+            "value": "Το %@ παραβιάζει τις πολιτικές της Mozilla και δεν είναι δυνατή η εγκατάστασή του στο LibreWolf."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ violates Mozilla’s policies and can’t be installed on Reynard."
+            "value": "%@ violates Mozilla’s policies and can’t be installed on LibreWolf."
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ violates Mozilla’s policies and can’t be installed on Reynard."
+            "value": "%@ violates Mozilla’s policies and can’t be installed on LibreWolf."
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ violates Mozilla’s policies and can’t be installed on Reynard."
+            "value": "%@ violates Mozilla’s policies and can’t be installed on LibreWolf."
           }
         },
         "eo": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ malobservas politikojn de Mozilla kaj ne povas esti instalita en Reynard."
+            "value": "%@ malobservas politikojn de Mozilla kaj ne povas esti instalita en LibreWolf."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ viola las políticas de Mozilla y no se puede instalar en Reynard."
+            "value": "%@ viola las políticas de Mozilla y no se puede instalar en LibreWolf."
           }
         },
         "es-AR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ viola las políticas de Mozilla y no se puede instalar en Reynard."
+            "value": "%@ viola las políticas de Mozilla y no se puede instalar en LibreWolf."
           }
         },
         "es-CL": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ viola las políticas de Mozilla y no puede ser instalado en Reynard."
+            "value": "%@ viola las políticas de Mozilla y no puede ser instalado en LibreWolf."
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ viola las políticas de Mozilla y no se puede instalar en Reynard."
+            "value": "%@ viola las políticas de Mozilla y no se puede instalar en LibreWolf."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ infringe las políticas de Mozilla y no se puede instalar en Reynard."
+            "value": "%@ infringe las políticas de Mozilla y no se puede instalar en LibreWolf."
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laiendus %@ rikub Mozilla eeskirju ja seda ei saa paigaldada rakendusse Reynard."
+            "value": "Laiendus %@ rikub Mozilla eeskirju ja seda ei saa paigaldada rakendusse LibreWolf."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@(e)k Mozillaren politikak bortxatzen ditu eta ezin da Reynard(e)n instalatu."
+            "value": "%@(e)k Mozillaren politikak bortxatzen ditu eta ezin da LibreWolf(e)n instalatu."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ خط‌مشی‌های Mozilla را نقض می‌کند و نمی‌تواند بر روی Reynard نصب شود."
+            "value": "%@ خط‌مشی‌های Mozilla را نقض می‌کند و نمی‌تواند بر روی LibreWolf نصب شود."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ rikkoo Mozillan käytäntöjä, eikä sitä voida asentaa Reynardiin."
+            "value": "%@ rikkoo Mozillan käytäntöjä, eikä sitä voida asentaa LibreWolfiin."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nilalabag ng %@ ang mga polisiya ng Mozilla kaya hindi ito mai-install sa Reynard."
+            "value": "Nilalabag ng %@ ang mga polisiya ng Mozilla kaya hindi ito mai-install sa LibreWolf."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ enfreint les politiques de Mozilla et ne peut être installé dans Reynard."
+            "value": "%@ enfreint les politiques de Mozilla et ne peut être installé dans LibreWolf."
           }
         },
         "fur": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ al viole lis politichis di Mozilla e nol è pussibil instalâlu in Reynard."
+            "value": "%@ al viole lis politichis di Mozilla e nol è pussibil instalâlu in LibreWolf."
           }
         },
         "fy-NL": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ skeint it belied fan Mozilla en kin net yn Reynard ynstallearre wurde."
+            "value": "%@ skeint it belied fan Mozilla en kin net yn LibreWolf ynstallearre wurde."
           }
         },
         "gd": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tha %@ a’ briseadh poileasaidhean Mozilla is cha ghabh a stàladh air Reynard."
+            "value": "Tha %@ a’ briseadh poileasaidhean Mozilla is cha ghabh a stàladh air LibreWolf."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ infrinxe as políticas de Mozilla e non se pode instalar en Reynard."
+            "value": "%@ infrinxe as políticas de Mozilla e non se pode instalar en LibreWolf."
           }
         },
         "gn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ omomarã Mozilla porureko ha ndaikatúi emohenda Reynard."
+            "value": "%@ omomarã Mozilla porureko ha ndaikatúi emohenda LibreWolf."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "התוספת %@ מפרה את המדיניות של Mozilla ולכן לא ניתן להתקין אותה ב־Reynard."
+            "value": "התוספת %@ מפרה את המדיניות של Mozilla ולכן לא ניתן להתקין אותה ב־LibreWolf."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ krši Mozillina pravila i ne može se instalirati na Reynard."
+            "value": "%@ krši Mozillina pravila i ne može se instalirati na LibreWolf."
           }
         },
         "hsb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ so přećiwo prawidłam Mozilla přeńdźe a njeda so na Reynard instalować."
+            "value": "%@ so přećiwo prawidłam Mozilla přeńdźe a njeda so na LibreWolf instalować."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A(z) %@ sérti a Mozilla irányelveit, ezért nem telepíthető erre: Reynard."
+            "value": "A(z) %@ sérti a Mozilla irányelveit, ezért nem telepíthető erre: LibreWolf."
           }
         },
         "hy-AM": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@-ը խախտում է Mozilla-ի կանոնները և չի կարող տեղադրվել Reynard-ում:"
+            "value": "%@-ը խախտում է Mozilla-ի կանոնները և չի կարող տեղադրվել LibreWolf-ում:"
           }
         },
         "ia": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ viola le directivas de Mozilla e non pote esser installate in Reynard."
+            "value": "%@ viola le directivas de Mozilla e non pote esser installate in LibreWolf."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ melanggar kebijakan Mozilla dan tidak dapat dipasang di Reynard."
+            "value": "%@ melanggar kebijakan Mozilla dan tidak dapat dipasang di LibreWolf."
           }
         },
         "is": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ brýtur gegn reglum Mozilla og er því ekki hægt að setja það upp á Reynard."
+            "value": "%@ brýtur gegn reglum Mozilla og er því ekki hægt að setja það upp á LibreWolf."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ viola i criteri di Mozilla e non può essere installato in Reynard."
+            "value": "%@ viola i criteri di Mozilla e non può essere installato in LibreWolf."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@はMozillaのポリシーに違反しているため、Reynardにインストールできません。"
+            "value": "%@はMozillaのポリシーに違反しているため、LibreWolfにインストールできません。"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ არღვევს Mozilla-ს დებულებებს და ვერ დაიმატებს Reynard."
+            "value": "%@ არღვევს Mozilla-ს დებულებებს და ვერ დაიმატებს LibreWolf."
           }
         },
         "kab": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ur iquder ara tasertit n Mozilla, ur yezmir ara ad yettusbedd ɣef Reynard."
+            "value": "%@ ur iquder ara tasertit n Mozilla, ur yezmir ara ad yettusbedd ɣef LibreWolf."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Mozilla саясаттарын бұзады және оны Reynard ішіне орнату мүмкін емес."
+            "value": "%@ Mozilla саясаттарын бұзады және оны LibreWolf ішіне орнату мүмкін емес."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ បំពាន​គោលការណ៍​របស់ Mozilla ហើយ​មិន​អាច​ដំឡើង​នៅ​លើ Reynard បាន​ទេ។"
+            "value": "%@ បំពាន​គោលការណ៍​របស់ Mozilla ហើយ​មិន​អាច​ដំឡើង​នៅ​លើ LibreWolf បាន​ទេ។"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 확장 기능은 Mozilla 정책 위반으로 Reynard에 설치할 수 없습니다."
+            "value": "%@ 확장 기능은 Mozilla 정책 위반으로 LibreWolf에 설치할 수 없습니다."
           }
         },
         "ku": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ polîtîkayên Mozillayê binpê dike û nikare li Reynard bê sazkirin."
+            "value": "%@ polîtîkayên Mozillayê binpê dike û nikare li LibreWolf bê sazkirin."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ລະເມີດນະໂຍບາຍຂອງ Mozilla ແລະ ບໍ່ສາມາດຕິດຕັ້ງຢູ່ໃນ Reynard ໄດ້."
+            "value": "%@ ລະເມີດນະໂຍບາຍຂອງ Mozilla ແລະ ບໍ່ສາມາດຕິດຕັ້ງຢູ່ໃນ LibreWolf ໄດ້."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ മോസില്ലയുടെ നയങ്ങൾ ലംഘിക്കുന്നതിനാൽ Reynard-ൽ സ്ഥാപിക്കാൻ കഴിയില്ല."
+            "value": "%@ മോസില്ലയുടെ നയങ്ങൾ ലംഘിക്കുന്നതിനാൽ LibreWolf-ൽ സ്ഥാപിക്കാൻ കഴിയില്ല."
           }
         },
         "nb-NO": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bryter Mozillas retningslinjer og kan ikke installeres på Reynard."
+            "value": "%@ bryter Mozillas retningslinjer og kan ikke installeres på LibreWolf."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ schendt het beleid van Mozilla en kan niet in Reynard worden geïnstalleerd."
+            "value": "%@ schendt het beleid van Mozilla en kan niet in LibreWolf worden geïnstalleerd."
           }
         },
         "nn-NO": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bryt Mozillas retningslinjer og kan ikkje installerast på Reynard."
+            "value": "%@ bryt Mozillas retningslinjer og kan ikkje installerast på LibreWolf."
           }
         },
         "oc": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ enfranh las politicas de Mozilla e se pòt pas installar dins Reynard."
+            "value": "%@ enfranh las politicas de Mozilla e se pòt pas installar dins LibreWolf."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rozszerzenie „%@” narusza zasady Mozilli i nie można go instalować w aplikacji Reynard."
+            "value": "Rozszerzenie „%@” narusza zasady Mozilli i nie można go instalować w aplikacji LibreWolf."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ viola diretrizes da Mozilla, não pode ser instalado no Reynard."
+            "value": "%@ viola diretrizes da Mozilla, não pode ser instalado no LibreWolf."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ viola as políticas da Mozilla e não pode ser instalado em Reynard."
+            "value": "%@ viola as políticas da Mozilla e não pode ser instalado em LibreWolf."
           }
         },
         "rm": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ violescha las directivas da Mozilla e na po betg vegnir installà en Reynard."
+            "value": "%@ violescha las directivas da Mozilla e na po betg vegnir installà en LibreWolf."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ încalcă politicile Mozilla și nu poate fi instalat pe Reynard."
+            "value": "%@ încalcă politicile Mozilla și nu poate fi instalat pe LibreWolf."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ нарушает политики Mozilla и не может быть установлено на Reynard."
+            "value": "%@ нарушает политики Mozilla и не может быть установлено на LibreWolf."
           }
         },
         "sat": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ᱫᱚ Mozilla ᱨᱮᱭᱟᱜ ᱯᱚᱞᱤᱥ ᱵᱟᱝ ᱢᱟᱱᱟᱶ ᱮᱫᱟᱭ ᱟᱨ Reynard ᱨᱮ ᱚᱱᱟᱛᱮ ᱵᱟᱝ ᱵᱚᱦᱟᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾"
+            "value": "%@ ᱫᱚ Mozilla ᱨᱮᱭᱟᱜ ᱯᱚᱞᱤᱥ ᱵᱟᱝ ᱢᱟᱱᱟᱶ ᱮᱫᱟᱭ ᱟᱨ LibreWolf ᱨᱮ ᱚᱱᱟᱛᱮ ᱵᱟᱝ ᱵᱚᱦᱟᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾"
           }
         },
         "sc": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ vìolat is polìticas de Mozilla e non podet èssere installadu in Reynard."
+            "value": "%@ vìolat is polìticas de Mozilla e non podet èssere installadu in LibreWolf."
           }
         },
         "scn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ rumpi i pulìtichi di Mozilla e nun po èssiri nzitatu nni Reynard."
+            "value": "%@ rumpi i pulìtichi di Mozilla e nun po èssiri nzitatu nni LibreWolf."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doplnok %@ porušuje pravidlá Mozilly a nedá sa do aplikácie Reynard nainštalovať."
+            "value": "Doplnok %@ porušuje pravidlá Mozilly a nedá sa do aplikácie LibreWolf nainštalovať."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ krši Mozilline pravilnike in ga ni mogoče namestiti v Reynard."
+            "value": "%@ krši Mozilline pravilnike in ga ni mogoče namestiti v LibreWolf."
           }
         },
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ cenon rregullat e Mozilla-s dhe s’mund të instalohet në Reynard."
+            "value": "%@ cenon rregullat e Mozilla-s dhe s’mund të instalohet në LibreWolf."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ крши Mozilla-ине смернице и не може се инсталирати на Reynard."
+            "value": "%@ крши Mozilla-ине смернице и не може се инсталирати на LibreWolf."
           }
         },
         "sv-SE": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bryter mot Mozillas policyer och kan inte installeras på Reynard."
+            "value": "%@ bryter mot Mozillas policyer och kan inte installeras på LibreWolf."
           }
         },
         "tg": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» сиёсатҳои «Mozilla»-ро вайрон мекунад ва дар «Reynard» насб карда намешавад."
+            "value": "«%@» сиёсатҳои «Mozilla»-ро вайрон мекунад ва дар «LibreWolf» насб карда намешавад."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ละเมิดนโยบายของ Mozilla และไม่สามารถติดตั้งบน Reynard ได้"
+            "value": "%@ ละเมิดนโยบายของ Mozilla และไม่สามารถติดตั้งบน LibreWolf ได้"
           }
         },
         "tok": {
           "stringUnit": {
             "state": "translated",
-            "value": "ilo %@ li ike tawa lawa pi kulupu Mozilla. mi ken ala pana e ona tawa ilo Reynard."
+            "value": "ilo %@ li ike tawa lawa pi kulupu Mozilla. mi ken ala pana e ona tawa ilo LibreWolf."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Mozilla politikalarını ihlal ettiği için Reynard uygulamasına yüklenemiyor."
+            "value": "%@ Mozilla politikalarını ihlal ettiği için LibreWolf uygulamasına yüklenemiyor."
           }
         },
         "ug": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reynard دىكى Mozilla نىڭ %@ تۈزۈمىگە خىلاپلىق قىلغاچقا ئورناتقىلى بولمايدۇ."
+            "value": "LibreWolf دىكى Mozilla نىڭ %@ تۈزۈمىگە خىلاپلىق قىلغاچقا ئورناتقىلى بولمايدۇ."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Розширення %@ порушує політики Mozilla, тому його не можна встановити в Reynard."
+            "value": "Розширення %@ порушує політики Mozilla, тому його не можна встановити в LibreWolf."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ vi phạm chính sách của Mozilla và không thể cài đặt trên Reynard."
+            "value": "%@ vi phạm chính sách của Mozilla và không thể cài đặt trên LibreWolf."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@”由于违反 Mozilla 的政策，无法安装到 Reynard。"
+            "value": "“%@”由于违反 Mozilla 的政策，无法安装到 LibreWolf。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 違反了 Mozilla 的政策規定，無法安裝至 Reynard。"
+            "value": "%@ 違反了 Mozilla 的政策規定，無法安裝至 LibreWolf。"
           }
         },
         "pa-Guru-IN": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ਵਲੋਂ Mozilla ਦੀਆਂ ਪਾਲਸੀਆਂ ਦਾ ਉਲੰਘਣ ਕਰਨ ਕਰਕੇ ਇਸ ਨੂੰ Reynard ਉੱਤੇ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।"
+            "value": "%@ ਵਲੋਂ Mozilla ਦੀਆਂ ਪਾਲਸੀਆਂ ਦਾ ਉਲੰਘਣ ਕਰਨ ਕਰਕੇ ਇਸ ਨੂੰ LibreWolf ਉੱਤੇ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।"
           }
         }
       }

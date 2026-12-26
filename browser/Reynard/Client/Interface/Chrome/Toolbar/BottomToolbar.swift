@@ -206,6 +206,7 @@ final class BottomToolbar: UIView {
         button(for: .pageZoom).isEnabled = canUsePageTools
         button(for: .reader).isEnabled = canShowReader
         button(for: .addBookmark).isEnabled = canUsePageTools
+        button(for: .siteProtection).isEnabled = canUsePageTools
     }
     
     func setPageBookmarked(_ isBookmarked: Bool) {

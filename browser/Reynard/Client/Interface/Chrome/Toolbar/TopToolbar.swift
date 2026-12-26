@@ -125,6 +125,8 @@ final class TopToolbar: UIView {
     private var widthLimitedStandardAddressBarConstraints: [NSLayoutConstraint] = []
     
     private var layoutState: LayoutState = .hidden
+    private var topInset: CGFloat = 0
+    private var tabStripHeight: CGFloat = 0
     private var layoutInterfaceIdiom: UIUserInterfaceIdiom = .unspecified
     private var layoutSidebarButtonVisible = false
     private var isUsingStandardAddressBarWidthLimit = false
@@ -196,7 +198,25 @@ final class TopToolbar: UIView {
     }
     
     func sharePopoverSourceView() -> UIView {
-        return button(for: .share)
+        let shareButton = button(for: .share)
+        return shareButton.window == nil ? button(for: .applicationMenu) : shareButton
+    }
+    
+    func popoverSourceView(for item: ToolbarItem) -> UIView? {
+        guard layoutState == .standard, let button = itemButtons[item], button.window != nil else {
+            return nil
+        }
+        return button
+    }
+    
+    func setApplicationMenu(_ menu: UIMenu) {
+        guard #available(iOS 14.0, *) else {
+            return
+        }
+        
+        let button = button(for: .applicationMenu)
+        button.menu = menu
+        button.showsMenuAsPrimaryAction = true
     }
     
     func dragExclusionButtonFrames(in view: UIView) -> [CGRect] {
@@ -223,16 +243,19 @@ final class TopToolbar: UIView {
     func apply(
         state: LayoutState,
         topInset: CGFloat,
+        tabStripHeight: CGFloat,
         interfaceIdiom: UIUserInterfaceIdiom,
         sidebarButtonVisible: Bool
     ) {
         layoutState = state
+        self.topInset = topInset
+        self.tabStripHeight = tabStripHeight
         layoutInterfaceIdiom = interfaceIdiom
         layoutSidebarButtonVisible = sidebarButtonVisible
         
         UIView.performWithoutAnimation {
-            contentTopConstraint.constant = topInset
-            heightConstraint.constant = topInset + UX.topToolbarContentHeight
+            contentTopConstraint.constant = topInset + tabStripHeight
+            heightConstraint.constant = topInset + tabStripHeight + UX.topToolbarContentHeight
             isHidden = state == .hidden
             guard state != .hidden else { return }
             
@@ -292,7 +315,7 @@ final class TopToolbar: UIView {
             return .identity
         }
         
-        let statusBarHeight = contentTopConstraint.constant
+        let statusBarHeight = topInset
         let verticalOffset: CGFloat
         if statusBarHeight > UX.standardStatusBarHeight {
             verticalOffset = UX.squishVerticalOffsetBelowStatusBar
@@ -303,7 +326,8 @@ final class TopToolbar: UIView {
         }
         
         let scale = squishScale(factor: factor)
-        let translationY = (anchorY - UX.topToolbarContentHeight / 2 - verticalOffset) * (1 - factor)
+        // Below a tab strip, the content also moves up into the space the strip leaves.
+        let translationY = (anchorY - UX.topToolbarContentHeight / 2 - verticalOffset - tabStripHeight) * (1 - factor)
         return CGAffineTransform(translationX: 0, y: translationY).scaledBy(x: scale, y: scale)
     }
     
@@ -320,6 +344,7 @@ final class TopToolbar: UIView {
         button(for: .pageZoom).isEnabled = canUsePageTools
         button(for: .reader).isEnabled = canShowReader
         button(for: .addBookmark).isEnabled = canUsePageTools
+        button(for: .siteProtection).isEnabled = canUsePageTools
     }
     
     func setPageBookmarked(_ isBookmarked: Bool) {

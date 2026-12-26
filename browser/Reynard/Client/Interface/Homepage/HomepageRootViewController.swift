@@ -547,7 +547,7 @@ final class HomepageRootViewController: UIViewController {
         case .performance:
             return PerformanceRecommendationCollectionViewCell.isAvailable
         case .donation:
-            return DonationRecommendationCollectionViewCell.isAvailable
+            return false
         }
     }
     

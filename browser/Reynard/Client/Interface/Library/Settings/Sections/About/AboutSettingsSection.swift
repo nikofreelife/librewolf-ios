@@ -14,8 +14,8 @@ final class AboutSettingsSection {
         case appVersion
         case engineVersion
         case sourceCode
-        case supportProject
-        case githubProfile
+        case libreWolfWebsite
+        case reynard
     }
     
     private var showsExperimentalFeatures = false
@@ -55,15 +55,15 @@ final class AboutSettingsSection {
             let info = Bundle.main.infoDictionary
             let version = info?["CFBundleShortVersionString"] as? String ?? "Unknown"
             let build = info?["CFBundleVersion"] as? String ?? "Unknown"
-            return valueCell(title: NSLocalizedString("Reynard Browser", comment: ""), value: "\(version) (\(build))")
+            return valueCell(title: NSLocalizedString("LibreWolf", comment: ""), value: "\(version) (\(build))")
         case .engineVersion:
             return valueCell(title: NSLocalizedString("Engine Version", comment: ""), value: GeckoRuntime.version)
         case .sourceCode:
             return linkCell(title: NSLocalizedString("View Source Code", comment: ""))
-        case .supportProject:
-            return linkCell(title: NSLocalizedString("Support The Project", comment: ""))
-        case .githubProfile:
-            return linkCell(title: NSLocalizedString("GitHub - @minh-ton", comment: ""))
+        case .libreWolfWebsite:
+            return linkCell(title: "LibreWolf Website")
+        case .reynard:
+            return linkCell(title: "Based on Reynard by @minh-ton")
         }
     }
     
@@ -89,11 +89,11 @@ final class AboutSettingsSection {
     private func url(for row: Row) -> URL? {
         switch row {
         case .sourceCode:
+            return URL(string: "https://github.com/nikofreelife/librewolf-ios")
+        case .libreWolfWebsite:
+            return URL(string: "https://librewolf.net")
+        case .reynard:
             return URL(string: "https://github.com/minh-ton/reynard-browser")
-        case .supportProject:
-            return URL(string: "https://buymeacoffee.com/hnimnot")
-        case .githubProfile:
-            return URL(string: "https://github.com/minh-ton")
         case .experimentalFeatures, .appVersion, .engineVersion:
             return nil
         }

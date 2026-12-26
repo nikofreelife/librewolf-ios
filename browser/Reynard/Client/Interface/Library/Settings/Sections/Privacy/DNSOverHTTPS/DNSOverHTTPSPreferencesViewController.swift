@@ -129,7 +129,7 @@ final class DNSOverHTTPSPreferencesViewController: SettingsTableViewController, 
             case .valid:
                 break
             case .empty, .nonHTTPS, .invalidURL:
-                Prefs.DNSOverHTTPSPreferences.provider = .cloudflare
+                Prefs.DNSOverHTTPSPreferences.provider = .quad9Unfiltered
                 DNSOverHTTPSPolicyController.applyDNSOverHTTPS()
             }
         }
@@ -354,12 +354,24 @@ final class DNSOverHTTPSPreferencesViewController: SettingsTableViewController, 
         
         let cell = SettingsTableViewCell(style: .default, reuseIdentifier: nil)
         switch provider {
+        case .quad9Unfiltered:
+            cell.textLabel?.text = "Quad9 (No Filtering)"
+        case .libreDNS:
+            cell.textLabel?.text = "LibreDNS (No Filtering)"
+        case .libreDNSAdblock:
+            cell.textLabel?.text = "LibreDNS (Ad Blocking)"
+        case .wikimedia:
+            cell.textLabel?.text = "Wikimedia DNS (No Filtering)"
+        case .dns4All:
+            cell.textLabel?.text = "DNS4All (No Filtering)"
+        case .mullvad:
+            cell.textLabel?.text = "Mullvad (No Filtering)"
         case .cloudflare:
             cell.textLabel?.text = "Cloudflare"
         case .nextDNS:
             cell.textLabel?.text = "NextDNS"
         case .quad9:
-            cell.textLabel?.text = "Quad9"
+            cell.textLabel?.text = "Quad9 (Malware Blocking)"
         case .adGuardDNS:
             cell.textLabel?.text = "AdGuardDNS"
         case .foundationForAppliedPrivacy:
@@ -504,7 +516,7 @@ final class DNSOverHTTPSPreferencesViewController: SettingsTableViewController, 
     
     private func resetCustomProvider() {
         Prefs.DNSOverHTTPSPreferences.customProviderURL = ""
-        Prefs.DNSOverHTTPSPreferences.provider = .cloudflare
+        Prefs.DNSOverHTTPSPreferences.provider = .quad9Unfiltered
         DNSOverHTTPSPolicyController.applyDNSOverHTTPS()
         setCustomProviderValidationMessage(nil)
         updateProviderCheckmarks()

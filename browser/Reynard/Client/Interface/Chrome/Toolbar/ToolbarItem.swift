@@ -23,6 +23,9 @@ enum ToolbarItem: String, CaseIterable, Codable {
     case findInPage
     case pageZoom
     case hideToolbar
+    case siteProtection
+    case uBlockOrigin
+    case applicationMenu
     
     var title: String {
         switch self {
@@ -41,6 +44,9 @@ enum ToolbarItem: String, CaseIterable, Codable {
         case .findInPage: return NSLocalizedString("Find in Page", comment: "")
         case .pageZoom: return NSLocalizedString("Page Zoom", comment: "")
         case .hideToolbar: return NSLocalizedString("Hide Toolbar", comment: "")
+        case .siteProtection: return NSLocalizedString("Tracking Protection", comment: "")
+        case .uBlockOrigin: return "uBlock Origin"
+        case .applicationMenu: return NSLocalizedString("Menu", comment: "")
         }
     }
     
@@ -61,6 +67,9 @@ enum ToolbarItem: String, CaseIterable, Codable {
         case .findInPage: return "reynard.text.page.badge.magnifyingglass"
         case .pageZoom: return "reynard.textformat.size"
         case .hideToolbar: return "reynard.arrow.up.left.and.arrow.down.right"
+        case .siteProtection: return "shield"
+        case .uBlockOrigin: return "librewolf.ublock"
+        case .applicationMenu: return "line.horizontal.3"
         }
     }
 }
@@ -76,21 +85,21 @@ enum ToolbarPlacement {
     var defaultItems: [ToolbarItem] {
         switch self {
         case .bottomToolbar: return [.back, .forward, .share, .library, .tabOverview]
-        case .topToolbar: return [.share, .newTab, .tabOverview]
+        case .topToolbar: return [.siteProtection, .uBlockOrigin, .tabOverview, .applicationMenu]
         }
     }
     
     var maximumItemCount: Int {
         switch self {
         case .bottomToolbar: return 6
-        case .topToolbar: return 4
+        case .topToolbar: return 5
         }
     }
     
     var availableItems: [ToolbarItem] {
         switch self {
         case .bottomToolbar:
-            return ToolbarItem.allCases
+            return ToolbarItem.allCases.filter { $0 != .applicationMenu }
         case .topToolbar:
             return ToolbarItem.allCases.filter { ![.back, .forward, .library].contains($0) }
         }

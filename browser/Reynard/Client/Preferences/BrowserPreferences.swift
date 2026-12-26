@@ -38,11 +38,11 @@ final class BrowserPreferences {
         
         UserDefaults.standard.register(defaults: [
             // Search
-            key("SearchSettings", "searchEngine"): SearchEngine.google.rawValue,
+            key("SearchSettings", "searchEngine"): SearchEngine.duckDuckGo.rawValue,
             key("SearchSettings", "customSearchTemplate"): "",
-            key("SearchSettings", "searchSuggestionProvider"): SearchCompletion.Provider.google.rawValue,
-            key("SearchSettings", "showSearchSuggestions"): true,
-            key("SearchSettings", "showSearchSuggestionsInPrivateBrowsing"): true,
+            key("SearchSettings", "searchSuggestionProvider"): SearchCompletion.Provider.duckduckgo.rawValue,
+            key("SearchSettings", "showSearchSuggestions"): false,
+            key("SearchSettings", "showSearchSuggestionsInPrivateBrowsing"): false,
             key("SearchSettings", "searchBrowsingHistory"): true,
             key("SearchSettings", "searchBookmarks"): true,
             key("SearchSettings", "searchOpenedTabs"): true,
@@ -68,7 +68,7 @@ final class BrowserPreferences {
             key("BrowsingSettings", "requestDesktopWebsite"): UIDevice.current.userInterfaceIdiom == .pad,
             key("BrowsingSettings", "showLinkPreviews"): true,
             key("BrowsingSettings", "showImagePreviews"): true,
-            key("BrowsingSettings", "openLinksInExternalApps"): true,
+            key("BrowsingSettings", "openLinksInExternalApps"): false,
             key("BrowsingSettings", "openLinksInNewTabsBehavior"): OpenLinksInNewTabsBehavior.switchTabImmediately.rawValue,
             key("BrowsingSettings", "defaultPageZoomLevel"): PageZoomLevels.defaultLevel,
             key("BrowsingSettings", "useReaderAutomatically"): false,
@@ -84,13 +84,13 @@ final class BrowserPreferences {
             key("HomepageSettings", "showsFavorites"): true,
             key("HomepageSettings", "showsFavoritesInPrivateBrowsing"): false,
             key("HomepageSettings", "favoriteRowCount"): 2,
-            key("HomepageSettings", "showsFrequentlyVisited"): true,
+            key("HomepageSettings", "showsFrequentlyVisited"): false,
             key("HomepageSettings", "showsFrequentlyVisitedInPrivateBrowsing"): false,
             key("HomepageSettings", "frequentlyVisitedSiteCount"): 8,
-            key("HomepageSettings", "showsRecentlyClosedTabs"): true,
+            key("HomepageSettings", "showsRecentlyClosedTabs"): false,
             key("HomepageSettings", "recentlyClosedTabLimit"): 10,
             key("HomepageSettings", "showsRecommendations"): true,
-            key("HomepageSettings", "showsNewUpdates"): true,
+            key("HomepageSettings", "showsNewUpdates"): false,
             key("HomepageSettings", "showsWallpaper"): false,
             key("HomepageSettings", "donationRecommendationMultiplier"): 1,
             
@@ -136,17 +136,17 @@ final class BrowserPreferences {
             key("ClearBrowsingData", "clearsOpenedTabs"): true,
             
             // HTTPS-Only Mode
-            key("HTTPSOnlyMode", "enabled"): false,
+            key("HTTPSOnlyMode", "enabled"): true,
             key("HTTPSOnlyMode", "scope"): HTTPSOnlyModeScope.allTabs.rawValue,
             
             // DNS over HTTPS
-            key("DNSOverHTTPS", "protectionLevel"): DNSOverHTTPSProtectionLevel.defaultProtection.rawValue,
-            key("DNSOverHTTPS", "provider"): SecureDNSProvider.cloudflare.rawValue,
+            key("DNSOverHTTPS", "protectionLevel"): DNSOverHTTPSProtectionLevel.noProtection.rawValue,
+            key("DNSOverHTTPS", "provider"): SecureDNSProvider.quad9Unfiltered.rawValue,
             key("DNSOverHTTPS", "customProviderURL"): "",
             key("DNSOverHTTPS", "exceptions"): (try? JSONEncoder().encode([String]())) ?? Data(),
             
             // Tracking Protection
-            key("TrackingProtection", "enhancedTrackingProtectionLevel"): TrackingProtectionLevel.standard.rawValue,
+            key("TrackingProtection", "enhancedTrackingProtectionLevel"): TrackingProtectionLevel.strict.rawValue,
             key("TrackingProtection", "strictBaselineAllowListEnabled"): true,
             key("TrackingProtection", "strictConvenienceAllowListEnabled"): false,
             key("TrackingProtection", "customBaselineAllowListEnabled"): true,
@@ -157,7 +157,17 @@ final class BrowserPreferences {
             key("TrackingProtection", "customBlocksKnownFingerprinters"): true,
             key("TrackingProtection", "customBlocksRedirectTrackers"): true,
             key("TrackingProtection", "customSuspectedFingerprinterScope"): CustomBlockingScope.privateOnly.rawValue,
-            key("TrackingProtection", "globalPrivacyControlEnabled"): false,
+            key("TrackingProtection", "globalPrivacyControlEnabled"): true,
+            
+            // LibreWolf
+            key("LibreWolf", "clearsSessionData"): true,
+            key("LibreWolf", "sessionDataExceptions"): [String](),
+            key("LibreWolf", "resistsFingerprinting"): true,
+            key("LibreWolf", "usesLetterboxing"): false,
+            key("LibreWolf", "webGLEnabled"): true,
+            key("LibreWolf", "limitsCrossOriginReferrers"): false,
+            key("LibreWolf", "ipv6Enabled"): true,
+            key("LibreWolf", "installedBundledAddons"): false,
         ])
     }
     
@@ -205,8 +215,8 @@ final class BrowserPreferences {
     struct SearchSettings {
         static var searchEngine: SearchEngine {
             get {
-                let rawValue = prefs.string(forSetting: "SearchSettings", key: "searchEngine") ?? SearchEngine.google.rawValue
-                return SearchEngine(rawValue: rawValue) ?? .google
+                let rawValue = prefs.string(forSetting: "SearchSettings", key: "searchEngine") ?? SearchEngine.duckDuckGo.rawValue
+                return SearchEngine(rawValue: rawValue) ?? .duckDuckGo
             }
             set {
                 prefs.set(newValue.rawValue, forSetting: "SearchSettings", key: "searchEngine")
@@ -224,8 +234,8 @@ final class BrowserPreferences {
         
         static var searchSuggestionProvider: SearchCompletion.Provider {
             get {
-                let rawValue = prefs.string(forSetting: "SearchSettings", key: "searchSuggestionProvider") ?? SearchCompletion.Provider.google.rawValue
-                return SearchCompletion.Provider(rawValue: rawValue) ?? .google
+                let rawValue = prefs.string(forSetting: "SearchSettings", key: "searchSuggestionProvider") ?? SearchCompletion.Provider.duckduckgo.rawValue
+                return SearchCompletion.Provider(rawValue: rawValue) ?? .duckduckgo
             }
             set {
                 prefs.set(newValue.rawValue, forSetting: "SearchSettings", key: "searchSuggestionProvider")
@@ -1165,6 +1175,49 @@ final class BrowserPreferences {
                     NotificationCenter.default.post(name: .homepageSettingsDidChange, object: nil)
                 }
             }
+        }
+    }
+    
+    // MARK: - LibreWolf
+    struct LibreWolfSettings {
+        static var clearsSessionData: Bool {
+            get { prefs.bool(forSetting: "LibreWolf", key: "clearsSessionData") }
+            set { prefs.set(newValue, forSetting: "LibreWolf", key: "clearsSessionData") }
+        }
+        
+        static var sessionDataExceptions: [String] {
+            get { UserDefaults.standard.stringArray(forKey: prefs.key("LibreWolf", "sessionDataExceptions")) ?? [] }
+            set { UserDefaults.standard.set(newValue, forKey: prefs.key("LibreWolf", "sessionDataExceptions")) }
+        }
+        
+        static var resistsFingerprinting: Bool {
+            get { prefs.bool(forSetting: "LibreWolf", key: "resistsFingerprinting") }
+            set { prefs.set(newValue, forSetting: "LibreWolf", key: "resistsFingerprinting") }
+        }
+        
+        static var usesLetterboxing: Bool {
+            get { prefs.bool(forSetting: "LibreWolf", key: "usesLetterboxing") }
+            set { prefs.set(newValue, forSetting: "LibreWolf", key: "usesLetterboxing") }
+        }
+        
+        static var webGLEnabled: Bool {
+            get { prefs.bool(forSetting: "LibreWolf", key: "webGLEnabled") }
+            set { prefs.set(newValue, forSetting: "LibreWolf", key: "webGLEnabled") }
+        }
+        
+        static var limitsCrossOriginReferrers: Bool {
+            get { prefs.bool(forSetting: "LibreWolf", key: "limitsCrossOriginReferrers") }
+            set { prefs.set(newValue, forSetting: "LibreWolf", key: "limitsCrossOriginReferrers") }
+        }
+        
+        static var ipv6Enabled: Bool {
+            get { prefs.bool(forSetting: "LibreWolf", key: "ipv6Enabled") }
+            set { prefs.set(newValue, forSetting: "LibreWolf", key: "ipv6Enabled") }
+        }
+        
+        static var hasInstalledBundledAddons: Bool {
+            get { prefs.bool(forSetting: "LibreWolf", key: "installedBundledAddons") }
+            set { prefs.set(newValue, forSetting: "LibreWolf", key: "installedBundledAddons") }
         }
     }
     

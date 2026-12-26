@@ -156,7 +156,7 @@ final class UpdateReleaseNotesCell: UITableViewCell, UITextViewDelegate {
     }
     
     private func currentUpdateInfo() -> UpdateInfo {
-        var appName = NSLocalizedString("Reynard Browser", comment: "")
+        var appName = NSLocalizedString("LibreWolf", comment: "")
         var sizeString = ""
         
         if let updateFeedData = BrowserUpdates.shared.sourceData,

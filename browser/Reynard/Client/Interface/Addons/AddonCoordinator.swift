@@ -54,6 +54,7 @@ final class AddonCoordinator: NSObject, AddonEmbedderDelegate {
     func start() async {
         AddonEventRouter.shared.start()
         _ = try? await AddonRuntime.shared.list()
+        await BundledAddons.installIfNeeded()
         updateCoordinator.start()
         delegate?.refreshAddonChrome(self)
     }
@@ -155,6 +156,16 @@ final class AddonCoordinator: NSObject, AddonEmbedderDelegate {
         return actions
     }
     
+    /// Opens an add-on's popup for the selected tab. Returns false if the add-on has no action there.
+    func activateAddon(withID addonID: String) -> Bool {
+        guard let item = currentSiteMenuItems().first(where: { $0.addon.id == addonID }) else {
+            return false
+        }
+        
+        activateMenuItem(item)
+        return true
+    }
+    
     func activateMenuItem(_ item: AddonMenuItem) {
         Task { @MainActor [weak self] in
             guard let self else {
@@ -189,7 +200,7 @@ final class AddonCoordinator: NSObject, AddonEmbedderDelegate {
     
     @MainActor
     func addonController(_ controller: AddonRuntime, promptFor prompt: AddonPermissionPrompt) async -> AddonPermissionPromptResponse {
-        if let response = AddonImporter.installationResponse(for: prompt) {
+        if let response = BundledAddons.installationResponse(for: prompt) ?? AddonImporter.installationResponse(for: prompt) {
             return response
         }
         
