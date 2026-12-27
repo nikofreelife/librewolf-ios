@@ -24,7 +24,7 @@ class Marionette:
         while True:
             try:
                 self.sock = socket.create_connection(("127.0.0.1", 2828), 5)
-                self.sock.settimeout(60)
+                self.sock.settimeout(180)
                 self.receive()
                 break
             except OSError:
