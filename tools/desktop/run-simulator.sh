@@ -11,14 +11,23 @@ BUNDLE_ID=io.github.nikofreelife.librewolf
 
 mkdir -p "$OUT"
 
-RUNTIME=$(xcrun simctl list runtimes -j | python3 -c '
+xcrun simctl list runtimes
+# Some runtimes only support a single iPhone, so pick a pair that goes together.
+PAIR=$(xcrun simctl list runtimes -j | python3 -c '
 import json, sys
-found = [r for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and r["platform"] == "iOS"]
-print(max(found, key=lambda r: [int(n) for n in r["version"].split(".")])["identifier"])')
-TYPE=$(xcrun simctl list devicetypes -j | python3 -c '
-import json, sys
-found = [d["identifier"] for d in json.load(sys.stdin)["devicetypes"] if "iPad-Pro" in d["identifier"] or "iPad Pro" in d["name"]]
-print(found[-1])')
+best = None
+for r in json.load(sys.stdin)["runtimes"]:
+    if not r["isAvailable"] or r.get("platform") != "iOS":
+        continue
+    ipads = [d["identifier"] for d in r.get("supportedDeviceTypes", []) if "iPad" in d["name"]]
+    pros = [d for d in ipads if "iPad-Pro" in d]
+    if ipads:
+        pair = ([int(n) for n in r["version"].split(".")], (pros or ipads)[-1], r["identifier"])
+        best = max(best, pair) if best else pair
+if not best:
+    sys.exit("No installed simulator runtime supports an iPad")
+print(best[1], best[2])')
+read -r TYPE RUNTIME <<< "$PAIR"
 echo "Using $TYPE with $RUNTIME"
 
 DEVICE=$(xcrun simctl create LibreWolfTest "$TYPE" "$RUNTIME")

@@ -2,7 +2,7 @@ name: Run the desktop interface in the simulator
 
 on:
   push:
-    branches: [desktop-ui]
+    branches: [desktop-ui, desktop-full]
     paths: ['.github/workflows/desktop-run.yml', 'browser/Desktop/**', 'tools/desktop/**']
   workflow_call:
 
