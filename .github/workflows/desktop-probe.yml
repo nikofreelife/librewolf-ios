@@ -2,7 +2,7 @@ name: Probe the desktop interface on iOS
 
 on:
   push:
-    branches: [desktop-ui]
+    branches: [desktop-ui, desktop-full]
     paths: ['.github/workflows/desktop-probe.yml', 'patches/**', 'librewolf/**', 'tools/desktop/apply-librewolf.sh']
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: desktop-probe
+  group: desktop-probe-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
