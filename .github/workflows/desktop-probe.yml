@@ -3,7 +3,7 @@ name: Probe the desktop interface on iOS
 on:
   push:
     branches: [desktop-ui]
-    paths: ['.github/workflows/desktop-probe.yml', 'patches/**', 'librewolf/**']
+    paths: ['.github/workflows/desktop-probe.yml', 'patches/**', 'librewolf/**', 'tools/desktop/apply-librewolf.sh']
 
 permissions:
   contents: read
@@ -50,6 +50,8 @@ jobs:
           version: v0.21.0
       - run: ./tools/development/update-gecko.sh
       - run: ./tools/development/apply-patches.sh
+      - name: Apply LibreWolf
+        run: ./tools/desktop/apply-librewolf.sh
       - name: Configure as the desktop browser
         working-directory: engine/firefox
         run: |
@@ -57,9 +59,26 @@ jobs:
             echo "ac_add_options --enable-application=browser"
             echo "ac_add_options --target=${{ matrix.target }}"
             echo "ac_add_options --enable-ios-target=17.4"
-            echo "ac_add_options --enable-optimize"
+            # LibreWolf's own options, from librewolf/source/assets/mozconfig.new.
+            # Left out: the memory allocator hook and the desktop-only updater
+            # and default-browser parts, which do not exist on iOS.
+            echo "ac_add_options --disable-crashreporter"
             echo "ac_add_options --disable-debug"
             echo "ac_add_options --disable-tests"
+            echo "ac_add_options --disable-updater"
+            echo "ac_add_options --enable-update-channel=release"
+            echo "ac_add_options --enable-hardening"
+            echo "ac_add_options --enable-optimize"
+            echo "ac_add_options --enable-release"
+            echo "ac_add_options --enable-rust-simd"
+            echo "ac_add_options --enable-proxy-bypass-protection"
+            echo "ac_add_options --with-app-name=librewolf"
+            echo "ac_add_options --with-distribution-id=net.librewolf"
+            echo "ac_add_options --with-branding=browser/branding/librewolf"
+            echo "export MOZ_TELEMETRY_REPORTING="
+            echo "export MOZ_REQUIRE_SIGNING="
+            echo "export MOZILLA_OFFICIAL=1"
+            echo "export MOZ_APP_REMOTINGNAME=LibreWolf"
             echo "ac_add_options --enable-bootstrap"
             echo "ac_add_options --with-ccache=$SCCACHE_PATH"
             echo "mk_add_options 'export RUSTC_WRAPPER=$SCCACHE_PATH'"

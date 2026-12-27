@@ -30,6 +30,13 @@ mkdir -p "$APPEX" "$ENGINE"
 cp "$DIST"/bin/*.dylib "$DIST/bin/XUL" "$FRAMEWORKS/"
 rsync -a --exclude XUL --exclude '*.dylib' --exclude 'Test*' --exclude '*_unittest' "$DIST/bin/" "$ENGINE/"
 
+mkdir -p "$ENGINE/browser/defaults/preferences"
+cp "$SRC/ios.js" "$ENGINE/browser/defaults/preferences/ios.js"
+if [ "$SDK" = iphonesimulator ]; then
+	# The simulator lacks the graphics interfaces the engine uses.
+	echo 'pref("gfx.webrender.software", true);' >> "$ENGINE/browser/defaults/preferences/ios.js"
+fi
+
 CLANG=(xcrun --sdk "$SDK" clang -target "$TRIPLE" -isysroot "$(xcrun --sdk "$SDK" --show-sdk-path)"
 	-fobjc-arc -O2 -Wall -I "$DIST/include" -framework UIKit -framework Foundation)
 
