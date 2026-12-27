@@ -7,28 +7,13 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: desktop-probe
   cancel-in-progress: true
 
 jobs:
-  keep-engine:
-    name: Keep the finished mobile engine
-    runs-on: xcode-27
-    steps:
-      - uses: actions/cache/restore@v4
-        id: dist
-        with:
-          path: ${{ runner.temp }}/gecko-dist.tar
-          key: gecko-dist-standard-8db912208b8317e0d9eef7dc31eab0e88099c78563a3e999f871d43fd6a24732
-          fail-on-cache-miss: true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gecko-dist-standard
-          path: ${{ runner.temp }}/gecko-dist.tar
-          retention-days: 90
-
   probe:
     name: ${{ matrix.target }}
     runs-on: xcode-27
@@ -105,3 +90,7 @@ jobs:
         with:
           name: desktop-dist-${{ matrix.target }}
           path: ${{ runner.temp }}/desktop-dist.tar
+
+  run:
+    needs: probe
+    uses: ./.github/workflows/desktop-run.yml

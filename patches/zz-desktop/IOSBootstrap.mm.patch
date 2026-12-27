@@ -1,0 +1,16 @@
+diff --git a/toolkit/xre/IOSBootstrap.mm b/toolkit/xre/IOSBootstrap.mm
+--- a/toolkit/xre/IOSBootstrap.mm
++++ b/toolkit/xre/IOSBootstrap.mm
+@@ -140,7 +140,12 @@ int MainProcessInit(int aArgc, char** aArgv,
+ 
+   mozilla::BootstrapConfig config;
+   config.appData = &sAppData;
++#ifdef MOZ_BUILD_APP_IS_BROWSER
++  // The desktop interface keeps its own files in this folder.
++  config.appDataPath = "browser";
++#else
+   config.appDataPath = nullptr;
++#endif
+ 
+   return bootstrap.inspect()->XRE_main(aArgc, aArgv, config);
+ }
