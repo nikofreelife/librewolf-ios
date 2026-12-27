@@ -7,14 +7,14 @@ index c50b19f40de9..e00fd8098da5 100644
  
  if CONFIG["MOZ_WASM_SANDBOXING_EXPAT"]:
 -    SOURCES += ['expat/lib/moz_xmltok.c']
-+    if CONFIG.get("MOZ_BUILD_APP") == "mobile/ios":
++    if CONFIG["MOZ_WIDGET_TOOLKIT"] == "uikit":
 +        SOURCES += expat_sources
 +    else:
 +        SOURCES += ['expat/lib/moz_xmltok.c']
  else:
      SOURCES += expat_sources
  
-+if CONFIG["MOZ_BUILD_APP"].startswith("mobile/ios"):
++if CONFIG["MOZ_WIDGET_TOOLKIT"] == "uikit":
 +    for source in expat_sources:
 +        if source not in SOURCES:
 +            SOURCES += [source]

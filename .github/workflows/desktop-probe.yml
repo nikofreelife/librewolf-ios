@@ -13,13 +13,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  keep-engine:
+    name: Keep the finished mobile engine
+    runs-on: xcode-27
+    steps:
+      - uses: actions/cache/restore@v4
+        id: dist
+        with:
+          path: ${{ runner.temp }}/gecko-dist.tar
+          key: gecko-dist-standard-8db912208b8317e0d9eef7dc31eab0e88099c78563a3e999f871d43fd6a24732
+          fail-on-cache-miss: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gecko-dist-standard
+          path: ${{ runner.temp }}/gecko-dist.tar
+          retention-days: 90
+
   probe:
     name: ${{ matrix.target }}
     runs-on: xcode-27
     strategy:
       fail-fast: false
       matrix:
-        target: [aarch64-apple-ios-sim, aarch64-apple-ios]
+        target: [aarch64-apple-ios-sim]
     env:
       SCCACHE_GHA_ENABLED: "true"
       SCCACHE_GHA_VERSION: desktop-${{ matrix.target }}
@@ -60,12 +76,12 @@ jobs:
             echo "ac_add_options --disable-debug"
             echo "ac_add_options --disable-tests"
             echo "ac_add_options --enable-bootstrap"
-            echo "ac_add_options --enable-portable-baseline-interp"
-            echo "ac_add_options --enable-portable-baseline-interp-force"
             echo "ac_add_options --with-ccache=$SCCACHE_PATH"
             echo "mk_add_options 'export RUSTC_WRAPPER=$SCCACHE_PATH'"
             echo 'mk_add_options MOZ_MAKE_FLAGS="-k"'
           } > .mozconfig
+          # Report every missing symbol, not only the first 20.
+          echo 'LDFLAGS += ["-Wl,--error-limit=0"]' >> toolkit/library/build/moz.build
           ./mach configure
       - name: Compile as far as possible
         working-directory: engine/firefox
@@ -81,3 +97,11 @@ jobs:
           name: log-${{ matrix.target }}
           path: ${{ runner.temp }}/build.log
           if-no-files-found: ignore
+      - name: Pack the built browser
+        if: success()
+        run: tar -chf "$RUNNER_TEMP/desktop-dist.tar" -C engine/firefox/obj-${{ matrix.target }} dist/bin dist/include
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: desktop-dist-${{ matrix.target }}
+          path: ${{ runner.temp }}/desktop-dist.tar
