@@ -2,7 +2,7 @@ name: Retry when no Mac was available
 
 on:
   workflow_run:
-    workflows: [Build engine, Build app, Check app code, Compare interpreters, Probe the desktop interface on iOS]
+    workflows: [Build engine, Build app, Check app code, Compare interpreters, Probe the desktop interface on iOS, Run the desktop interface in the simulator]
     types: [completed]
 
 permissions:
