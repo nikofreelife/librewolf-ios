@@ -39,14 +39,23 @@ xcrun simctl spawn "$DEVICE" log stream --style compact \
 	--predicate 'process CONTAINS "LibreWolf" OR process CONTAINS "Reynard Helper"' > "$OUT/system.log" 2>&1 &
 LOG_PID=$!
 
-xcrun simctl launch --terminate-running-process \
+LAUNCHED=$(date +%s)
+PID=$(xcrun simctl launch --terminate-running-process \
 	--stdout="$PWD/$OUT/stdout.log" --stderr="$PWD/$OUT/stderr.log" \
-	"$DEVICE" "$BUNDLE_ID" "https://example.com/"
+	"$DEVICE" "$BUNDLE_ID" -marionette "https://example.com/" | awk '{print $NF}')
+echo "Started as process $PID"
 
-for seconds in 10 20 30 30; do
-	sleep "$seconds"
-	xcrun simctl io "$DEVICE" screenshot "$OUT/$(date +%H%M%S).png"
+# Record what the app is busy with until its window appears.
+for number in 1 2 3 4 5 6 7 8; do
+	if grep -q '\[host\] window' "$OUT/stderr.log" 2>/dev/null; then
+		break
+	fi
+	sample "$PID" 3 -mayDie -file "$OUT/busy-$number.txt" > /dev/null 2>&1 || true
+	sleep 12
 done
+echo "Window check ended $(($(date +%s) - LAUNCHED)) seconds after the start"
+
+python3 "$(dirname "$0")/drive-ui.py" "$DEVICE" "$OUT" || echo "UI RESULT: the remote control did not work"
 
 if xcrun simctl spawn "$DEVICE" launchctl list | grep -q "$BUNDLE_ID"; then
 	echo "RESULT: still running"

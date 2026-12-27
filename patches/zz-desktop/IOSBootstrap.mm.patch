@@ -1,8 +1,31 @@
 diff --git a/toolkit/xre/IOSBootstrap.mm b/toolkit/xre/IOSBootstrap.mm
 --- a/toolkit/xre/IOSBootstrap.mm
 +++ b/toolkit/xre/IOSBootstrap.mm
-@@ -140,7 +140,12 @@ int MainProcessInit(int aArgc, char** aArgv,
+@@ -9,6 +9,7 @@
+ #include "mozilla/DarwinObjectPtr.h"
+ #include "mozilla/GeckoArgs.h"
+ #include "mozilla/ProcInfo.h"
++#include "mozilla/StartupTimeline.h"
+ #include "mozilla/dom/ContentParent.h"
+ #include "mozilla/widget/GeckoViewRuntimeSupport.h"
+ #include "mozilla/widget/GeckoViewSupport.h"
+@@ -130,6 +131,8 @@ void mozilla::widget::NotifyChildProcessStarted(int32_t aPid,
  
+ int MainProcessInit(int aArgc, char** aArgv,
+                     id<SwiftGeckoViewRuntime> aRuntime) {
++  const mozilla::TimeStamp start = mozilla::TimeStamp::Now();
++
+   auto bootstrap = mozilla::GetBootstrap();
+   if (bootstrap.isErr()) {
+     printf_stderr("Couldn't load XPCOM.\n");
+@@ -138,9 +141,18 @@ int MainProcessInit(int aArgc, char** aArgv,
+ 
+   gRuntime = [aRuntime retain];
+ 
++  // The tab strip needs to know when the browser started.
++  bootstrap.inspect()->XRE_StartupTimelineRecord(
++      mozilla::StartupTimeline::START, start);
++
    mozilla::BootstrapConfig config;
    config.appData = &sAppData;
 +#ifdef MOZ_BUILD_APP_IS_BROWSER

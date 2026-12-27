@@ -9,10 +9,11 @@ SOURCE="$ROOT_DIR/librewolf/source"
 ENGINE="$ROOT_DIR/engine"
 VERSION="$(sed -E 's/^FIREFOX_//; s/_RELEASE.*//; s/_/./g' "$ENGINE/release.txt" | tr -d '\r\n')"
 
-# The recipe is written for GNU sed and patch.
+# The recipe is written for GNU tools; for example, the cp that comes with macOS
+# treats "folder/" differently and puts the branding in the wrong place.
 if [ "$(uname)" = Darwin ]; then
-	brew install gnu-sed gpatch
-	PATH="$(brew --prefix gnu-sed)/libexec/gnubin:$(brew --prefix gpatch)/bin:$PATH"
+	brew install coreutils findutils gnu-sed gpatch
+	PATH="$(brew --prefix coreutils)/libexec/gnubin:$(brew --prefix findutils)/libexec/gnubin:$(brew --prefix gnu-sed)/libexec/gnubin:$(brew --prefix gpatch)/bin:$PATH"
 	export PATH
 fi
 
@@ -36,6 +37,13 @@ done
 cd "$ENGINE/firefox"
 # English only for now; the other languages come from a separate repository.
 SKIP_FETCHING_LOCALES=1 sh "$SOURCE/scripts/patch.sh" "$VERSION" 1
+
+for file in browser/branding/librewolf/moz.build lw/librewolf.cfg lw/policies.json; do
+	if [ ! -f "$file" ]; then
+		echo "The LibreWolf recipe did not produce $file"
+		exit 1
+	fi
+done
 
 # The caller writes its own mozconfig.
 rm -f mozconfig

@@ -32,12 +32,22 @@ jobs:
           id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=desktop-dist-aarch64-apple-ios-sim&per_page=10" \
             --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .id')
           echo "Artifact $id"
+          echo "ENGINE_CREATED=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq .created_at)" >> "$GITHUB_ENV"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/dist.zip"
           mkdir engine-dist
           unzip -p "$RUNNER_TEMP/dist.zip" | tar -xf - -C engine-dist
           rm "$RUNNER_TEMP/dist.zip"
           ls engine-dist/dist/bin engine-dist/dist/bin/browser
           otool -D engine-dist/dist/bin/XUL
+      - name: Stand in for the missing start time
+        # Engines built before the start time was recorded cannot open tabs.
+        run: |
+          grep -rIlE 'getStartupInfo\(\)\.start\b' engine-dist/dist/bin | while read -r file; do
+            echo "$file"
+            if [ "$ENGINE_CREATED" \< "2026-12-27T07" ]; then
+              sed -i '' -E 's/getStartupInfo\(\)\.start([^A-Za-z])/getStartupInfo().main\1/g' "$file"
+            fi
+          done
       - name: Build the host app
         run: ./tools/desktop/build-host.sh engine-dist/dist iphonesimulator out
       - name: Start it on an iPad
