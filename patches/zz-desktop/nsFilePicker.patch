@@ -1,0 +1,595 @@
+diff --git a/widget/uikit/nsFilePicker.h b/widget/uikit/nsFilePicker.h
+new file mode 100644
+index 0000000..1f035ee
+--- /dev/null
++++ b/widget/uikit/nsFilePicker.h
+@@ -0,0 +1,53 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef nsFilePicker_h_
++#define nsFilePicker_h_
++
++#include "nsBaseFilePicker.h"
++#include "nsCOMArray.h"
++#include "nsString.h"
++#include "nsTArray.h"
++
++class nsIFile;
++
++// Files are opened with the system's document and photo pickers, which hand
++// back copies. iOS has no "save as" panel for a file that does not exist yet,
++// so saving asks for a name and uses the app's folder in the Files app.
++class nsFilePicker final : public nsBaseFilePicker {
++ public:
++  nsFilePicker() = default;
++
++  NS_DECL_ISUPPORTS
++
++  MOZ_CAN_RUN_SCRIPT NS_IMETHOD
++  Open(nsIFilePickerShownCallback* aCallback) override;
++  NS_IMETHOD GetDefaultString(nsAString& aDefaultString) override;
++  NS_IMETHOD SetDefaultString(const nsAString& aDefaultString) override;
++  NS_IMETHOD GetDefaultExtension(nsAString& aDefaultExtension) override;
++  NS_IMETHOD SetDefaultExtension(const nsAString& aDefaultExtension) override;
++  NS_IMETHOD GetFile(nsIFile** aFile) override;
++  NS_IMETHOD GetFileURL(nsIURI** aFileURL) override;
++  NS_IMETHOD GetFiles(nsISimpleEnumerator** aFiles) override;
++  NS_IMETHOD AppendFilter(const nsAString& aTitle,
++                          const nsAString& aFilter) override;
++
++ private:
++  virtual ~nsFilePicker() = default;
++
++  void InitNative(nsIWidget* aParent, const nsAString& aTitle) override;
++
++  // Records the chosen paths and answers the callback on a later turn. No paths
++  // means that the user cancelled.
++  void Finish(nsIFilePickerShownCallback* aCallback,
++              const nsTArray<nsString>& aPaths);
++
++  nsString mTitle;
++  nsString mDefaultString;
++  nsString mDefaultExtension;
++  nsTArray<nsString> mFilters;
++  nsCOMArray<nsIFile> mFiles;
++};
++
++#endif  // nsFilePicker_h_
+diff --git a/widget/uikit/nsFilePicker.mm b/widget/uikit/nsFilePicker.mm
+new file mode 100644
+index 0000000..df7f928
+--- /dev/null
++++ b/widget/uikit/nsFilePicker.mm
+@@ -0,0 +1,530 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#include "nsFilePicker.h"
++
++#import <PhotosUI/PhotosUI.h>
++#import <UIKit/UIKit.h>
++#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
++
++#include "mozilla/MacStringHelpers.h"
++#include "nsArrayEnumerator.h"
++#include "nsIFile.h"
++#include "nsIURI.h"
++#include "nsNetUtil.h"
++#include "nsThreadUtils.h"
++
++using mozilla::XPCOMStringToNSString;
++
++// Receives the chosen files, or an empty array when the user cancelled. Always
++// called once, on the main thread.
++using PickedBlock = void (^)(NSArray<NSURL*>* aURLs);
++
++static NSURL* UploadsFolder() {
++  NSURL* temporary = [NSURL fileURLWithPath:NSTemporaryDirectory()
++                                isDirectory:YES];
++  return [temporary URLByAppendingPathComponent:@"uploads" isDirectory:YES];
++}
++
++// The pickers hand over copies in the temporary folder. Pages may read them for
++// as long as they are open, so drop those of the previous run instead.
++static void ForgetEarlierUploads() {
++  static dispatch_once_t once;
++  dispatch_once(&once, ^{
++    NSFileManager* files = NSFileManager.defaultManager;
++    [files removeItemAtURL:UploadsFolder() error:nil];
++    NSString* inbox = [NSString
++        stringWithFormat:@"%@-Inbox", NSBundle.mainBundle.bundleIdentifier];
++    [files removeItemAtPath:[NSTemporaryDirectory()
++                                stringByAppendingPathComponent:inbox]
++                      error:nil];
++  });
++}
++
++static UIViewController* TopViewController() {
++  for (UIScene* scene in UIApplication.sharedApplication.connectedScenes) {
++    if (![scene isKindOfClass:UIWindowScene.class]) {
++      continue;
++    }
++    for (UIWindow* window in ((UIWindowScene*)scene).windows) {
++      if (!window.isKeyWindow || !window.rootViewController) {
++        continue;
++      }
++      UIViewController* controller = window.rootViewController;
++      while (controller.presentedViewController &&
++             !controller.presentedViewController.isBeingDismissed) {
++        controller = controller.presentedViewController;
++      }
++      return controller;
++    }
++  }
++  return nil;
++}
++
++@interface FilePickerDelegate : NSObject <UIDocumentPickerDelegate,
++                                          PHPickerViewControllerDelegate,
++                                          UIAdaptivePresentationControllerDelegate>
++- (instancetype)initWithBlock:(PickedBlock)aBlock;
++@end
++
++@implementation FilePickerDelegate {
++  PickedBlock mBlock;
++}
++
++// Pickers do not keep their delegate alive, so it owns itself until it has
++// reported back.
++- (instancetype)initWithBlock:(PickedBlock)aBlock {
++  if ((self = [super init])) {
++    mBlock = [aBlock copy];
++    [self retain];
++  }
++  return self;
++}
++
++- (void)dealloc {
++  [mBlock release];
++  [super dealloc];
++}
++
++- (void)finish:(NSArray<NSURL*>*)aURLs {
++  if (!mBlock) {
++    return;
++  }
++  PickedBlock block = mBlock;
++  mBlock = nil;
++  block(aURLs);
++  [block release];
++  [self autorelease];
++}
++
++- (void)documentPicker:(UIDocumentPickerViewController*)aPicker
++    didPickDocumentsAtURLs:(NSArray<NSURL*>*)aURLs {
++  for (NSURL* url in aURLs) {
++    // Needed for folders, which are used in place. Access lasts until the app
++    // quits because the browser may return to the folder at any time.
++    [url startAccessingSecurityScopedResource];
++  }
++  [self finish:aURLs];
++}
++
++- (void)documentPickerWasCancelled:(UIDocumentPickerViewController*)aPicker {
++  [self finish:@[]];
++}
++
++- (void)presentationControllerDidDismiss:
++    (UIPresentationController*)aController {
++  [self finish:@[]];
++}
++
++- (void)picker:(PHPickerViewController*)aPicker
++    didFinishPicking:(NSArray<PHPickerResult*>*)aResults {
++  [aPicker dismissViewControllerAnimated:YES completion:nil];
++
++  NSMutableDictionary<NSNumber*, NSURL*>* copies =
++      [NSMutableDictionary dictionary];
++  dispatch_group_t group = dispatch_group_create();
++  [aResults enumerateObjectsUsingBlock:^(PHPickerResult* aResult,
++                                         NSUInteger aIndex, BOOL* aStop) {
++    NSItemProvider* provider = aResult.itemProvider;
++    NSString* type = provider.registeredTypeIdentifiers.firstObject;
++    if (!type) {
++      return;
++    }
++    dispatch_group_enter(group);
++    [provider
++        loadFileRepresentationForTypeIdentifier:type
++                              completionHandler:^(NSURL* aURL,
++                                                  NSError* aError) {
++                                // The file is gone once this returns.
++                                NSURL* copy = [self copyUpload:aURL];
++                                if (copy) {
++                                  @synchronized(copies) {
++                                    copies[@(aIndex)] = copy;
++                                  }
++                                }
++                                dispatch_group_leave(group);
++                              }];
++  }];
++  dispatch_group_notify(group, dispatch_get_main_queue(), ^{
++    NSMutableArray<NSURL*>* urls = [NSMutableArray array];
++    for (NSNumber* index in
++         [copies.allKeys sortedArrayUsingSelector:@selector(compare:)]) {
++      [urls addObject:copies[index]];
++    }
++    [self finish:urls];
++  });
++  dispatch_release(group);
++}
++
++- (NSURL*)copyUpload:(NSURL*)aURL {
++  if (!aURL) {
++    return nil;
++  }
++  NSFileManager* files = NSFileManager.defaultManager;
++  NSURL* folder =
++      [UploadsFolder() URLByAppendingPathComponent:NSUUID.UUID.UUIDString
++                                       isDirectory:YES];
++  NSURL* copy = [folder URLByAppendingPathComponent:aURL.lastPathComponent];
++  if (![files createDirectoryAtURL:folder
++          withIntermediateDirectories:YES
++                           attributes:nil
++                                error:nil] ||
++      ![files copyItemAtURL:aURL toURL:copy error:nil]) {
++    return nil;
++  }
++  return copy;
++}
++
++@end
++
++// Turns "image/*", "application/pdf", ".pdf" or "*.pdf" into a system type.
++// Returns nil for anything that stands for every file or is not known.
++static UTType* TypeForFilter(NSString* aFilter) {
++  if ([aFilter isEqualToString:@"image/*"]) {
++    return UTTypeImage;
++  }
++  if ([aFilter isEqualToString:@"video/*"]) {
++    return UTTypeMovie;
++  }
++  if ([aFilter isEqualToString:@"audio/*"]) {
++    return UTTypeAudio;
++  }
++  if ([aFilter isEqualToString:@"text/*"]) {
++    return UTTypeText;
++  }
++  if ([aFilter containsString:@"/"]) {
++    return [UTType typeWithMIMEType:aFilter];
++  }
++  NSString* extension = aFilter.pathExtension;
++  if ([aFilter hasPrefix:@"."]) {
++    extension = [aFilter substringFromIndex:1];
++  }
++  if (!extension.length || [extension isEqualToString:@"*"]) {
++    return nil;
++  }
++  return [UTType typeWithFilenameExtension:extension];
++}
++
++// The types to offer, or nil for every file.
++static NSArray<UTType*>* TypesForFilters(const nsTArray<nsString>& aFilters) {
++  NSMutableArray<UTType*>* types = [NSMutableArray array];
++  NSCharacterSet* separators =
++      [NSCharacterSet characterSetWithCharactersInString:@",; "];
++  for (const nsString& filter : aFilters) {
++    for (NSString* part in [XPCOMStringToNSString(filter).lowercaseString
++             componentsSeparatedByCharactersInSet:separators]) {
++      if (!part.length) {
++        continue;
++      }
++      UTType* type = TypeForFilter(part);
++      if (!type) {
++        return nil;
++      }
++      if (![types containsObject:type]) {
++        [types addObject:type];
++      }
++    }
++  }
++  return types.count ? types : nil;
++}
++
++static void PresentDocumentPicker(UIViewController* aPresenter,
++                                  NSArray<UTType*>* aTypes, bool aFolder,
++                                  bool aMultiple, PickedBlock aBlock) {
++  UIDocumentPickerViewController* picker =
++      [[[UIDocumentPickerViewController alloc]
++          initForOpeningContentTypes:aFolder ? @[ UTTypeFolder ]
++                                             : (aTypes ?: @[ UTTypeItem ])
++                              asCopy:!aFolder] autorelease];
++  FilePickerDelegate* delegate =
++      [[[FilePickerDelegate alloc] initWithBlock:aBlock] autorelease];
++  picker.delegate = delegate;
++  picker.allowsMultipleSelection = aMultiple;
++  [aPresenter presentViewController:picker animated:YES completion:nil];
++  picker.presentationController.delegate = delegate;
++}
++
++static void PresentPhotoPicker(UIViewController* aPresenter, bool aImages,
++                               bool aVideos, bool aMultiple,
++                               PickedBlock aBlock) {
++  PHPickerConfiguration* configuration =
++      [[[PHPickerConfiguration alloc] init] autorelease];
++  configuration.selectionLimit = aMultiple ? 0 : 1;
++  // Web pages rarely understand the camera's own formats.
++  configuration.preferredAssetRepresentationMode =
++      PHPickerConfigurationAssetRepresentationModeCompatible;
++  if (aImages != aVideos) {
++    configuration.filter = aImages ? PHPickerFilter.imagesFilter
++                                   : PHPickerFilter.videosFilter;
++  }
++  PHPickerViewController* picker = [[[PHPickerViewController alloc]
++      initWithConfiguration:configuration] autorelease];
++  FilePickerDelegate* delegate =
++      [[[FilePickerDelegate alloc] initWithBlock:aBlock] autorelease];
++  picker.delegate = delegate;
++  [aPresenter presentViewController:picker animated:YES completion:nil];
++  picker.presentationController.delegate = delegate;
++}
++
++static void PresentOpen(UIViewController* aPresenter, NSArray<UTType*>* aTypes,
++                        bool aMultiple, bool aOfferPhotos,
++                        PickedBlock aBlock) {
++  bool images = !aTypes;
++  bool videos = !aTypes;
++  for (UTType* type in aTypes) {
++    images |= [type conformsToType:UTTypeImage];
++    videos |= [type conformsToType:UTTypeMovie];
++  }
++  if (!aOfferPhotos || (!images && !videos)) {
++    PresentDocumentPicker(aPresenter, aTypes, false, aMultiple, aBlock);
++    return;
++  }
++
++  UIAlertController* choice = [UIAlertController
++      alertControllerWithTitle:@"Upload to this website"
++                       message:nil
++                preferredStyle:UIAlertControllerStyleAlert];
++  [choice addAction:[UIAlertAction
++                        actionWithTitle:@"Photo Library"
++                                  style:UIAlertActionStyleDefault
++                                handler:^(UIAlertAction* aAction) {
++                                  PresentPhotoPicker(aPresenter, images, videos,
++                                                     aMultiple, aBlock);
++                                }]];
++  [choice addAction:[UIAlertAction
++                        actionWithTitle:@"Files"
++                                  style:UIAlertActionStyleDefault
++                                handler:^(UIAlertAction* aAction) {
++                                  PresentDocumentPicker(aPresenter, aTypes,
++                                                        false, aMultiple,
++                                                        aBlock);
++                                }]];
++  [choice addAction:[UIAlertAction actionWithTitle:@"Cancel"
++                                             style:UIAlertActionStyleCancel
++                                           handler:^(UIAlertAction* aAction) {
++                                             aBlock(@[]);
++                                           }]];
++  [aPresenter presentViewController:choice animated:YES completion:nil];
++}
++
++// A path in aFolder that does not exist yet, so that saving never replaces
++// anything.
++static NSURL* UnusedPath(NSURL* aFolder, NSString* aName) {
++  NSFileManager* files = NSFileManager.defaultManager;
++  NSURL* url = [aFolder URLByAppendingPathComponent:aName];
++  NSString* base = aName.stringByDeletingPathExtension;
++  NSString* extension = aName.pathExtension;
++  for (NSUInteger i = 1; [files fileExistsAtPath:url.path]; i++) {
++    NSString* name =
++        [NSString stringWithFormat:@"%@ (%lu)", base, (unsigned long)i];
++    if (extension.length) {
++      name = [name stringByAppendingPathExtension:extension];
++    }
++    url = [aFolder URLByAppendingPathComponent:name];
++  }
++  return url;
++}
++
++static void PresentSave(UIViewController* aPresenter, NSString* aTitle,
++                        NSURL* aFolder, NSString* aName, PickedBlock aBlock) {
++  UIAlertController* panel = [UIAlertController
++      alertControllerWithTitle:aTitle.length ? aTitle : @"Save File"
++                       message:[NSString
++                                   stringWithFormat:
++                                       @"It will be in the “%@” folder of "
++                                       @"LibreWolf in the Files app.",
++                                       aFolder.lastPathComponent]
++                preferredStyle:UIAlertControllerStyleAlert];
++  [panel addTextFieldWithConfigurationHandler:^(UITextField* aField) {
++    aField.text = aName;
++    aField.clearButtonMode = UITextFieldViewModeWhileEditing;
++    aField.autocapitalizationType = UITextAutocapitalizationTypeNone;
++    aField.autocorrectionType = UITextAutocorrectionTypeNo;
++  }];
++  // The panel owns the action, so its block must not keep the panel alive.
++  UITextField* field = panel.textFields.firstObject;
++  UIAlertAction* save = [UIAlertAction
++      actionWithTitle:@"Save"
++                style:UIAlertActionStyleDefault
++              handler:^(UIAlertAction* aAction) {
++                NSString* name = [[field.text
++                    stringByReplacingOccurrencesOfString:@"/"
++                                              withString:@"_"]
++                    stringByTrimmingCharactersInSet:
++                        NSCharacterSet.whitespaceAndNewlineCharacterSet];
++                if (!name.length || [name hasPrefix:@"."]) {
++                  name = aName;
++                }
++                aBlock(@[ UnusedPath(aFolder, name) ]);
++              }];
++  [panel addAction:[UIAlertAction actionWithTitle:@"Cancel"
++                                            style:UIAlertActionStyleCancel
++                                          handler:^(UIAlertAction* aAction) {
++                                            aBlock(@[]);
++                                          }]];
++  [panel addAction:save];
++  panel.preferredAction = save;
++  [aPresenter presentViewController:panel animated:YES completion:nil];
++}
++
++NS_IMPL_ISUPPORTS(nsFilePicker, nsIFilePicker)
++
++void nsFilePicker::InitNative(nsIWidget* aParent, const nsAString& aTitle) {
++  mTitle = aTitle;
++}
++
++NS_IMETHODIMP
++nsFilePicker::Open(nsIFilePickerShownCallback* aCallback) {
++  MOZ_ASSERT(NS_IsMainThread());
++  if (MaybeBlockFilePicker(aCallback)) {
++    return NS_OK;
++  }
++
++  mFiles.Clear();
++  ForgetEarlierUploads();
++
++  RefPtr<nsFilePicker> self = this;
++  nsCOMPtr<nsIFilePickerShownCallback> callback = aCallback;
++  PickedBlock block = [[^(NSArray<NSURL*>* aURLs) {
++    nsTArray<nsString> paths;
++    for (NSURL* url in aURLs) {
++      mozilla::CopyNSStringToXPCOMString(url.path, *paths.AppendElement());
++    }
++    self->Finish(callback, paths);
++  } copy] autorelease];
++
++  UIViewController* presenter = TopViewController();
++  if (!presenter) {
++    block(@[]);
++    return NS_OK;
++  }
++
++  // Opening a picker from inside the page's event handler would let UIKit call
++  // back into the engine halfway through it.
++  nsIFilePicker::Mode mode = mMode;
++  bool offerPhotos = IsContentInitiated();
++  NSArray<UTType*>* types =
++      TypesForFilters(mRawFilters.IsEmpty() ? mFilters : mRawFilters);
++
++  NSString* name = XPCOMStringToNSString(mDefaultString);
++  if (!name.length) {
++    name = @"download";
++  }
++  if (!name.pathExtension.length && !mDefaultExtension.IsEmpty()) {
++    name = [name stringByAppendingPathExtension:XPCOMStringToNSString(
++                                                    mDefaultExtension)];
++  }
++
++  NSFileManager* files = NSFileManager.defaultManager;
++  NSURL* folder = nil;
++  if (mode == modeSave) {
++    nsAutoString directory;
++    if (mDisplayDirectory &&
++        NS_SUCCEEDED(mDisplayDirectory->GetPath(directory))) {
++      NSString* path = XPCOMStringToNSString(directory);
++      if ([files isWritableFileAtPath:path]) {
++        folder = [NSURL fileURLWithPath:path isDirectory:YES];
++      }
++    }
++    if (!folder) {
++      folder = [[files URLsForDirectory:NSDocumentDirectory
++                              inDomains:NSUserDomainMask].firstObject
++          URLByAppendingPathComponent:@"Downloads"
++                          isDirectory:YES];
++      [files createDirectoryAtURL:folder
++          withIntermediateDirectories:YES
++                           attributes:nil
++                                error:nil];
++    }
++  }
++
++  NSString* title = XPCOMStringToNSString(mTitle);
++  dispatch_async(dispatch_get_main_queue(), ^{
++    switch (mode) {
++      case modeSave:
++        PresentSave(presenter, title, folder, name, block);
++        break;
++      case modeGetFolder:
++        PresentDocumentPicker(presenter, nil, true, false, block);
++        break;
++      default:
++        PresentOpen(presenter, types, mode == modeOpenMultiple, offerPhotos,
++                    block);
++        break;
++    }
++  });
++  return NS_OK;
++}
++
++void nsFilePicker::Finish(nsIFilePickerShownCallback* aCallback,
++                          const nsTArray<nsString>& aPaths) {
++  mFiles.Clear();
++  for (const nsString& path : aPaths) {
++    nsCOMPtr<nsIFile> file;
++    if (NS_SUCCEEDED(NS_NewLocalFile(path, getter_AddRefs(file)))) {
++      mFiles.AppendObject(file);
++    }
++  }
++  if (!aCallback) {
++    return;
++  }
++  ResultCode result = mFiles.IsEmpty() ? returnCancel : returnOK;
++  NS_DispatchToMainThread(NS_NewRunnableFunction(
++      "nsFilePicker::Finish",
++      [self = RefPtr{this}, callback = nsCOMPtr{aCallback},
++       result]() MOZ_CAN_RUN_SCRIPT_BOUNDARY_LAMBDA { callback->Done(result); }));
++}
++
++NS_IMETHODIMP
++nsFilePicker::GetDefaultString(nsAString& aDefaultString) {
++  aDefaultString = mDefaultString;
++  return NS_OK;
++}
++
++NS_IMETHODIMP
++nsFilePicker::SetDefaultString(const nsAString& aDefaultString) {
++  mDefaultString = aDefaultString;
++  return NS_OK;
++}
++
++NS_IMETHODIMP
++nsFilePicker::GetDefaultExtension(nsAString& aDefaultExtension) {
++  aDefaultExtension = mDefaultExtension;
++  return NS_OK;
++}
++
++NS_IMETHODIMP
++nsFilePicker::SetDefaultExtension(const nsAString& aDefaultExtension) {
++  mDefaultExtension = aDefaultExtension;
++  return NS_OK;
++}
++
++NS_IMETHODIMP
++nsFilePicker::GetFile(nsIFile** aFile) {
++  NS_ENSURE_ARG_POINTER(aFile);
++  nsCOMPtr<nsIFile> file = mFiles.IsEmpty() ? nullptr : mFiles.ObjectAt(0);
++  file.forget(aFile);
++  return NS_OK;
++}
++
++NS_IMETHODIMP
++nsFilePicker::GetFileURL(nsIURI** aFileURL) {
++  NS_ENSURE_ARG_POINTER(aFileURL);
++  *aFileURL = nullptr;
++  if (mFiles.IsEmpty()) {
++    return NS_OK;
++  }
++  return NS_NewFileURI(aFileURL, mFiles.ObjectAt(0));
++}
++
++NS_IMETHODIMP
++nsFilePicker::GetFiles(nsISimpleEnumerator** aFiles) {
++  return NS_NewArrayEnumerator(aFiles, mFiles, NS_GET_IID(nsIFile));
++}
++
++NS_IMETHODIMP
++nsFilePicker::AppendFilter(const nsAString& aTitle, const nsAString& aFilter) {
++  mFilters.AppendElement(aFilter);
++  return NS_OK;
++}

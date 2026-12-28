@@ -37,6 +37,11 @@ if [ "$SDK" = iphonesimulator ]; then
 	echo 'pref("gfx.webrender.software", true);' >> "$ENGINE/browser/defaults/preferences/ios.js"
 fi
 
+if [ "$SDK" = iphoneos ]; then
+	# Symbols only used for debugging would double the size of the app.
+	xcrun strip -S -x "$FRAMEWORKS/XUL"
+fi
+
 CLANG=(xcrun --sdk "$SDK" clang -target "$TRIPLE" -isysroot "$(xcrun --sdk "$SDK" --show-sdk-path)"
 	-fobjc-arc -O2 -Wall -I "$DIST/include" -framework UIKit -framework Foundation)
 
@@ -53,6 +58,12 @@ add_platform() {
 
 cp "$SRC/Info.plist" "$APP/Info.plist"
 add_platform "$APP/Info.plist"
+ICON="$(mktemp -d)/icon.plist"
+xcrun actool "$ROOT_DIR/browser/Reynard/Resources/Assets.xcassets" --compile "$APP" \
+	--platform "$SDK" --minimum-deployment-target "$MIN_IOS" \
+	--target-device ipad --target-device iphone \
+	--app-icon AppIcon --output-partial-info-plist "$ICON"
+/usr/libexec/PlistBuddy -c "Merge $ICON" "$APP/Info.plist"
 
 cp "$ROOT_DIR/browser/Helper/Info.plist" "$APPEX/Info.plist"
 plutil -insert CFBundleIdentifier -string io.github.nikofreelife.librewolf.Helper "$APPEX/Info.plist"

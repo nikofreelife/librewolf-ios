@@ -1,0 +1,18 @@
+diff --git a/toolkit/components/resistfingerprinting/nsRFPService.h b/toolkit/components/resistfingerprinting/nsRFPService.h
+index de25729..7d98f23 100644
+--- a/toolkit/components/resistfingerprinting/nsRFPService.h
++++ b/toolkit/components/resistfingerprinting/nsRFPService.h
+@@ -45,6 +45,13 @@
+ #  define SPOOFED_APPVERSION "5.0 (Macintosh)"
+ #  define SPOOFED_OSCPU "Intel Mac OS X 10.15"
+ #  define SPOOFED_MAX_TOUCH_POINTS 0
++#elif defined(XP_IOS)
++// The desktop interface on iPadOS looks like LibreWolf on a Mac, which is also
++// how Safari on iPadOS presents itself, touch points included.
++#  define SPOOFED_UA_OS "Macintosh; Intel Mac OS X 10.15"
++#  define SPOOFED_APPVERSION "5.0 (Macintosh)"
++#  define SPOOFED_OSCPU "Intel Mac OS X 10.15"
++#  define SPOOFED_MAX_TOUCH_POINTS 5
+ #elif defined(MOZ_WIDGET_ANDROID)
+ #  define SPOOFED_UA_OS "Android 10; Mobile"
+ #  define SPOOFED_APPVERSION "5.0 (Android 10)"

@@ -1,0 +1,21 @@
+diff --git a/widget/uikit/components.conf b/widget/uikit/components.conf
+index 437211c..f8011dc 100644
+--- a/widget/uikit/components.conf
++++ b/widget/uikit/components.conf
+@@ -39,12 +39,10 @@ Classes = [
+         'headers': ['/widget/uikit/IOSBridge.h'],
+     },
+     {
+-        'cid': '{f0cd2511-0911-4684-bdc6-117bc98f66c8}',
+-        'contract_ids': ['@mozilla.org/uriloader/external-helper-app-service;1'],
+-        'interfaces': ['nsIExternalHelperAppService'],
+-        'type': 'ExternalResponseService',
+-        'headers': ['/widget/uikit/ExternalResponseService.h'],
+-        'constructor': 'ExternalResponseService::GetSingleton',
++        'cid': '{5b1c6d0e-6f0a-4c1b-9d8e-2f7a4c3b1e60}',
++        'contract_ids': ['@mozilla.org/parent/filepicker;1'],
++        'type': 'nsFilePicker',
++        'headers': ['/widget/uikit/nsFilePicker.h'],
+         'processes': ProcessSelector.MAIN_PROCESS_ONLY,
+     },
+     {

@@ -2,7 +2,8 @@ name: Probe the desktop interface on iOS
 
 on:
   push:
-    branches: [desktop-ui, desktop-full]
+    # desktop-ui builds for the simulator, desktop-device for real iPads.
+    branches: [desktop-ui, desktop-device]
     paths: ['.github/workflows/desktop-probe.yml', 'patches/**', 'librewolf/**', 'tools/desktop/apply-librewolf.sh']
 
 permissions:
@@ -20,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [aarch64-apple-ios-sim]
+        target: ["${{ github.ref_name == 'desktop-device' && 'aarch64-apple-ios' || 'aarch64-apple-ios-sim' }}"]
     env:
       SCCACHE_GHA_ENABLED: "true"
       SCCACHE_GHA_VERSION: desktop-${{ matrix.target }}
@@ -87,6 +88,13 @@ jobs:
           # Report every missing symbol, not only the first 20.
           echo 'LDFLAGS += ["-Wl,--error-limit=0"]' >> toolkit/library/build/moz.build
           ./mach configure
+      - name: Check the iOS window code first
+        # A mistake here should show up in minutes rather than hours.
+        working-directory: engine/firefox
+        run: |
+          ./mach build pre-export export 2>&1 | tail -20 || true
+          ./mach build widget/uikit 2>&1 | tee "$RUNNER_TEMP/uikit.log" | tail -40 || true
+          ! grep -E "widget/uikit/nsFilePicker[^ ]*: (fatal )?error" "$RUNNER_TEMP/uikit.log"
       - name: Compile as far as possible
         working-directory: engine/firefox
         timeout-minutes: 300
@@ -111,5 +119,11 @@ jobs:
           path: ${{ runner.temp }}/desktop-dist.tar
 
   run:
+    if: github.ref_name != 'desktop-device'
     needs: probe
     uses: ./.github/workflows/desktop-run.yml
+
+  ipa:
+    if: github.ref_name == 'desktop-device'
+    needs: probe
+    uses: ./.github/workflows/desktop-ipa.yml

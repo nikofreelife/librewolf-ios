@@ -1,0 +1,45 @@
+diff --git a/netwerk/protocol/http/nsHttpHandler.cpp b/netwerk/protocol/http/nsHttpHandler.cpp
+index a71612d..f11e2a1 100644
+--- a/netwerk/protocol/http/nsHttpHandler.cpp
++++ b/netwerk/protocol/http/nsHttpHandler.cpp
+@@ -476,7 +476,7 @@ nsresult nsHttpHandler::Init() {
+ 
+   mRequestContextService = RequestContextService::GetOrCreate();
+ 
+-#if defined(ANDROID) || defined(XP_IOS)
++#if defined(ANDROID)
+   mProductSub.AssignLiteral(MOZILLA_UAVERSION);
+ #else
+   mProductSub.AssignLiteral(LEGACY_UA_GECKO_TRAIL);
+@@ -1092,7 +1092,8 @@ void nsHttpHandler::InitUserAgentComponents() {
+ #elif defined(XP_MACOSX)
+       "Macintosh"
+ #elif defined(XP_IOS)
+-      "iPhone"
++      // The desktop interface asks for desktop pages, as Safari on iPadOS does.
++      "Macintosh"
+ #elif defined(XP_UNIX)
+       // We historically have always had X11 here,
+       // and there seems little a webpage can sensibly do
+@@ -1163,12 +1164,6 @@ void nsHttpHandler::InitUserAgentComponents() {
+   }
+ #endif  // ANDROID
+ 
+-#if defined(XP_IOS)
+-  // Freeze the iOS version to 18.0, use an underscore separator to avoid
+-  // detection as macOS.
+-  mCompatDevice.AssignLiteral("CPU iPhone OS 18_0 like Mac OS X");
+-#endif
+-
+   // Gather OS/CPU.
+ #if defined(XP_WIN)
+ 
+@@ -1199,7 +1194,7 @@ void nsHttpHandler::InitUserAgentComponents() {
+ #elif defined(ANDROID)
+   mOscpu.AssignLiteral("Linux armv81");
+ #elif defined(XP_IOS)
+-  mOscpu.AssignLiteral("iPhone");
++  mOscpu.AssignLiteral("Intel Mac OS X 10.15");
+ #else
+   mOscpu.AssignLiteral("Linux x86_64");
+ #endif

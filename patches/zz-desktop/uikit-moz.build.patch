@@ -1,0 +1,22 @@
+diff --git a/widget/uikit/moz.build b/widget/uikit/moz.build
+index 27110cc..6653470 100644
+--- a/widget/uikit/moz.build
++++ b/widget/uikit/moz.build
+@@ -56,6 +56,7 @@ SOURCES += [
+     "nsClipboard.mm",
+     "nsDeviceContextUIKit.mm",
+     "nsDragService.mm",
++    "nsFilePicker.mm",
+     "nsLookAndFeel.mm",
+     "nsNativeThemeUIKit.mm",
+     "nsPrintSettingsServiceUIKit.mm",
+@@ -90,7 +91,9 @@ OS_LIBS += [
+     "-framework CoreGraphics",
+     "-framework CoreHaptics",
+     "-framework GameController",
++    "-framework PhotosUI",
+     "-framework UIKit",
++    "-framework UniformTypeIdentifiers",
+ ]
+ 
+ SOURCE_HEADERS += [

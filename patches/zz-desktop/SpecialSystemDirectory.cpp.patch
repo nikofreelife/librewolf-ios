@@ -1,0 +1,17 @@
+diff --git a/xpcom/io/SpecialSystemDirectory.cpp b/xpcom/io/SpecialSystemDirectory.cpp
+index 1313967..58e6eff 100644
+--- a/xpcom/io/SpecialSystemDirectory.cpp
++++ b/xpcom/io/SpecialSystemDirectory.cpp
+@@ -154,6 +154,12 @@ static nsresult GetUnixHomeDir(nsIFile** aFile) {
+ #  if defined(ANDROID)
+   // XXX no home dir on android; maybe we should return the sdcard if present?
+   return NS_ERROR_FAILURE;
++#  elif defined(XP_IOS)
++  // The app's own folder is read-only at the top; this is the part that people
++  // see in the Files app.
++  nsAutoCString path(PR_GetEnv("HOME"));
++  path.AppendLiteral("/Documents");
++  return NS_NewNativeLocalFile(path, aFile);
+ #  else
+   return NS_NewNativeLocalFile(nsDependentCString(PR_GetEnv("HOME")), aFile);
+ #  endif

@@ -1,0 +1,13 @@
+diff --git a/dom/base/Navigator.cpp b/dom/base/Navigator.cpp
+index 476f106..1983476 100644
+--- a/dom/base/Navigator.cpp
++++ b/dom/base/Navigator.cpp
+@@ -2134,7 +2134,7 @@ nsresult Navigator::GetPlatform(nsAString& aPlatform, Document* aCallerDoc,
+   // Always return "MacIntel", even on ARM64 macOS like Safari does.
+   aPlatform.AssignLiteral("MacIntel");
+ #elif defined(XP_IOS)
+-  aPlatform.AssignLiteral("iPhone");
++  aPlatform.AssignLiteral("MacIntel");
+ #elif defined(ANDROID)
+   aPlatform.AssignLiteral("Linux armv81");
+ #else
