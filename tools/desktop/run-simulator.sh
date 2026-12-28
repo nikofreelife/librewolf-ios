@@ -57,9 +57,11 @@ machine() {
 settle() {
 	local started load
 	started=$(date +%s)
+	# The Mac's own file indexing competes with the simulator for the disk.
+	sudo -n mdutil -a -i off > /dev/null 2>&1 || true
 	machine "before settling"
-	while [ $(($(date +%s) - started)) -lt 360 ]; do
-		load=$(sysctl -n vm.loadavg | awk '{print ($2 < 4) ? "calm" : "busy"}')
+	while [ $(($(date +%s) - started)) -lt 900 ]; do
+		load=$(sysctl -n vm.loadavg | awk '{print ($2 < 15) ? "calm" : "busy"}')
 		[ "$load" = calm ] && break
 		sleep 10
 	done
@@ -72,7 +74,8 @@ start_app() {
 	PID=
 	shift
 	started=$(date +%s)
-	PID=$(xcrun simctl launch --terminate-running-process \
+	# The remote control may only touch the interface itself with this set.
+	PID=$(SIMCTL_CHILD_MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 xcrun simctl launch --terminate-running-process \
 		--stdout="$PWD/$OUT/$name-stdout.log" --stderr="$PWD/$OUT/$name-stderr.log" \
 		"$DEVICE" "$BUNDLE_ID" "$@" | awk '{print $NF}')
 	echo "$name: process $PID"

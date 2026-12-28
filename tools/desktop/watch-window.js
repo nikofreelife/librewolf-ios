@@ -31,7 +31,21 @@
     tick();
   }, { once: true });
 
-  let left = 40;
+  // Restoring the session waits for this file, first with decryption.
+  const sessionFile = PathUtils.join(PathUtils.profileDir, "sessionstore.jsonlz4");
+  const time = async (name, work) => {
+    const from = Date.now();
+    const result = await work().then(() => "read", error => error.name);
+    say(`${name}: ${result} after ${Date.now() - from} ms`);
+  };
+  time("plain session file", () => IOUtils.readUTF8(sessionFile, { decompress: true }));
+  time("decrypted session file", () =>
+    IOUtils.readUTF8(sessionFile, { decompress: true, decrypt: "sessionstore" }));
+  say("encryption available: " +
+    Services.prefs.getBoolPref("browser.sessionstore.encryption.available", false));
+  SessionStore.promiseInitialized.then(() => say("session store ready"));
+
+  let left = 60;
   const timer = Cc["@mozilla.org/timer;1"].createInstance(Ci.nsITimer);
   timer.initWithCallback(() => {
     say(JSON.stringify({
