@@ -1,0 +1,23 @@
+diff --git a/browser/components/preferences/config/default-browser.mjs b/browser/components/preferences/config/default-browser.mjs
+index 0f540fc..54d3514 100644
+--- a/browser/components/preferences/config/default-browser.mjs
++++ b/browser/components/preferences/config/default-browser.mjs
+@@ -5,15 +5,9 @@
+ import { Preferences } from "chrome://global/content/preferences/Preferences.mjs";
+ import { DefaultBrowserHelper } from "chrome://browser/content/preferences/DefaultBrowserHelper.mjs";
+ 
+-const { AppConstants } = ChromeUtils.importESModule(
+-  "resource://gre/modules/AppConstants.sys.mjs"
+-);
+-
+-if (AppConstants.HAVE_SHELL_SERVICE) {
+-  Preferences.addAll([
+-    { id: "browser.shell.checkDefaultBrowser", type: "bool" },
+-  ]);
+-}
++// The settings below refer to this even where the system has no way to tell
++// which browser is the default one; they hide themselves there.
++Preferences.addAll([{ id: "browser.shell.checkDefaultBrowser", type: "bool" }]);
+ 
+ Preferences.addSetting({
+   id: "alwaysCheckDefault",

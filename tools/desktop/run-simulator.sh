@@ -115,7 +115,7 @@ python3 "$(dirname "$0")/drive-ui.py" "$DEVICE" "$OUT" || echo "UI RESULT: the r
 machine "after the test"
 photo 99-after-test
 
-if xcrun simctl spawn "$DEVICE" launchctl list | grep -q "$BUNDLE_ID"; then
+if kill -0 "$PID" 2>/dev/null; then
 	echo "RESULT: still running"
 	STATUS=0
 else

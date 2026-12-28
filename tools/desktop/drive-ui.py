@@ -91,14 +91,19 @@ step("1-page", """
 step("2-app-menu", "document.getElementById('PanelUI-menu-button').click(); return PanelUI.panel?.state;")
 step("3-search-engines", """
   PanelUI.hide();
+  await new Promise(resolve => setTimeout(resolve, 1000));
   const button = document.querySelector('.searchmode-switcher');
   button?.click();
-  return {found: !!button, engines: (await Services.search.getVisibleEngines()).map(e => e.name)};
+  const {SearchService} = ChromeUtils.importESModule(
+    'moz-src:///toolkit/components/search/SearchService.sys.mjs');
+  return {found: !!button, engines: (await SearchService.getVisibleEngines()).map(e => e.name)};
 """)
 step("4-settings", """
   for (const p of document.querySelectorAll('panel, menupopup')) p.hidePopup?.();
   openPreferences(); return gBrowser.tabs.length;
 """, 10)
+step("4-settings-home", "openPreferences('home'); return gBrowser.currentURI.spec;", 6)
+step("4-settings-search", "openPreferences('search'); return gBrowser.currentURI.spec;", 6)
 step("5-privacy-settings", "openPreferences('privacy'); return gBrowser.currentURI.spec;", 8)
 step("6-addons", "BrowserAddonUI.openAddonsMgr(); return gBrowser.tabs.length;", 8)
 step("7-customise", "gCustomizeMode.enter(); return true;", 8)
