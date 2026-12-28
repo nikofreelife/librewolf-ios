@@ -48,6 +48,11 @@ jobs:
               sed -i '' -E 's/getStartupInfo\(\)\.start([^A-Za-z])/getStartupInfo().main\1/g' "$file"
             fi
           done
+      - name: Let the window report on itself
+        run: |
+          file=$(find engine-dist/dist/bin/browser -name browser-init.js)
+          cat tools/desktop/watch-window.js >> "$file"
+          echo 'pref("browser.dom.window.dump.enabled", true);' >> browser/Desktop/ios.js
       - name: Build the host app
         run: ./tools/desktop/build-host.sh engine-dist/dist iphonesimulator out
       - name: Start it on an iPad

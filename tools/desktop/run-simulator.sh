@@ -43,26 +43,36 @@ photo() {
 	xcrun simctl io "$DEVICE" screenshot "$OUT/$1.png" > /dev/null 2>&1 || true
 }
 
-# Prints which browser script is running, into the app's own output, and the
-# native call stack of the main thread.
-where_is_it() {
-	timeout_after 100 lldb --batch -p "$PID" \
-		-o "expression --unwind-on-error true -- (void)DumpJSStack()" -o "thread backtrace -c 40" -o "detach" \
-		> "$OUT/$1.txt" 2>&1 || true
+# Shows whether the Mac itself is short of memory or busy, which stalls the app
+# in ways a real iPad would not.
+machine() {
+	echo "MACHINE $1: load $(sysctl -n vm.loadavg), $(sysctl -n vm.swapusage)"
+	vm_stat | grep -E 'Pages free|Pageins|Swapins|Swapouts|occupied by compressor' | tr -s ' ' | paste -sd';' -
+	if [ -n "${PID:-}" ]; then
+		top -l 1 -pid "$PID" -stats pid,cpu,time,mem,faults,pageins,state | tail -n 1 || true
+	fi
 }
 
-# macOS has no timeout command.
-timeout_after() {
-	perl -e 'alarm shift; exec @ARGV' "$@"
+# A simulator that has just started is busy setting itself up for minutes.
+settle() {
+	local started load
+	started=$(date +%s)
+	machine "before settling"
+	while [ $(($(date +%s) - started)) -lt 360 ]; do
+		load=$(sysctl -n vm.loadavg | awk '{print ($2 < 4) ? "calm" : "busy"}')
+		[ "$load" = calm ] && break
+		sleep 10
+	done
+	machine "after settling $(($(date +%s) - started)) seconds"
 }
 
 # start_app <name>: starts the app and waits for its window.
 start_app() {
 	local name="$1" started waited looked=0
+	PID=
 	shift
 	started=$(date +%s)
-	PID=$(SIMCTL_CHILD_MOZ_LOG="nsHttp:3,timestamp" SIMCTL_CHILD_MOZ_LOG_FILE="$PWD/$OUT/$name-network" \
-		xcrun simctl launch --terminate-running-process \
+	PID=$(xcrun simctl launch --terminate-running-process \
 		--stdout="$PWD/$OUT/$name-stdout.log" --stderr="$PWD/$OUT/$name-stderr.log" \
 		"$DEVICE" "$BUNDLE_ID" "$@" | awk '{print $NF}')
 	echo "$name: process $PID"
@@ -76,26 +86,31 @@ start_app() {
 			echo "RESULT $name: no window after $waited seconds"
 			break
 		fi
-		if [ "$waited" -gt 25 ] && [ "$looked" -lt 2 ]; then
-			looked=$((looked + 1))
-			where_is_it "$name-waiting-$looked"
+		if [ $((waited / 20)) -gt "$looked" ]; then
+			looked=$((waited / 20))
+			machine "$name $waited seconds"
 		fi
 		sleep 1
 	done
 }
 
-start_app first -marionette "https://example.com/"
-sleep 25
-photo 0-first-start
-where_is_it first-after-window
-python3 "$(dirname "$0")/drive-ui.py" "$DEVICE" "$OUT" || echo "UI RESULT: the remote control did not work"
-photo 98-after-test
+settle
+# Read the engine once, so that the first start does not wait for the disk.
+cat "$APP"/Frameworks/* > /dev/null 2>&1 || true
 
-# A second start shows whether only a brand new profile is slow.
+start_app first "https://example.com/"
+sleep 30
+machine "first after its window"
+photo 0-first-start
+
+# The second start shows whether only a brand new profile is slow.
 xcrun simctl terminate "$DEVICE" "$BUNDLE_ID" || true
-start_app second "https://example.com/"
+start_app second -marionette "https://example.com/"
 sleep 25
-photo 99-second-start
+photo 0-second-start
+python3 "$(dirname "$0")/drive-ui.py" "$DEVICE" "$OUT" || echo "UI RESULT: the remote control did not work"
+machine "after the test"
+photo 99-after-test
 
 if xcrun simctl spawn "$DEVICE" launchctl list | grep -q "$BUNDLE_ID"; then
 	echo "RESULT: still running"
@@ -108,6 +123,5 @@ fi
 kill "$LOG_PID" || true
 cp "$HOME/Library/Logs/DiagnosticReports/"*{LibreWolf,Reynard}* "$OUT/" 2>/dev/null || true
 tail -n 60 "$OUT"/*-stderr.log || true
-grep -hE "^[0-9#].*(@|\(|\[)" "$OUT/first-stdout.log" | head -80 || true
-rm -f "$OUT"/*network*child*
+grep -h "^WATCH" "$OUT"/*-stdout.log || true
 exit "$STATUS"
