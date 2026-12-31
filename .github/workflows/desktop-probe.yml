@@ -87,6 +87,11 @@ jobs:
           } > .mozconfig
           # Report every missing symbol, not only the first 20.
           echo 'LDFLAGS += ["-Wl,--error-limit=0"]' >> toolkit/library/build/moz.build
+          # Whole-program optimisation of the Rust code needs more memory than
+          # this Mac has: it spent 2 h 43 min swapping on that one step. Only the
+          # last step changes, so everything already in the cache stays usable.
+          sed -i '' '/^set_config("RUST_LTO_ELIGIBLE", True, when=rust_lto_eligible)$/d' build/moz.configure/rust.configure
+          ! grep -q '^set_config("RUST_LTO_ELIGIBLE"' build/moz.configure/rust.configure
           ./mach configure
       - name: Check the iOS window code first
         # A mistake here should show up in minutes rather than hours.
